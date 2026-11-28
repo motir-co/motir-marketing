@@ -266,7 +266,7 @@ describe('the readers', () => {
     expect(collapse(' a \n\n b ')).toBe('a b')
   })
 
-  it('hold exactly the four intended differences', () => {
+  it('hold exactly the five intended differences', () => {
     expect(intendedFor('/explore')?.id).toBe('explore')
     expect(intendedFor('/zh-tw/explore')?.id).toBe('explore')
     expect(intendedFor('/explore/topic/x')).toBeUndefined()
@@ -277,10 +277,45 @@ describe('the readers', () => {
       location: '/price',
     })
     expect(intendedFor('/price')).toBeUndefined()
+    expect(intendedFor('/docs/ci-scip-upload')?.id).toBe('docs-ci-scip-upload')
+    expect(intendedFor('/zh-tw/docs/ci-scip-upload')?.id).toBe(
+      'docs-ci-scip-upload',
+    )
+    expect(intendedFor('/docs/ci-scip-upload/x')).toBeUndefined()
   })
 })
 
 describe('the check', () => {
+  it('allows a sitemap entry the baseline lacks only under an intended difference that names it', async () => {
+    const site = staticSite()
+    site['/sitemap-site.xml'] = {
+      body: urlset([
+        ...SITEMAP_ENTRIES,
+        { loc: `${ORIGIN}/de/docs/ci-scip-upload` },
+        { loc: `${ORIGIN}/docs/unplanned` },
+      ]),
+      contentType: 'application/xml',
+    }
+    const result = await compareParity(await baseline(), askSite(site), {
+      fileCount: 10,
+    })
+    expect(result.differences).toEqual([
+      {
+        url: '/sitemap-site.xml',
+        fact: `entry ${ORIGIN}/docs/unplanned`,
+        expected: 'absent',
+        served: 'listed',
+      },
+    ])
+    expect(result.intended).toContainEqual({
+      id: 'docs-ci-scip-upload',
+      url: `${ORIGIN}/de/docs/ci-scip-upload`,
+      reason: expect.stringContaining('MOTIR-12342'),
+      baseline: 'absent',
+      served: 'listed',
+    })
+  })
+
   it('passes a matching static build, listing the intended differences', async () => {
     const result = await compareParity(
       await baseline(),

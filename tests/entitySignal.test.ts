@@ -115,6 +115,8 @@ describe('sitemap', () => {
       // MOTIR-4227 — the customer-facing address guide.
       'https://motir.co/docs/public-address',
       'https://motir.co/docs/sentry',
+      // MOTIR-12342 — a repository's CI uploading its own SCIP index.
+      'https://motir.co/docs/ci-scip-upload',
       'https://motir.co/docs/difficulty',
       // MOTIR-6717 — installing Motir's skills in your agent.
       'https://motir.co/docs/skills',

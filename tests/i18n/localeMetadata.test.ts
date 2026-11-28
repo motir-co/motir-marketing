@@ -132,6 +132,7 @@ const PAGES: { module: string; path: string; params?: object }[] = [
   { module: '@/app/[locale]/docs/(guides)/DocsIndexRoute', path: '/docs' },
   ...(
     [
+      ['ci-scip-upload', 'CiScipUploadRoute'],
       ['claude-code-connector', 'ClaudeCodeConnectorRoute'],
       ['claude-code-plugin', 'ClaudeCodePluginRoute'],
       ['cli', 'CliRoute'],

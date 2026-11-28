@@ -60,6 +60,7 @@ export const SITE_ROUTES: readonly SiteRoute[] = [
   { pattern: '/docs/sandbox', url: '/docs/sandbox' },
   { pattern: '/docs/public-address', url: '/docs/public-address' },
   { pattern: '/docs/sentry', url: '/docs/sentry' },
+  { pattern: '/docs/ci-scip-upload', url: '/docs/ci-scip-upload' },
   { pattern: '/docs/difficulty', url: '/docs/difficulty' },
   { pattern: '/docs/skills', url: '/docs/skills' },
   {

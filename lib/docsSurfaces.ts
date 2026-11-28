@@ -138,6 +138,12 @@ const SURFACES: SurfaceKeys[] = [
     pages: [],
   },
   {
+    href: '/docs/ci-scip-upload',
+    label: 'ciScipUpload',
+    description: 'descCiScipUpload',
+    pages: [],
+  },
+  {
     href: '/docs/difficulty',
     label: 'difficulty',
     description: 'descDifficulty',

@@ -212,6 +212,13 @@ export const INTENDED_DIFFERENCES: readonly IntendedDifference[] = [
       'The project half of the sitemap renders per request: a Worker route (the Worker-routes story). /sitemap.xml names it, as the Next index did.',
   },
   {
+    id: 'docs-ci-scip-upload',
+    covers: (path) =>
+      /^(\/[a-z]{2}(-[a-z]{2})?)?\/docs\/ci-scip-upload$/.test(path),
+    reason:
+      'A docs page written after the move (MOTIR-12342): the Next build at b9ff37a never had it, so the sitemap lists it where the baseline does not.',
+  },
+  {
     id: 'en-root',
     covers: (path) => path === '/en',
     reason:
@@ -362,8 +369,22 @@ export async function compareParity(
         served.alternates,
       )
   }
-  for (const loc of servedEntries.keys())
+  for (const loc of servedEntries.keys()) {
+    // A page the Next build never had is listed only under an intended
+    // difference that names it.
+    const allowed = intendedFor(new URL(loc).pathname)
+    if (allowed) {
+      intended.push({
+        id: allowed.id,
+        url: loc,
+        reason: allowed.reason,
+        baseline: 'absent',
+        served: 'listed',
+      })
+      continue
+    }
     differ('/sitemap-site.xml', `entry ${loc}`, 'absent', 'listed')
+  }
 
   // 3 · /sitemap.xml, the same children.
   const index = readSitemap((await ask('/sitemap.xml')).body).map((e) => e.loc)

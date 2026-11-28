@@ -874,6 +874,8 @@
     "metaDescriptionPublicAddress": "公開プロジェクトが表示される場所（motir.co のアドレス、または必要な DNS レコードを設定した、すでにお持ちのドメイン）と、motir.site の下にあるワークスペースの名前の仕組み。",
     "metaTitleSentry": "Sentry · Motir ドキュメント",
     "metaDescriptionSentry": "Sentry を Motir プロジェクトに接続すると、新しいエラーがバグの作業項目として届き、バグを修正すると Sentry 側のエラーも解決されます。",
+    "metaTitleCiScipUpload": "CI からの SCIP アップロード · Motir ドキュメント",
+    "metaDescriptionCiScipUpload": "リポジトリ自身の CI から SCIP インデックスをアップロードします。Motir がホストするリポジトリでは Motir が認証情報を管理し、インポートしたリポジトリではご自身で作成します。",
     "metaTitleDifficulty": "難易度 · Motir ドキュメント",
     "metaDescriptionDifficulty": "作業項目に設定できる 4 つの難易度と、それぞれの難易度で使うことをおすすめするモデル、そしてタスクあたりのコストを説明します。",
     "metaTitleSkills": "スキル · Motir ドキュメント",
@@ -902,6 +904,7 @@
     "sandbox": "サンドボックス",
     "publicAddress": "公開アドレス",
     "sentry": "Sentry",
+    "ciScipUpload": "CI からの SCIP アップロード",
     "difficulty": "難易度",
     "skills": "スキル",
     "claudeCodeConnector": "Claude Code コネクター",
@@ -915,6 +918,7 @@
     "descSandbox": "エージェントが作業を実行するホスト型サンドボックス。",
     "descPublicAddress": "プロジェクトの motir.co アドレス、DNS レコードを設定した、すでにお持ちのドメイン、そしてワークスペースの名前。",
     "descSentry": "Sentry のエラーをバグの作業項目に変え、バグが完了したら Sentry 側でも解決します。",
+    "descCiScipUpload": "リポジトリ自身の CI から SCIP インデックスをアップロードして、正確なコードナビゲーションを使えるようにします。",
     "descDifficulty": "各難易度の意味と、どのモデルで実行すべきか、タスクあたりのコスト。",
     "descSkills": "Motir のスキルをエージェントにインストールする方法と、それぞれを使うための伝え方。",
     "descClaudeCodeConnector": "claude.ai から、または 1 つのコマンドで、トークンなしに Motir アカウントで Motir を Claude Code に接続します。",
@@ -968,7 +972,13 @@
       "copySandboxSignIn": "サインインコマンドをコピー",
       "copySandboxLink": "リンクコマンドをコピー",
       "copySandboxCheck": "確認コマンドをコピー",
-      "sandboxAgentProfile": "エージェントのプロファイル"
+      "sandboxAgentProfile": "エージェントのプロファイル",
+      "captionScipHostedWorkflow": "Motir がホストするリポジトリ",
+      "captionScipImportedWorkflow": "インポートしたリポジトリ",
+      "captionScipShellForm": "GitLab CI",
+      "copyScipHostedWorkflow": "ホストされたリポジトリのワークフローをコピー",
+      "copyScipImportedWorkflow": "インポートしたリポジトリのワークフローをコピー",
+      "copyScipShellForm": "GitLab CI ジョブをコピー"
     }
   },
   "notFound": {
