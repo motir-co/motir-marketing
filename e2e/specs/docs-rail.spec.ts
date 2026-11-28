@@ -135,17 +135,33 @@ test.describe('the docs rail at the wide layout', () => {
     ).toBeLessThanOrEqual(WIDE.height + 1)
 
     /*
-     * ⚠️ SCROLL TO THE PAGE'S OWN BOTTOM, NOT TO A NUMBER. `/docs` is 1248px at
-     * this viewport, so `scrollTo(0, 600)` clamps at 348 and a wait for
-     * `scrollY === 600` never returns — a green assertion turned into a 30s
-     * timeout by a constant that was never about this page. The premise the
-     * test actually needs is that the rail's own top has left the viewport, and
-     * that is asserted rather than assumed.
+     * ⚠️ SCROLL TO THE DEEPEST POINT THE REGION CAN STILL BE PINNED AT, NOT TO
+     * A NUMBER AND NOT TO THE PAGE'S BOTTOM. `/docs` is 1248px at this
+     * viewport, so `scrollTo(0, 600)` clamps at 348 and a wait for
+     * `scrollY === 600` never returns. And a sticky box is held inside its
+     * containing block: once the rail's own bottom rises above the region's
+     * bottom, the region is carried up with it — correct CSS, and not the
+     * defect. Every rail row the docs grow (MOTIR-12262 added one) moves that
+     * point, so the scroll is computed from the rail and the region rather
+     * than assumed. The premise the test needs — the rail's own top has left
+     * the viewport — is asserted rather than assumed.
      */
-    const scrollY = await page.evaluate(() => {
-      window.scrollTo(0, document.documentElement.scrollHeight)
-      return window.scrollY
-    })
+    const headerBottom = await page
+      .locator('header')
+      .first()
+      .evaluate((el) => el.getBoundingClientRect().bottom)
+    const scrollY = await page.evaluate(
+      ({ railBottom, regionHeight, headerBottom }) => {
+        const deepest = Math.floor(railBottom - headerBottom - regionHeight)
+        window.scrollTo(0, deepest)
+        return window.scrollY
+      },
+      {
+        railBottom: atRest.rail.bottom,
+        regionHeight: atRest.inner.height,
+        headerBottom,
+      },
+    )
     expect(
       scrollY,
       "the page cannot scroll past the rail's top, so the sticky assertion below would hold on a static rail too",
@@ -160,10 +176,6 @@ test.describe('the docs rail at the wide layout', () => {
     // under the fixed site header. This is the assertion that fails on a rail
     // made full-height by deleting `items-start` and leaving `position: sticky`
     // on the surface.
-    const headerBottom = await page
-      .locator('header')
-      .first()
-      .evaluate((el) => el.getBoundingClientRect().bottom)
     expect(Math.abs(scrolled.inner.top - headerBottom)).toBeLessThanOrEqual(1)
   })
 })
