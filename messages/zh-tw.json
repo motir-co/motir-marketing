@@ -859,6 +859,8 @@
     "metaDescriptionPublicAddress": "公開專案在哪裡提供服務——它的 motir.co 網址，或你已擁有的網域及其所需的 DNS 記錄——以及工作區在 motir.site 下唯一的名稱如何運作。",
     "metaTitleSentry": "Sentry · Motir 文件",
     "metaDescriptionSentry": "把 Sentry 連線到 Motir 專案：新的錯誤事件會成為錯誤工作項目，修好錯誤後，Sentry 中的錯誤事件也會隨之解決。",
+    "metaTitleCiScipUpload": "從 CI 上傳 SCIP · Motir 文件",
+    "metaDescriptionCiScipUpload": "從儲存庫自己的 CI 上傳其 SCIP 索引。在 Motir 託管的儲存庫上，憑證由 Motir 管理；在匯入的儲存庫上，由你自行建立。",
     "metaTitleDifficulty": "難度等級 · Motir 文件",
     "metaDescriptionDifficulty": "工作項目可以設定的四個難度等級、我們建議每個等級使用的模型，以及每個工作的成本。",
     "metaTitleSkills": "技能 · Motir 文件",
@@ -887,6 +889,7 @@
     "sandbox": "沙箱",
     "publicAddress": "公開網址",
     "sentry": "Sentry",
+    "ciScipUpload": "從 CI 上傳 SCIP",
     "difficulty": "難度等級",
     "skills": "技能",
     "claudeCodeConnector": "Claude Code 聯結器",
@@ -900,6 +903,7 @@
     "descSandbox": "代理程式執行工作所在的託管沙箱。",
     "descPublicAddress": "專案的 motir.co 網址、你已擁有的網域及其 DNS 記錄，以及你的工作區名稱。",
     "descSentry": "把 Sentry 錯誤事件變成錯誤工作項目，並在錯誤完成時於 Sentry 中解決該事件。",
+    "descCiScipUpload": "讓儲存庫自己的 CI 上傳其 SCIP 索引，取得精確的程式碼導覽。",
     "descDifficulty": "每個難度等級的含義、適合執行的模型，以及每個工作的成本。",
     "descSkills": "在你的代理程式中安裝 Motir 的技能，以及使用每個技能時該說什麼。",
     "descClaudeCodeConnector": "用你的 Motir 帳戶、無需權杖，從 claude.ai 或透過一條指令把 Motir 連線到 Claude Code。",
@@ -953,7 +957,13 @@
       "copySandboxSignIn": "複製登入指令",
       "copySandboxLink": "複製關聯指令",
       "copySandboxCheck": "複製檢查指令",
-      "sandboxAgentProfile": "代理程式設定檔"
+      "sandboxAgentProfile": "代理程式設定檔",
+      "captionScipHostedWorkflow": "Motir 託管的儲存庫",
+      "captionScipImportedWorkflow": "匯入的儲存庫",
+      "captionScipShellForm": "GitLab CI",
+      "copyScipHostedWorkflow": "複製託管儲存庫的工作流程",
+      "copyScipImportedWorkflow": "複製匯入儲存庫的工作流程",
+      "copyScipShellForm": "複製 GitLab CI 作業"
     }
   },
   "notFound": {

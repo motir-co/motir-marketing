@@ -859,6 +859,8 @@
     "metaDescriptionPublicAddress": "公开项目在哪里提供服务——它的 motir.co 地址，或你已拥有的域名及其所需的 DNS 记录——以及工作区在 motir.site 下唯一的名称如何运作。",
     "metaTitleSentry": "Sentry · Motir 文档",
     "metaDescriptionSentry": "把 Sentry 连接到 Motir 项目，新错误会以缺陷工作项的形式出现，修复缺陷后错误会在 Sentry 中自动解决。",
+    "metaTitleCiScipUpload": "从 CI 上传 SCIP · Motir 文档",
+    "metaDescriptionCiScipUpload": "从仓库自己的 CI 上传其 SCIP 索引。在 Motir 托管的仓库上，凭据由 Motir 管理；在导入的仓库上，由你自己创建。",
     "metaTitleDifficulty": "难度等级 · Motir 文档",
     "metaDescriptionDifficulty": "工作项可以设置的四个难度等级、我们建议每个等级使用的模型，以及每个任务的成本。",
     "metaTitleSkills": "技能 · Motir 文档",
@@ -887,6 +889,7 @@
     "sandbox": "沙箱",
     "publicAddress": "公开地址",
     "sentry": "Sentry",
+    "ciScipUpload": "从 CI 上传 SCIP",
     "difficulty": "难度等级",
     "skills": "技能",
     "claudeCodeConnector": "Claude Code 连接器",
@@ -900,6 +903,7 @@
     "descSandbox": "智能体运行工作所在的托管沙箱。",
     "descPublicAddress": "项目的 motir.co 地址、你已拥有的域名及其 DNS 记录，以及你的工作区名称。",
     "descSentry": "把 Sentry 错误变成缺陷工作项，并在缺陷完成后于 Sentry 中将其解决。",
+    "descCiScipUpload": "让仓库自己的 CI 上传其 SCIP 索引，获得精确的代码导航。",
     "descDifficulty": "每个难度等级的含义、适合运行的模型，以及每个任务的成本。",
     "descSkills": "在你的智能体中安装 Motir 的技能，以及使用每个技能时该说什么。",
     "descClaudeCodeConnector": "用你的 Motir 账户、无需令牌，从 claude.ai 或通过一条命令把 Motir 连接到 Claude Code。",
@@ -953,7 +957,13 @@
       "copySandboxSignIn": "复制登录命令",
       "copySandboxLink": "复制关联命令",
       "copySandboxCheck": "复制检查命令",
-      "sandboxAgentProfile": "智能体配置文件"
+      "sandboxAgentProfile": "智能体配置文件",
+      "captionScipHostedWorkflow": "Motir 托管的仓库",
+      "captionScipImportedWorkflow": "导入的仓库",
+      "captionScipShellForm": "GitLab CI",
+      "copyScipHostedWorkflow": "复制托管仓库的工作流",
+      "copyScipImportedWorkflow": "复制导入仓库的工作流",
+      "copyScipShellForm": "复制 GitLab CI 作业"
     }
   },
   "notFound": {

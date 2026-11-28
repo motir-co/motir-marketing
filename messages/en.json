@@ -869,6 +869,8 @@
     "metaDescriptionPublicAddress": "Where a public project answers — its motir.co address, or a domain you already own with the DNS records it needs — and how your workspace’s one name under motir.site works.",
     "metaTitleSentry": "Sentry · Motir docs",
     "metaDescriptionSentry": "Connect Sentry to a Motir project so new errors arrive as bug work items, and fixing the bug resolves the error in Sentry.",
+    "metaTitleCiScipUpload": "CI SCIP upload · Motir docs",
+    "metaDescriptionCiScipUpload": "Upload a repository’s SCIP index from its own CI. On a Motir-hosted repository Motir manages the credential; on an imported one you mint it.",
     "metaTitleDifficulty": "Difficulty levels · Motir docs",
     "metaDescriptionDifficulty": "The four difficulty levels a work item can carry, and the models we suggest running each level on, with what a task costs.",
     "metaTitleSkills": "Skills · Motir docs",
@@ -897,6 +899,7 @@
     "sandbox": "Sandbox",
     "publicAddress": "Public address",
     "sentry": "Sentry",
+    "ciScipUpload": "CI SCIP upload",
     "difficulty": "Difficulty levels",
     "skills": "Skills",
     "claudeCodeConnector": "Claude Code connector",
@@ -910,6 +913,7 @@
     "descSandbox": "The hosted sandbox an agent runs work in.",
     "descPublicAddress": "Your project’s motir.co address, a domain you already own and its DNS records, and your workspace’s name.",
     "descSentry": "Turn Sentry errors into bug work items, and resolve them in Sentry when the bug is done.",
+    "descCiScipUpload": "Let a repository’s own CI upload its SCIP index for precise code navigation.",
     "descDifficulty": "What each difficulty level means, and which models to run it on, with the cost per task.",
     "descSkills": "Install Motir’s skills in your agent, and what to say to use each one.",
     "descClaudeCodeConnector": "Connect Motir to Claude Code with your Motir account and no token, from claude.ai or with one command.",
@@ -963,7 +967,13 @@
       "copySandboxSignIn": "Copy the sign-in command",
       "copySandboxLink": "Copy the link command",
       "copySandboxCheck": "Copy the check command",
-      "sandboxAgentProfile": "Agent profile"
+      "sandboxAgentProfile": "Agent profile",
+      "captionScipHostedWorkflow": "a Motir-hosted repository",
+      "captionScipImportedWorkflow": "an imported repository",
+      "captionScipShellForm": "GitLab CI",
+      "copyScipHostedWorkflow": "Copy the hosted repository workflow",
+      "copyScipImportedWorkflow": "Copy the imported repository workflow",
+      "copyScipShellForm": "Copy the GitLab CI job"
     }
   },
   "notFound": {

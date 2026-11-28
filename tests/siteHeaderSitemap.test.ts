@@ -45,6 +45,8 @@ describe('the sitemap', () => {
         '/docs/public-address',
         // MOTIR-6007 — the Sentry integration guide.
         '/docs/sentry',
+        // MOTIR-12342 — a repository's CI uploading its own SCIP index.
+        '/docs/ci-scip-upload',
         // MOTIR-6016 — the difficulty levels guide.
         '/docs/difficulty',
         // MOTIR-6717 — installing Motir's skills in your agent.

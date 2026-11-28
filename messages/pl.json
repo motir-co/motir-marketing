@@ -874,6 +874,8 @@
     "metaDescriptionPublicAddress": "Gdzie odpowiada projekt publiczny — pod adresem motir.co albo na domenie, którą już masz, z potrzebnymi rekordami DNS — i jak działa jedna nazwa Twojego obszaru roboczego w motir.site.",
     "metaTitleSentry": "Sentry · Dokumentacja Motir",
     "metaDescriptionSentry": "Połącz Sentry z projektem w aplikacji Motir, by nowe błędy trafiały jako elementy robocze typu Błąd, a naprawienie błędu rozwiązywało go w Sentry.",
+    "metaTitleCiScipUpload": "Przesyłanie SCIP z CI · Dokumentacja Motir",
+    "metaDescriptionCiScipUpload": "Przesyłaj indeks SCIP repozytorium z jego własnego CI. W repozytorium hostowanym przez Motir dane uwierzytelniające zarządza Motir; w zaimportowanym tworzysz je sam.",
     "metaTitleDifficulty": "Poziomy trudności · Dokumentacja Motir",
     "metaDescriptionDifficulty": "Cztery poziomy trudności, jakie może mieć element roboczy, modele, które proponujemy dla każdego poziomu, i koszt jednego zadania.",
     "metaTitleSkills": "Umiejętności · Dokumentacja Motir",
@@ -902,6 +904,7 @@
     "sandbox": "Piaskownica",
     "publicAddress": "Adres publiczny",
     "sentry": "Sentry",
+    "ciScipUpload": "Przesyłanie SCIP z CI",
     "difficulty": "Poziomy trudności",
     "skills": "Umiejętności",
     "claudeCodeConnector": "Claude Code connector",
@@ -915,6 +918,7 @@
     "descSandbox": "Hostowana piaskownica, w której agent wykonuje pracę.",
     "descPublicAddress": "Adres motir.co Twojego projektu, domena, którą już masz, z jej rekordami DNS, oraz nazwa Twojego obszaru roboczego.",
     "descSentry": "Zamieniaj błędy z Sentry w elementy robocze typu Błąd i rozwiązuj je w Sentry, gdy błąd jest gotowy.",
+    "descCiScipUpload": "Pozwól własnemu CI repozytorium przesyłać indeks SCIP, aby nawigacja po kodzie była precyzyjna.",
     "descDifficulty": "Co oznacza każdy poziom trudności, na jakich modelach go uruchamiać i ile kosztuje zadanie.",
     "descSkills": "Zainstaluj umiejętności Motir w swoim agencie i dowiedz się, co powiedzieć, by użyć każdej z nich.",
     "descClaudeCodeConnector": "Połącz Motir z Claude Code kontem Motir, bez tokenu — z claude.ai lub jednym poleceniem.",
@@ -968,7 +972,13 @@
       "copySandboxSignIn": "Skopiuj polecenie logowania",
       "copySandboxLink": "Skopiuj polecenie powiązania",
       "copySandboxCheck": "Skopiuj polecenie sprawdzenia",
-      "sandboxAgentProfile": "Profil agenta"
+      "sandboxAgentProfile": "Profil agenta",
+      "captionScipHostedWorkflow": "repozytorium hostowane przez Motir",
+      "captionScipImportedWorkflow": "repozytorium zaimportowane",
+      "captionScipShellForm": "GitLab CI",
+      "copyScipHostedWorkflow": "Kopiuj workflow repozytorium hostowanego",
+      "copyScipImportedWorkflow": "Kopiuj workflow repozytorium zaimportowanego",
+      "copyScipShellForm": "Kopiuj zadanie GitLab CI"
     }
   },
   "notFound": {

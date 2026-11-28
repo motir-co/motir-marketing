@@ -869,6 +869,8 @@
     "metaDescriptionPublicAddress": "Waar een openbaar project antwoordt — op zijn motir.co-adres, of op een domein dat je al bezit met de DNS-records die het nodig heeft — en hoe de ene naam van je werkruimte onder motir.site werkt.",
     "metaTitleSentry": "Sentry · Motir-docs",
     "metaDescriptionSentry": "Koppel Sentry aan een Motir-project, zodat nieuwe fouten binnenkomen als bug-werkitems en het oplossen van de bug de fout in Sentry afhandelt.",
+    "metaTitleCiScipUpload": "SCIP uploaden vanuit CI · Motir-documentatie",
+    "metaDescriptionCiScipUpload": "Upload de SCIP-index van een repository vanuit de eigen CI. Bij een door Motir gehoste repository beheert Motir de gegevens; bij een geïmporteerde maakt u ze zelf aan.",
     "metaTitleDifficulty": "Moeilijkheidsniveaus · Motir-docs",
     "metaDescriptionDifficulty": "De vier moeilijkheidsniveaus die een werkitem kan hebben, de modellen die we per niveau aanraden en wat een taak kost.",
     "metaTitleSkills": "Skills · Motir-docs",
@@ -897,6 +899,7 @@
     "sandbox": "Sandbox",
     "publicAddress": "Openbaar adres",
     "sentry": "Sentry",
+    "ciScipUpload": "SCIP uploaden vanuit CI",
     "difficulty": "Moeilijkheidsniveaus",
     "skills": "Skills",
     "claudeCodeConnector": "Claude Code connector",
@@ -910,6 +913,7 @@
     "descSandbox": "De gehoste sandbox waarin een agent werk uitvoert.",
     "descPublicAddress": "Het motir.co-adres van je project, een domein dat je al bezit met zijn DNS-records, en de naam van je werkruimte.",
     "descSentry": "Maak van Sentry-fouten bug-werkitems, en handel ze af in Sentry zodra de bug klaar is.",
+    "descCiScipUpload": "Laat de eigen CI van een repository de SCIP-index uploaden voor precieze codenavigatie.",
     "descDifficulty": "Wat elk moeilijkheidsniveau betekent, op welke modellen je het draait en wat een taak kost.",
     "descSkills": "Installeer de skills van Motir in je agent, en wat je zegt om elke skill te gebruiken.",
     "descClaudeCodeConnector": "Koppel Motir aan Claude Code met je Motir-account en zonder token, vanaf claude.ai of met één commando.",
@@ -963,7 +967,13 @@
       "copySandboxSignIn": "De inlogopdracht kopiëren",
       "copySandboxLink": "De koppelopdracht kopiëren",
       "copySandboxCheck": "De controleopdracht kopiëren",
-      "sandboxAgentProfile": "Agentprofiel"
+      "sandboxAgentProfile": "Agentprofiel",
+      "captionScipHostedWorkflow": "een door Motir gehoste repository",
+      "captionScipImportedWorkflow": "een geïmporteerde repository",
+      "captionScipShellForm": "GitLab CI",
+      "copyScipHostedWorkflow": "Workflow voor gehoste repository kopiëren",
+      "copyScipImportedWorkflow": "Workflow voor geïmporteerde repository kopiëren",
+      "copyScipShellForm": "GitLab CI-job kopiëren"
     }
   },
   "notFound": {

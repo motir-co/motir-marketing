@@ -874,6 +874,8 @@
     "metaDescriptionPublicAddress": "Wo ein öffentliches Projekt antwortet – unter seiner motir.co-Adresse oder einer Domain, die Ihnen bereits gehört, mit den DNS-Einträgen, die sie braucht – und wie der eine Name Ihres Arbeitsbereichs unter motir.site funktioniert.",
     "metaTitleSentry": "Sentry · Motir-Dokumentation",
     "metaDescriptionSentry": "Verbinden Sie Sentry mit einem Motir-Projekt, damit neue Fehler als Bug-Arbeitselemente ankommen und die Behebung des Bugs den Fehler in Sentry auflöst.",
+    "metaTitleCiScipUpload": "CI-SCIP-Upload · Motir-Doku",
+    "metaDescriptionCiScipUpload": "Laden Sie den SCIP-Index eines Repositorys aus seiner eigenen CI hoch. Bei einem von Motir gehosteten Repository verwaltet Motir die Zugangsdaten; bei einem importierten erstellen Sie sie selbst.",
     "metaTitleDifficulty": "Schwierigkeitsstufen · Motir-Dokumentation",
     "metaDescriptionDifficulty": "Die vier Schwierigkeitsstufen, die ein Arbeitselement haben kann, die Modelle, die wir für jede Stufe empfehlen, und was eine Aufgabe kostet.",
     "metaTitleSkills": "Skills · Motir-Dokumentation",
@@ -902,6 +904,7 @@
     "sandbox": "Sandbox",
     "publicAddress": "Öffentliche Adresse",
     "sentry": "Sentry",
+    "ciScipUpload": "CI-SCIP-Upload",
     "difficulty": "Schwierigkeitsstufen",
     "skills": "Skills",
     "claudeCodeConnector": "Claude Code connector",
@@ -915,6 +918,7 @@
     "descSandbox": "Die gehostete Sandbox, in der ein Agent Arbeit ausführt.",
     "descPublicAddress": "Die motir.co-Adresse Ihres Projekts, eine Domain, die Ihnen bereits gehört, mit ihren DNS-Einträgen, und der Name Ihres Arbeitsbereichs.",
     "descSentry": "Machen Sie Sentry-Fehler zu Bug-Arbeitselementen, und lösen Sie sie in Sentry auf, wenn der Bug erledigt ist.",
+    "descCiScipUpload": "Lassen Sie die eigene CI eines Repositorys seinen SCIP-Index für präzise Code-Navigation hochladen.",
     "descDifficulty": "Was jede Schwierigkeitsstufe bedeutet und auf welchen Modellen Sie sie ausführen, mit den Kosten pro Aufgabe.",
     "descSkills": "Installieren Sie die Skills von Motir in Ihrem Agenten, und erfahren Sie, was Sie sagen, um jeden zu nutzen.",
     "descClaudeCodeConnector": "Verbinden Sie Motir mit Claude Code über Ihr Motir-Konto und ohne Token – von claude.ai aus oder mit einem Befehl.",
@@ -968,7 +972,13 @@
       "copySandboxSignIn": "Den Anmeldebefehl kopieren",
       "copySandboxLink": "Den Verknüpfungsbefehl kopieren",
       "copySandboxCheck": "Den Prüfbefehl kopieren",
-      "sandboxAgentProfile": "Agent-Profil"
+      "sandboxAgentProfile": "Agent-Profil",
+      "captionScipHostedWorkflow": "ein von Motir gehostetes Repository",
+      "captionScipImportedWorkflow": "ein importiertes Repository",
+      "captionScipShellForm": "GitLab CI",
+      "copyScipHostedWorkflow": "Workflow für gehostete Repositorys kopieren",
+      "copyScipImportedWorkflow": "Workflow für importierte Repositorys kopieren",
+      "copyScipShellForm": "GitLab-CI-Job kopieren"
     }
   },
   "notFound": {

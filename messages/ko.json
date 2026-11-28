@@ -862,6 +862,8 @@
     "metaDescriptionPublicAddress": "공개 프로젝트가 응답하는 곳 — motir.co 주소, 또는 필요한 DNS 레코드를 갖춘 이미 보유한 도메인 — 과 motir.site 아래 워크스페이스 이름 하나가 작동하는 방식을 안내합니다.",
     "metaTitleSentry": "Sentry · Motir 문서",
     "metaDescriptionSentry": "Sentry를 Motir 프로젝트에 연결하면 새 오류가 버그 작업 항목으로 들어오고, 버그를 고치면 Sentry의 오류가 해결 처리됩니다.",
+    "metaTitleCiScipUpload": "CI에서 SCIP 업로드 · Motir 문서",
+    "metaDescriptionCiScipUpload": "저장소 자체 CI에서 SCIP 인덱스를 업로드하세요. Motir가 호스팅하는 저장소는 Motir가 자격 증명을 관리하고, 가져온 저장소는 직접 만듭니다.",
     "metaTitleDifficulty": "난이도 · Motir 문서",
     "metaDescriptionDifficulty": "작업 항목에 지정할 수 있는 네 가지 난이도와 각 난이도에 권장하는 모델, 그리고 작업당 비용.",
     "metaTitleSkills": "스킬 · Motir 문서",
@@ -890,6 +892,7 @@
     "sandbox": "샌드박스",
     "publicAddress": "공개 주소",
     "sentry": "Sentry",
+    "ciScipUpload": "CI에서 SCIP 업로드",
     "difficulty": "난이도",
     "skills": "스킬",
     "claudeCodeConnector": "Claude Code 커넥터",
@@ -903,6 +906,7 @@
     "descSandbox": "에이전트가 작업을 수행하는 호스팅 샌드박스.",
     "descPublicAddress": "프로젝트의 motir.co 주소, DNS 레코드를 갖춘 이미 보유한 도메인, 그리고 워크스페이스 이름.",
     "descSentry": "Sentry 오류를 버그 작업 항목으로 바꾸고, 버그가 완료되면 Sentry에서 해결 처리합니다.",
+    "descCiScipUpload": "저장소의 CI가 SCIP 인덱스를 업로드하게 하여 정확한 코드 탐색을 사용하세요.",
     "descDifficulty": "각 난이도의 의미, 실행에 쓸 모델, 그리고 작업당 비용.",
     "descSkills": "에이전트에 Motir 스킬을 설치하는 방법과 각 스킬을 쓰기 위해 할 말.",
     "descClaudeCodeConnector": "claude.ai에서 또는 명령 한 줄로, 토큰 없이 Motir 계정으로 Motir를 Claude Code에 연결합니다.",
@@ -956,7 +960,13 @@
       "copySandboxSignIn": "로그인 명령 복사",
       "copySandboxLink": "연결 명령 복사",
       "copySandboxCheck": "확인 명령 복사",
-      "sandboxAgentProfile": "에이전트 프로필"
+      "sandboxAgentProfile": "에이전트 프로필",
+      "captionScipHostedWorkflow": "Motir가 호스팅하는 저장소",
+      "captionScipImportedWorkflow": "가져온 저장소",
+      "captionScipShellForm": "GitLab CI",
+      "copyScipHostedWorkflow": "호스팅 저장소 워크플로 복사",
+      "copyScipImportedWorkflow": "가져온 저장소 워크플로 복사",
+      "copyScipShellForm": "GitLab CI 작업 복사"
     }
   },
   "notFound": {
