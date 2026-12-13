@@ -313,6 +313,36 @@ jobs:
       # check of the thing being shipped rather than of some other deployment.
       - run: pnpm test:seam
 
+  # The SCIP index (MOTIR-12844) — the precise code facts Motir's code graph serves
+  # for this repository, built here in CI and uploaded straight to the code graph
+  # instead of on its precise worker (MOTIR-12376: a CI upload wins over the
+  # worker's run of the same commit, indexer and root). A thin caller of
+  # motir-core's shared workflow, pinned to @main so a fix there reaches every
+  # repository with no edit here. One root: the repository root, which holds the
+  # only tsconfig.json.
+  #
+  # The upload credential (the MOTIR_SCIP_UPLOAD_TOKEN secret and the
+  # MOTIR_CODEGRAPH_REPOSITORY_ID / MOTIR_CODEGRAPH_UPLOAD_URL variables) is set in
+  # this repository's settings (MOTIR-12840). Until then the job ends green with
+  # `skipped: not configured for SCIP upload`. A pull request's run prints its
+  # skip and uploads nothing: only the default branch is uploaded. It is not a
+  # `needs` of `deploy`: a release must not wait on, or fail with, an index.
+  scip:
+    name: SCIP index
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    uses: motir-co/motir-core/.github/workflows/scip-upload.yml@main
+    with:
+      indexer: scip-typescript
+      root: .
+      node-version: '22'
+      index-command: |
+        set -euo pipefail
+        export HUSKY=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+        corepack enable
+        pnpm install --frozen-lockfile
+        npx --yes @sourcegraph/scip-typescript@0.6.2 index --output index.scip
+    secrets: inherit
+
   # ── The RELEASE: motir.co on Cloudflare Workers (MOTIR-10637) ───────────
   #
   # `motir-core/docs/decisions/marketing-site-hosting.md` Q3 fixed the shape —
