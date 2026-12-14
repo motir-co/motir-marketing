@@ -48,7 +48,7 @@ _上传凭据_ 会列出仓库的凭据，并显示 _名称_、_前缀_、_创�
 
 ## 其他任何 CI：Shell 形式 {#shell}
 
-工作流运行的是一个普通的 Shell 脚本，任何 CI 都可以运行同一个文件。它需要 在 x86-64 主机上的 `bash`、`curl`、`jq` 和 `docker`。下面是一个 GitLab CI 作业示例，令牌和仓库 ID 以相同名称保存为受遮盖的 CI/CD 变量：
+工作流运行的是一个普通的 Shell 脚本，任何 CI 都可以运行同一个文件。它需要在 x86-64 主机上安装 `bash`、`curl`、`jq` 和 `docker`。下面是一个 GitLab CI 作业示例，令牌和仓库 ID 以相同名称保存为受遮盖的 CI/CD 变量：
 
 {{slot:shellForm}}
 
