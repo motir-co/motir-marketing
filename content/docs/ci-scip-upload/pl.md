@@ -1,5 +1,5 @@
 ---
-source: 7d725629a8e5
+source: 8214d8a7fc85
 ---
 
 Graf kodu Motir indeksuje każde repozytorium za pomocą tree-sitter, a dla języków, które potrafi zbudować, uruchamia też indekser SCIP we własnej piaskownicy. Daje to precyzyjne „przejdź do definicji” i „znajdź odwołania”. Gdy piaskownica nie może zainstalować ani zbudować kodu (prywatny rejestr, łańcuch narzędzi, którego nie ma, build wymagający sekretów), indekser może zamiast niej uruchomić własne CI i przesłać plik SCIP. Ta strona pokazuje, jak to zrobić.
@@ -66,21 +66,19 @@ Uruchamiaj go tylko na gałęzi domyślnej. Odczytuje te zmienne:
 | `MOTIR_SCIP_INDEXER`            | Nazwa indeksera, na przykład `scip-typescript` lub `scip-go`.                                              |
 | `MOTIR_SCIP_ROOT`               | Opcjonalna. Katalog główny projektu do zindeksowania; domyślnie katalog główny repozytorium.               |
 | `MOTIR_SCIP_INSTALL_COMMAND`    | Opcjonalna. Instalacja uruchamiana zamiast tej, którą graf kodu Motir wybiera dla katalogu głównego.       |
-| `MOTIR_SCIP_WAIT_SECONDS`       | Opcjonalna. Jak długo czekać na przyjęcie przesłania; domyślnie 1800.                                      |
 
 Na innym stosie zmień tylko indekser: `indexer` w workflow albo `MOTIR_SCIP_INDEXER` w wersji powłoki, a do tego zmienne commita, gałęzi i gałęzi domyślnej, które udostępnia CI. Nie piszesz polecenia indeksowania ani wersji łańcucha narzędzi: skrypt buduje indeks tak jak graf kodu Motir, w obrazie indeksera samego grafu kodu, więc workflow zawiera tylko `indexer` i `root`. Ustaw `install-command` (`MOTIR_SCIP_INSTALL_COMMAND`) tylko wtedy, gdy instalacja grafu kodu dla Twojego katalogu głównego nie potrafi zainstalować projektu.
 
 Kończy się jednym z tych kodów:
 
-- `0` — przyjęte, zastąpione nowszym przesłaniem tego samego commita lub pominięte.
-- `1` — odrzucone przez przesyłanie (wypisywany jest status HTTP i kod) lub przez przyjmowanie (wypisywany jest powód).
+- `0` — zaakceptowane (wypisywany jest identyfikator przesłania i jego stan) lub pominięte.
+- `1` — odrzucone przez żądanie przesłania (wypisywany jest status HTTP i kod) lub dlatego, że host przesyłania nie obsługuje takiego indeksera.
 - `2` — brakuje ustawienia lub instalacja, kompilacja lub indeksowanie nie powiodło się, przed jakimkolwiek żądaniem.
-- `3` — nadal przyjmowane, gdy skończył się czas oczekiwania; przyjmowanie może się jeszcze zakończyć.
 - `4` — nie udało się połączyć z grafem kodu mimo ponownych prób.
 
 ## Co zgłasza przesyłanie {#states}
 
-Skrypt przesyła plik raz, a potem odczytuje stan przesłania, aż się ustali, wypisując wiersz dla każdego kroku: `indexing:`, `uploading:`, `uploaded:`, potem `ingested:`, gdy dane są przyjęte, `superseded:`, gdy zastąpiło je nowsze przesłanie tego samego commita, indeksera i katalogu głównego (liczy się tamto), albo `refused:` z powodem. `retrying:` oznacza, że graf kodu był zajęty lub nieosiągalny i żądanie jest ponawiane.
+Skrypt przesyła plik raz i na tym kończy, wypisując wiersz dla każdego kroku: `indexing:`, `uploading:`, potem `accepted:` z identyfikatorem przesłania i stanem, w którym graf kodu je zaakceptował. `retrying:` oznacza, że graf kodu był zajęty lub nieosiągalny i żądanie jest ponawiane, a `refused:` podaje powód, gdy żądanie przesłania zostanie odrzucone. Zielone zadanie oznacza, że graf kodu zaakceptował przesłanie, a nie że jego dane są już przyjęte: od tej chwili graf kodu sam ponawia nieudane przyjmowanie przez własną kolejkę zadań, a gdy żadne przesłanie nie zostanie przyjęte, sam indeksuje commit. Zajęty graf kodu nigdy nie jest awarią Twojego CI.
 
 ## Odmowy i co zrobić {#refusals}
 
@@ -89,9 +87,6 @@ Skrypt przesyła plik raz, a potem odczytuje stan przesłania, aż się ustali, 
 | Wywołanie tworzenia, wyświetlania lub unieważniania dla repozytorium hostowanego odpowiada, że _Motir wewnętrznie zarządza danymi uwierzytelniającymi przesyłania tego repozytorium_ | Nic. Motir zarządza tymi danymi uwierzytelniającymi; dodaj workflow i pozwól mu działać.                                                                                                                             |
 | `error: MOTIR_SCIP_UPLOAD_TOKEN is not set`                                                                                                                                          | Hostowane: Motir jeszcze nie zainstalował danych uwierzytelniających; uruchom ponownie po pierwszym indeksowaniu repozytorium. Zaimportowane: zapisz token jako sekret `{{value:tokenSecret}}`.                      |
 | `refused: the upload answered HTTP 401`                                                                                                                                              | Zaimportowane: dane uwierzytelniające zostały unieważnione lub błędnie wpisane; utwórz nowe i zastąp sekret. Hostowane: zadanie wystartowało, zanim Motir zastąpił dane uwierzytelniające; uruchom zadanie ponownie. |
-| `refused: … not_default_branch`                                                                                                                                                      | Commit nie jest na gałęzi domyślnej. Przesyłaj tylko z uruchomienia na gałęzi domyślnej.                                                                                                                             |
-| `refused: … commit_not_indexed`                                                                                                                                                      | Graf kodu nie zindeksował tego commita. Upewnij się, że jest wypchnięty na gałąź domyślną, poczekaj na jego indeksowanie i uruchom ponownie.                                                                         |
-| `timeout:` (kod 3)                                                                                                                                                                   | Przyjmowanie nadal trwa i może zakończyć się samo. Wydłuż czas oczekiwania albo uruchom ponownie później, jeśli commitowi nadal brakuje precyzyjnych danych.                                                         |
 | `unreachable:` (kod 4)                                                                                                                                                               | Nie udało się połączyć z grafem kodu mimo ponownych prób. Uruchom zadanie ponownie.                                                                                                                                  |
 | _Dane uwierzytelniające przesyłania_ zgłaszają, że repozytorium _nie jest jeszcze zarejestrowane w grafie kodu Motir, więc nie utworzono danych uwierzytelniających._                | Repozytorium nie zostało jeszcze zindeksowane. Poczekaj na pierwsze indeksowanie, a potem utwórz je ponownie.                                                                                                        |
 | _Dane uwierzytelniające przesyłania_ zgłaszają, że repozytorium _ma już 5 aktywnych danych uwierzytelniających, więc nie utworzono nowych. Najpierw unieważnij jedne z nich._        | Unieważnij dane uwierzytelniające, których już nie używasz, a potem utwórz nowe.                                                                                                                                     |

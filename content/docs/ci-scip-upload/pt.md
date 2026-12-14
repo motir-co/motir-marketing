@@ -1,5 +1,5 @@
 ---
-source: 7d725629a8e5
+source: 8214d8a7fc85
 ---
 
 O grafo de código do Motir indexa cada repositório com tree-sitter e, para as linguagens que consegue compilar, também executa um indexador SCIP no próprio sandbox. Isso dá um "ir para a definição" e um "encontrar referências" precisos. Quando o sandbox não consegue instalar nem compilar seu código (um registry privado, uma toolchain que ele não tem, uma build que precisa de segredos), a sua própria CI pode executar o indexador e enviar o arquivo SCIP. Esta página mostra como.
@@ -66,21 +66,19 @@ Execute-o somente no branch padrão. Ele lê estas variáveis:
 | `MOTIR_SCIP_INDEXER`            | O nome do indexador, como `scip-typescript` ou `scip-go`.                                             |
 | `MOTIR_SCIP_ROOT`               | Opcional. A raiz do projeto a indexar; o padrão é a raiz do repositório.                              |
 | `MOTIR_SCIP_INSTALL_COMMAND`    | Opcional. Uma instalação executada no lugar da que o code graph da Motir escolhe para a raiz.         |
-| `MOTIR_SCIP_WAIT_SECONDS`       | Opcional. Quanto tempo esperar o envio ser ingerido; o padrão é 1800.                                 |
 
 Em outra stack, mude só o indexador: `indexer` no workflow, ou `MOTIR_SCIP_INDEXER` na forma em shell, além das variáveis de commit, branch e branch padrão que a sua CI fornece. Você não escreve comando de indexação nem versão de toolchain: o script constrói o índice como o code graph da Motir, na imagem de indexador do próprio code graph, então o workflow leva só `indexer` e `root`. Defina `install-command` (`MOTIR_SCIP_INSTALL_COMMAND`) apenas quando a instalação do code graph para a sua raiz não conseguir instalar o seu projeto.
 
 Ele sai com um destes códigos:
 
-- `0` — ingerido, substituído por um envio mais recente do mesmo commit, ou pulado.
-- `1` — recusado, pelo envio (o status HTTP e o código são impressos) ou pela ingestão (o motivo é impresso).
+- `0` — aceito (o id do envio e o seu estado são impressos), ou pulado.
+- `1` — recusado, pela requisição de envio (o status HTTP e o código são impressos) ou porque o host de envio não oferece esse indexador.
 - `2` — falta uma configuração ou a instalação, o build ou a indexação falhou, antes de qualquer requisição.
-- `3` — ainda em ingestão quando a espera acabou; a ingestão ainda pode terminar.
 - `4` — não foi possível acessar o grafo de código depois das novas tentativas.
 
 ## O que o envio informa {#states}
 
-O script envia o arquivo uma vez e depois lê o estado do envio até ele se definir, imprimindo uma linha para cada etapa: `indexing:`, `uploading:`, `uploaded:`, depois `ingested:` quando os dados entraram, `superseded:` quando um envio mais recente do mesmo commit, indexador e raiz o substituiu (esse é o que conta), ou `refused:` com o motivo. `retrying:` significa que o grafo de código estava ocupado ou inacessível e a requisição está sendo tentada de novo.
+O script envia o arquivo uma vez e para aí, imprimindo uma linha para cada etapa: `indexing:`, `uploading:`, depois `accepted:` com o id do envio e o estado em que o grafo de código o aceitou. `retrying:` significa que o grafo de código estava ocupado ou inacessível e a requisição está sendo tentada de novo, e `refused:` traz o motivo quando a requisição de envio é recusada. Um job verde significa que o grafo de código aceitou o envio, não que os dados já entraram: a partir daí o grafo de código tenta de novo uma ingestão que falhou, pela sua própria fila de jobs e, quando nenhum envio é ingerido, indexa o commit por conta própria. Um grafo de código ocupado nunca é uma falha do seu CI.
 
 ## Recusas e o que fazer {#refusals}
 
@@ -89,9 +87,6 @@ O script envia o arquivo uma vez e depois lê o estado do envio até ele se defi
 | Uma chamada para criar, listar ou revogar em um repositório hospedado responde que _o Motir gerencia internamente a credencial de envio deste repositório_ | Nada. O Motir gerencia essa credencial; adicione o workflow e deixe-o rodar.                                                                                                            |
 | `error: MOTIR_SCIP_UPLOAD_TOKEN is not set`                                                                                                                | Hospedado: o Motir ainda não instalou a credencial; execute de novo depois da primeira indexação do repositório. Importado: guarde o token como o segredo `{{value:tokenSecret}}`.      |
 | `refused: the upload answered HTTP 401`                                                                                                                    | Importado: a credencial foi revogada ou digitada errado; crie uma nova e substitua o segredo. Hospedado: o job começou antes de o Motir substituir a credencial; execute o job de novo. |
-| `refused: … not_default_branch`                                                                                                                            | O commit não está no branch padrão. Envie somente de uma execução no branch padrão.                                                                                                     |
-| `refused: … commit_not_indexed`                                                                                                                            | O grafo de código não indexou esse commit. Confira se ele foi enviado ao branch padrão, espere a indexação e execute de novo.                                                           |
-| `timeout:` (saída 3)                                                                                                                                       | A ingestão ainda está em andamento e pode terminar sozinha. Aumente a espera, ou execute de novo mais tarde se ainda faltarem dados precisos para o commit.                             |
 | `unreachable:` (saída 4)                                                                                                                                   | Não foi possível acessar o grafo de código depois das novas tentativas. Execute o job de novo.                                                                                          |
 | _Credenciais de envio_ diz que o repositório _ainda não está registrado no grafo de código do Motir, então nenhuma credencial foi criada._                 | O repositório ainda não foi indexado. Espere a primeira indexação e crie de novo.                                                                                                       |
 | _Credenciais de envio_ diz que o repositório _já tem 5 credenciais ativas, então nenhuma nova foi criada. Revogue uma primeiro._                           | Revogue uma credencial que você não usa mais e crie de novo.                                                                                                                            |

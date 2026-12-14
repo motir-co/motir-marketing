@@ -1,5 +1,5 @@
 ---
-source: 7d725629a8e5
+source: 8214d8a7fc85
 ---
 
 El grafo de código de Motir indexa cada repositorio con tree-sitter y, para los lenguajes que puede compilar, también ejecuta un indexador SCIP en su propio sandbox. Eso da un «ir a la definición» y un «buscar referencias» precisos. Cuando el sandbox no puede instalar ni compilar tu código (un registro privado, una cadena de herramientas que no incluye, una compilación que necesita secretos), tu propia CI puede ejecutar el indexador y subir el archivo SCIP. Esta página explica cómo.
@@ -66,21 +66,19 @@ Ejecútalo solo en la rama predeterminada. Lee estas variables:
 | `MOTIR_SCIP_INDEXER`            | El nombre del indexador, como `scip-typescript` o `scip-go`.                                                  |
 | `MOTIR_SCIP_ROOT`               | Opcional. La raíz del proyecto que se indexa; la predeterminada es la raíz del repositorio.                   |
 | `MOTIR_SCIP_INSTALL_COMMAND`    | Opcional. Una instalación que se ejecuta en lugar de la que el code graph de Motir elige para la raíz.        |
-| `MOTIR_SCIP_WAIT_SECONDS`       | Opcional. Cuánto esperar a que se ingiera la subida; el predeterminado es 1800.                               |
 
 En otro stack, cambia solo el indexador: `indexer` en el workflow, o `MOTIR_SCIP_INDEXER` en la forma de shell, además de las variables de commit, rama y rama predeterminada que proporcione tu CI. No escribes ningún comando de indexación ni versión de toolchain: el script construye el índice igual que el code graph de Motir, en la imagen de indexador del propio code graph, así que el workflow lleva solo `indexer` y `root`. Define `install-command` (`MOTIR_SCIP_INSTALL_COMMAND`) solo cuando la instalación del code graph para tu raíz no pueda instalar tu proyecto.
 
 Sale con uno de estos códigos:
 
-- `0` — ingerida, sustituida por una subida más reciente del mismo commit, u omitida.
-- `1` — rechazada, por la subida (se imprimen su estado HTTP y su código) o por la ingesta (se imprime su motivo).
+- `0` — aceptada (se imprimen el id de la subida y su estado) u omitida.
+- `1` — rechazada, por la petición de subida (se imprimen su estado HTTP y su código) o porque el host de subida no ofrece ese indexador.
 - `2` — falta un ajuste o la instalación, la compilación o la indexación falló, antes de cualquier petición.
-- `3` — aún se estaba ingiriendo cuando se agotó la espera; la ingesta puede terminar todavía.
 - `4` — no se pudo conectar con el grafo de código tras los reintentos.
 
 ## Qué informa la subida {#states}
 
-El script sube el archivo una vez y luego lee el estado de la subida hasta que se resuelve, imprimiendo una línea por cada paso: `indexing:`, `uploading:`, `uploaded:`, después `ingested:` cuando los datos están dentro, `superseded:` cuando una subida más reciente del mismo commit, indexador y raíz la sustituyó (esa es la que cuenta), o `refused:` con el motivo. `retrying:` significa que el grafo de código estaba ocupado o inaccesible y la petición se está reintentando.
+El script sube el archivo una vez y se detiene ahí, imprimiendo una línea por cada paso: `indexing:`, `uploading:`, después `accepted:` con el id de la subida y el estado en que el grafo de código la aceptó. `retrying:` significa que el grafo de código estaba ocupado o inaccesible y la petición se está reintentando, y `refused:` lleva el motivo cuando se rechaza la petición de subida. Un trabajo en verde significa que el grafo de código aceptó la subida, no que sus datos ya estén dentro: a partir de ahí el grafo de código reintenta una ingesta fallida mediante su propia cola de trabajos y, cuando ninguna subida se ingiere, indexa el commit por su cuenta. Un grafo de código ocupado nunca es un fallo de su CI.
 
 ## Rechazos y qué hacer {#refusals}
 
@@ -89,9 +87,6 @@ El script sube el archivo una vez y luego lee el estado de la subida hasta que s
 | Una llamada para crear, listar o revocar en un repositorio alojado responde que _Motir gestiona internamente la credencial de subida de este repositorio_ | Nada. Motir gestiona esa credencial; añade el workflow y déjalo ejecutarse.                                                                                                                 |
 | `error: MOTIR_SCIP_UPLOAD_TOKEN is not set`                                                                                                               | Alojado: Motir aún no ha instalado la credencial; vuelve a ejecutar tras la primera indexación del repositorio. Importado: guarda el token como el secreto `{{value:tokenSecret}}`.         |
 | `refused: the upload answered HTTP 401`                                                                                                                   | Importado: la credencial se revocó o se escribió mal; crea una nueva y sustituye el secreto. Alojado: el job empezó antes de que Motir sustituyera la credencial; vuelve a ejecutar el job. |
-| `refused: … not_default_branch`                                                                                                                           | El commit no está en la rama predeterminada. Sube solo desde una ejecución en la rama predeterminada.                                                                                       |
-| `refused: … commit_not_indexed`                                                                                                                           | El grafo de código no ha indexado ese commit. Asegúrate de que está enviado a la rama predeterminada, espera a su indexación y vuelve a ejecutar.                                           |
-| `timeout:` (salida 3)                                                                                                                                     | La ingesta sigue en curso y puede terminar por sí sola. Aumenta la espera, o vuelve a ejecutar más tarde si al commit aún le faltan datos precisos.                                         |
 | `unreachable:` (salida 4)                                                                                                                                 | No se pudo conectar con el grafo de código tras los reintentos. Vuelve a ejecutar el job.                                                                                                   |
 | _Credenciales de subida_ dice que el repositorio _todavía no está registrado en el grafo de código de Motir, así que no se creó ninguna credencial._      | El repositorio aún no se ha indexado. Espera a su primera indexación y vuelve a crearla.                                                                                                    |
 | _Credenciales de subida_ dice que el repositorio _ya tiene 5 credenciales activas, así que no se creó ninguna nueva. Revoca una primero._                 | Revoca una credencial que ya no uses y vuelve a crear una.                                                                                                                                  |

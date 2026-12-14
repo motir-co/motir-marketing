@@ -1,5 +1,5 @@
 ---
-source: 7d725629a8e5
+source: 8214d8a7fc85
 ---
 
 Il grafo del codice di Motir indicizza ogni repository con tree-sitter e, per i linguaggi che sa compilare, esegue anche un indicizzatore SCIP nella propria sandbox. Questo dà un «vai alla definizione» e un «trova riferimenti» precisi. Quando la sandbox non riesce a installare o compilare il tuo codice (un registry privato, una toolchain che non include, una build che richiede segreti), può essere la tua CI a eseguire l’indicizzatore e a caricare il file SCIP. Questa pagina spiega come.
@@ -66,21 +66,19 @@ Eseguilo solo sul branch predefinito. Legge queste variabili:
 | `MOTIR_SCIP_INDEXER`            | Il nome dell’indicizzatore, ad esempio `scip-typescript` o `scip-go`.                                          |
 | `MOTIR_SCIP_ROOT`               | Facoltativo. La radice del progetto da indicizzare; la predefinita è la radice del repository.                 |
 | `MOTIR_SCIP_INSTALL_COMMAND`    | Facoltativo. Un’installazione eseguita al posto di quella scelta dal code graph di Motir per la radice.        |
-| `MOTIR_SCIP_WAIT_SECONDS`       | Facoltativo. Quanto attendere che il caricamento venga acquisito; il predefinito è 1800.                       |
 
 Su un altro stack, cambia solo l’indicizzatore: `indexer` nel workflow, oppure `MOTIR_SCIP_INDEXER` nella forma shell, più le variabili di commit, branch e branch predefinito fornite dalla tua CI. Non scrivi alcun comando di indicizzazione né versione della toolchain: lo script costruisce l’indice come il code graph di Motir, nell’immagine dell’indicizzatore del code graph stesso, così il workflow contiene solo `indexer` e `root`. Imposta `install-command` (`MOTIR_SCIP_INSTALL_COMMAND`) solo quando l’installazione del code graph per la tua radice non riesce a installare il progetto.
 
 Esce con uno di questi codici:
 
-- `0` — acquisito, sostituito da un caricamento più recente dello stesso commit, oppure saltato.
-- `1` — rifiutato, dal caricamento (vengono stampati il suo stato HTTP e il codice) o dall’acquisizione (viene stampato il motivo).
+- `0` — accettato (vengono stampati l’id del caricamento e il suo stato), oppure saltato.
+- `1` — rifiutato, dalla richiesta di caricamento (vengono stampati il suo stato HTTP e il codice) o perché l’host di caricamento non offre quell’indicizzatore.
 - `2` — manca un’impostazione o l’installazione, la build o l’indicizzazione è fallita, prima di qualsiasi richiesta.
-- `3` — ancora in acquisizione quando l’attesa è scaduta; l’acquisizione può ancora concludersi.
 - `4` — il grafo del codice non è stato raggiungibile dopo i tentativi.
 
 ## Cosa riporta il caricamento {#states}
 
-Lo script carica il file una volta e poi legge lo stato del caricamento finché non si stabilizza, stampando una riga per ogni passo: `indexing:`, `uploading:`, `uploaded:`, poi `ingested:` quando i dati sono acquisiti, `superseded:` quando un caricamento più recente dello stesso commit, indicizzatore e radice lo ha sostituito (conta quello), oppure `refused:` con il motivo. `retrying:` significa che il grafo del codice era occupato o irraggiungibile e la richiesta viene ritentata.
+Lo script carica il file una volta e si ferma lì, stampando una riga per ogni passo: `indexing:`, `uploading:`, poi `accepted:` con l’id del caricamento e lo stato in cui il grafo del codice lo ha accettato. `retrying:` significa che il grafo del codice era occupato o irraggiungibile e la richiesta viene ritentata, e `refused:` riporta il motivo quando la richiesta di caricamento viene rifiutata. Un job verde significa che il grafo del codice ha accettato il caricamento, non che i suoi dati siano già dentro: da lì il grafo del codice ritenta da sé un’acquisizione fallita tramite la propria coda di job e, quando nessun caricamento viene acquisito, indicizza il commit per conto suo. Un grafo del codice occupato non è mai un fallimento della vostra CI.
 
 ## Rifiuti e cosa fare {#refusals}
 
@@ -89,9 +87,6 @@ Lo script carica il file una volta e poi legge lo stato del caricamento finché 
 | Una chiamata per creare, elencare o revocare su un repository ospitato risponde che _Motir gestisce internamente la credenziale di caricamento di questo repository_ | Niente. Motir gestisce quella credenziale; aggiungi il workflow e lascialo girare.                                                                                                             |
 | `error: MOTIR_SCIP_UPLOAD_TOKEN is not set`                                                                                                                          | Ospitato: Motir non ha ancora installato la credenziale; riesegui dopo la prima indicizzazione del repository. Importato: salva il token come segreto `{{value:tokenSecret}}`.                 |
 | `refused: the upload answered HTTP 401`                                                                                                                              | Importato: la credenziale è stata revocata o digitata male; creane una nuova e sostituisci il segreto. Ospitato: il job è partito prima che Motir sostituisse la credenziale; riesegui il job. |
-| `refused: … not_default_branch`                                                                                                                                      | Il commit non è sul branch predefinito. Carica solo da un’esecuzione sul branch predefinito.                                                                                                   |
-| `refused: … commit_not_indexed`                                                                                                                                      | Il grafo del codice non ha indicizzato quel commit. Assicurati che sia stato inviato al branch predefinito, attendi la sua indicizzazione e riesegui.                                          |
-| `timeout:` (uscita 3)                                                                                                                                                | L’acquisizione è ancora in corso e può concludersi da sola. Aumenta l’attesa, o riesegui più tardi se al commit mancano ancora dati precisi.                                                   |
 | `unreachable:` (uscita 4)                                                                                                                                            | Il grafo del codice non è stato raggiungibile dopo i tentativi. Riesegui il job.                                                                                                               |
 | _Credenziali di caricamento_ dice che il repository _non è ancora registrato nel grafo del codice di Motir, quindi non è stata creata alcuna credenziale._           | Il repository non è ancora stato indicizzato. Attendi la sua prima indicizzazione, poi creala di nuovo.                                                                                        |
 | _Credenziali di caricamento_ dice che il repository _ha già 5 credenziali attive, quindi non ne è stata creata una nuova. Revocane prima una._                       | Revoca una credenziale che non usi più, poi creane una nuova.                                                                                                                                  |
