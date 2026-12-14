@@ -44,8 +44,7 @@ jobs:
     uses: ${SCIP_UPLOAD_WORKFLOW_REF}
     with:
       indexer: scip-typescript
-      index-command: npm ci && npx --yes @sourcegraph/scip-typescript index
-      node-version: '22'
+      root: .
     secrets: inherit
 `
 
@@ -66,8 +65,7 @@ jobs:
     uses: ${SCIP_UPLOAD_WORKFLOW_REF}
     with:
       indexer: scip-go
-      index-command: go install github.com/scip-code/scip-go/cmd/scip-go@v0.2.9 && scip-go
-      go-version: stable
+      root: .
       repository-id: \${{ vars.${CODEGRAPH_REPOSITORY_ID_VARIABLE} }}
     secrets:
       ${SCIP_UPLOAD_TOKEN_SECRET}: \${{ secrets.${SCIP_UPLOAD_TOKEN_SECRET} }}
@@ -89,6 +87,5 @@ scip-upload:
     - export MOTIR_SCIP_BRANCH="$CI_COMMIT_BRANCH"
     - export MOTIR_SCIP_DEFAULT_BRANCH="$CI_DEFAULT_BRANCH"
     - export MOTIR_SCIP_INDEXER=scip-typescript
-    - export MOTIR_SCIP_INDEX_COMMAND='npm ci && npx --yes @sourcegraph/scip-typescript index'
     - bash scip-upload.sh
 `

@@ -1,5 +1,5 @@
 ---
-source: d11415dc6151
+source: 7d725629a8e5
 ---
 
 Le graphe de code de Motir indexe chaque dépôt avec tree-sitter et, pour les langages qu’il sait compiler, il exécute aussi un indexeur SCIP dans son propre bac à sable. Cela donne un « aller à la définition » et une « recherche des références » précis. Quand le bac à sable ne peut ni installer ni compiler votre code (un registre privé, une chaîne d’outils qu’il ne fournit pas, une compilation qui a besoin de secrets), votre propre CI peut exécuter l’indexeur à sa place et envoyer le fichier SCIP. Cette page explique comment.
@@ -48,7 +48,7 @@ _Identifiants d’envoi_ liste les identifiants du dépôt avec leurs colonnes _
 
 ## Toute autre CI : la forme shell {#shell}
 
-Le workflow exécute un simple script shell, et n’importe quelle CI peut exécuter le même fichier. Il a besoin de `bash`, `curl` et `jq`. Le voici sous forme de job GitLab CI, avec le jeton et l’ID du dépôt stockés comme variables CI/CD masquées sous les mêmes noms :
+Le workflow exécute un simple script shell, et n’importe quelle CI peut exécuter le même fichier. Il a besoin de `bash`, `curl`, `jq` et `docker` sur un hôte x86-64. Le voici sous forme de job GitLab CI, avec le jeton et l’ID du dépôt stockés comme variables CI/CD masquées sous les mêmes noms :
 
 {{slot:shellForm}}
 
@@ -64,18 +64,17 @@ Exécutez-le uniquement sur la branche par défaut. Il lit ces variables :
 | `MOTIR_SCIP_DEFAULT_BRANCH`     | La branche par défaut du dépôt. Une exécution sur toute autre branche affiche `skipped:` et se termine avec 0. |
 | `MOTIR_SCIP_EVENT`              | Facultatif. `pull_request` ou `pull_request_target` affiche `skipped:` et se termine avec 0.                   |
 | `MOTIR_SCIP_INDEXER`            | Le nom de l’indexeur, par exemple `scip-typescript` ou `scip-go`.                                              |
-| `MOTIR_SCIP_INDEX_COMMAND`      | La commande qui écrit le fichier SCIP. Le jeton est retiré de son environnement.                               |
 | `MOTIR_SCIP_ROOT`               | Facultatif. La racine du projet à indexer ; par défaut, la racine du dépôt.                                    |
-| `MOTIR_SCIP_FILE`               | Facultatif. Le fichier écrit par la commande, relatif à la racine ; par défaut `index.scip`.                   |
+| `MOTIR_SCIP_INSTALL_COMMAND`    | Facultatif. Une installation exécutée à la place de celle que le code graph de Motir choisit pour la racine.   |
 | `MOTIR_SCIP_WAIT_SECONDS`       | Facultatif. Combien de temps attendre l’ingestion de l’envoi ; par défaut 1800.                                |
 
-Sur une autre pile, changez seulement l’indexeur et sa commande : `indexer` et `index-command` dans le workflow (avec `node-version` ou `go-version` pour sa chaîne d’outils), ou `MOTIR_SCIP_INDEXER` et `MOTIR_SCIP_INDEX_COMMAND` dans la forme shell, plus les variables de commit, de branche et de branche par défaut que fournit votre CI.
+Sur une autre pile, changez seulement l’indexeur : `indexer` dans le workflow, ou `MOTIR_SCIP_INDEXER` dans la forme shell, plus les variables de commit, de branche et de branche par défaut que fournit votre CI. Vous n’écrivez ni commande d’indexation ni version de chaîne d’outils : le script construit l’index comme le code graph de Motir, dans l’image d’indexeur du code graph, de sorte que le workflow ne porte que `indexer` et `root`. Ne définissez `install-command` (`MOTIR_SCIP_INSTALL_COMMAND`) que si l’installation du code graph pour votre racine ne peut pas installer votre projet.
 
 Il se termine avec l’un de ces codes :
 
 - `0` — ingéré, remplacé par un envoi plus récent du même commit, ou ignoré.
 - `1` — refusé, par l’envoi (son statut HTTP et son code sont affichés) ou par l’ingestion (sa raison est affichée).
-- `2` — un paramètre manque ou la commande d’indexation a échoué, avant toute requête.
+- `2` — un paramètre manque ou l’installation, la compilation ou l’indexation a échoué, avant toute requête.
 - `3` — encore en cours d’ingestion quand l’attente a expiré ; l’ingestion peut encore aboutir.
 - `4` — le graphe de code n’a pas pu être joint après plusieurs tentatives.
 

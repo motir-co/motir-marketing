@@ -1,5 +1,5 @@
 ---
-source: d11415dc6151
+source: 7d725629a8e5
 ---
 
 De codegraaf van Motir indexeert elke repository met tree-sitter en voert voor de talen die hij kan bouwen ook een SCIP-indexer uit in zijn eigen sandbox. Dat geeft nauwkeurige ‘ga naar definitie’ en ‘vind verwijzingen’. Als de sandbox je code niet kan installeren of bouwen (een privéregistry, een toolchain die hij niet heeft, een build die secrets nodig heeft), kan je eigen CI de indexer uitvoeren en het SCIP-bestand uploaden. Deze pagina laat zien hoe.
@@ -48,34 +48,33 @@ _Uploadgegevens_ toont de gegevens van de repository met de kolommen _Naam_, _Vo
 
 ## Elke andere CI: de shellvorm {#shell}
 
-De workflow voert een gewoon shellscript uit, en elke CI kan hetzelfde bestand uitvoeren. Het heeft `bash`, `curl` en `jq` nodig. Hier als GitLab CI-job, met het token en de repository-ID opgeslagen als gemaskeerde CI/CD-variabelen onder dezelfde namen:
+De workflow voert een gewoon shellscript uit, en elke CI kan hetzelfde bestand uitvoeren. Het heeft `bash`, `curl`, `jq` en `docker` nodig, op een x86-64-host. Hier als GitLab CI-job, met het token en de repository-ID opgeslagen als gemaskeerde CI/CD-variabelen onder dezelfde namen:
 
 {{slot:shellForm}}
 
 Voer het alleen uit op de standaardbranch. Het leest deze variabelen:
 
-| Variabele                       | Wat erin staat                                                                                        |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `MOTIR_SCIP_UPLOAD_TOKEN`       | Het token van de uploadgegevens.                                                                      |
-| `MOTIR_CODEGRAPH_REPOSITORY_ID` | De repository-ID die werd getoond toen de gegevens werden aangemaakt.                                 |
-| `MOTIR_CODEGRAPH_UPLOAD_URL`    | De uploadhost. Optioneel; standaard de openbare host.                                                 |
-| `MOTIR_SCIP_COMMIT`             | De volledige commit van de run, 40 hexadecimale kleine letters.                                       |
-| `MOTIR_SCIP_BRANCH`             | De branch van de run.                                                                                 |
-| `MOTIR_SCIP_DEFAULT_BRANCH`     | De standaardbranch van de repository. Een run op een andere branch print `skipped:` en eindigt met 0. |
-| `MOTIR_SCIP_EVENT`              | Optioneel. `pull_request` of `pull_request_target` print `skipped:` en eindigt met 0.                 |
-| `MOTIR_SCIP_INDEXER`            | De naam van de indexer, zoals `scip-typescript` of `scip-go`.                                         |
-| `MOTIR_SCIP_INDEX_COMMAND`      | Het commando dat het SCIP-bestand schrijft. Het token wordt uit de omgeving ervan verwijderd.         |
-| `MOTIR_SCIP_ROOT`               | Optioneel. De projectroot die wordt geïndexeerd; standaard de root van de repository.                 |
-| `MOTIR_SCIP_FILE`               | Optioneel. Het bestand dat het commando schrijft, relatief aan de root; standaard `index.scip`.       |
-| `MOTIR_SCIP_WAIT_SECONDS`       | Optioneel. Hoe lang er wordt gewacht tot de upload is verwerkt; standaard 1800.                       |
+| Variabele                       | Wat erin staat                                                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `MOTIR_SCIP_UPLOAD_TOKEN`       | Het token van de uploadgegevens.                                                                                    |
+| `MOTIR_CODEGRAPH_REPOSITORY_ID` | De repository-ID die werd getoond toen de gegevens werden aangemaakt.                                               |
+| `MOTIR_CODEGRAPH_UPLOAD_URL`    | De uploadhost. Optioneel; standaard de openbare host.                                                               |
+| `MOTIR_SCIP_COMMIT`             | De volledige commit van de run, 40 hexadecimale kleine letters.                                                     |
+| `MOTIR_SCIP_BRANCH`             | De branch van de run.                                                                                               |
+| `MOTIR_SCIP_DEFAULT_BRANCH`     | De standaardbranch van de repository. Een run op een andere branch print `skipped:` en eindigt met 0.               |
+| `MOTIR_SCIP_EVENT`              | Optioneel. `pull_request` of `pull_request_target` print `skipped:` en eindigt met 0.                               |
+| `MOTIR_SCIP_INDEXER`            | De naam van de indexer, zoals `scip-typescript` of `scip-go`.                                                       |
+| `MOTIR_SCIP_ROOT`               | Optioneel. De projectroot die wordt geïndexeerd; standaard de root van de repository.                               |
+| `MOTIR_SCIP_INSTALL_COMMAND`    | Optioneel. Een installatie die wordt uitgevoerd in plaats van die welke de code graph van Motir voor de root kiest. |
+| `MOTIR_SCIP_WAIT_SECONDS`       | Optioneel. Hoe lang er wordt gewacht tot de upload is verwerkt; standaard 1800.                                     |
 
-Op een andere stack verander je alleen de indexer en het bijbehorende commando: `indexer` en `index-command` in de workflow (met `node-version` of `go-version` voor de toolchain), of `MOTIR_SCIP_INDEXER` en `MOTIR_SCIP_INDEX_COMMAND` in de shellvorm, plus de commit-, branch- en standaardbranchvariabelen die je CI levert.
+Op een andere stack verander je alleen de indexer: `indexer` in de workflow, of `MOTIR_SCIP_INDEXER` in de shellvorm, plus de commit-, branch- en standaardbranchvariabelen die je CI levert. Je schrijft geen indexcommando en geen toolchainversie: het script bouwt de index zoals de code graph van Motir dat doet, in de eigen indexer-image van de code graph, zodat de workflow alleen `indexer` en `root` bevat. Stel `install-command` (`MOTIR_SCIP_INSTALL_COMMAND`) alleen in wanneer de installatie van de code graph voor je root je project niet kan installeren.
 
 Het eindigt met een van deze codes:
 
 - `0` — verwerkt, vervangen door een nieuwere upload van dezelfde commit, of overgeslagen.
 - `1` — geweigerd, door de upload (de HTTP-status en code worden geprint) of door de verwerking (de reden wordt geprint).
-- `2` — een instelling ontbreekt of het indexcommando is mislukt, vóór elk verzoek.
+- `2` — een instelling ontbreekt of de installatie, de build of het indexeren is mislukt, vóór elk verzoek.
 - `3` — nog in verwerking toen de wachttijd op was; de verwerking kan nog afronden.
 - `4` — de codegraaf was na herhaalde pogingen niet bereikbaar.
 

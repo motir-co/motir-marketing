@@ -1,5 +1,5 @@
 ---
-source: d11415dc6151
+source: 7d725629a8e5
 ---
 
 Motir 的程式碼圖用 tree-sitter 為每個程式碼儲存庫建立索引，對於它能建置的語言，還會在自己的沙箱中執行 SCIP 索引器。這樣就能精確地跳到定義和尋找參照。當沙箱無法安裝或建置你的程式碼時（私有套件庫、沙箱沒有的工具鏈、需要機密的建置），可以改由你自己的 CI 執行索引器並上傳 SCIP 檔案。本頁說明具體做法。
@@ -50,7 +50,7 @@ _上传凭据_ 會列出儲存庫的憑證，並顯示 _名称_、_前缀_、_�
 
 ## 其他任何 CI：Shell 形式 {#shell}
 
-工作流程執行的是一個普通的 Shell 指令碼，任何 CI 都可以執行同一個檔案。它需要 `bash`、`curl` 和 `jq`。以下是一個 GitLab CI 作業範例，權杖和儲存庫 ID 以相同名稱保存為遮罩的 CI/CD 變數：
+工作流程執行的是一個普通的 Shell 指令碼，任何 CI 都可以執行同一個檔案。它需要 在 x86-64 主機上的 `bash`、`curl`、`jq` 和 `docker`。以下是一個 GitLab CI 作業範例，權杖和儲存庫 ID 以相同名稱保存為遮罩的 CI/CD 變數：
 
 {{slot:shellForm}}
 
@@ -66,18 +66,17 @@ _上传凭据_ 會列出儲存庫的憑證，並顯示 _名称_、_前缀_、_�
 | `MOTIR_SCIP_DEFAULT_BRANCH`     | 儲存庫的預設分支。在其他任何分支上執行都會輸出 `skipped:` 並以 0 結束。       |
 | `MOTIR_SCIP_EVENT`              | 選用。`pull_request` 或 `pull_request_target` 會輸出 `skipped:` 並以 0 結束。 |
 | `MOTIR_SCIP_INDEXER`            | 索引器名稱，例如 `scip-typescript` 或 `scip-go`。                             |
-| `MOTIR_SCIP_INDEX_COMMAND`      | 寫出 SCIP 檔案的指令。其環境中的權杖會被移除。                                |
 | `MOTIR_SCIP_ROOT`               | 選用。要建立索引的專案根目錄；預設為儲存庫根目錄。                            |
-| `MOTIR_SCIP_FILE`               | 選用。指令寫出的檔案，相對於根目錄；預設為 `index.scip`。                     |
+| `MOTIR_SCIP_INSTALL_COMMAND`    | 選用。用來取代 Motir 程式碼圖為該根目錄選定的安裝方式的安裝指令。             |
 | `MOTIR_SCIP_WAIT_SECONDS`       | 選用。等待上傳被匯入的時間；預設為 1800。                                     |
 
-在其他技術堆疊上，只需更換索引器及其指令：工作流程中的 `indexer` 和 `index-command`（工具鏈用 `node-version` 或 `go-version`），或 Shell 形式中的 `MOTIR_SCIP_INDEXER` 和 `MOTIR_SCIP_INDEX_COMMAND`，再加上你的 CI 提供的提交、分支和預設分支變數。
+在其他技術堆疊上，只需更換索引器：工作流程中的 `indexer`，或 Shell 形式中的 `MOTIR_SCIP_INDEXER`，再加上你的 CI 提供的提交、分支和預設分支變數。你不需要撰寫索引指令或工具鏈版本：指令碼會像 Motir 的程式碼圖那樣，在程式碼圖自己的索引器映像檔中建立索引，因此工作流程只包含 `indexer` 和 `root`。只有當程式碼圖對你的根目錄所用的安裝方式無法安裝你的專案時，才設定 `install-command`（`MOTIR_SCIP_INSTALL_COMMAND`）。
 
 它以下列代碼之一結束：
 
 - `0` — 已匯入、被同一提交的較新上傳取代，或已略過。
 - `1` — 被上傳（輸出其 HTTP 狀態和代碼）或匯入（輸出原因）拒絕。
-- `2` — 在送出任何請求之前，缺少某項設定或索引指令失敗。
+- `2` — 在送出任何請求之前，缺少某項設定或安裝、建置或索引步驟失敗。
 - `3` — 等待時間用完時仍在匯入；匯入可能仍會完成。
 - `4` — 多次重試後仍無法連線到程式碼圖。
 

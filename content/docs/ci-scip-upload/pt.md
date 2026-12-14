@@ -1,5 +1,5 @@
 ---
-source: d11415dc6151
+source: 7d725629a8e5
 ---
 
 O grafo de código do Motir indexa cada repositório com tree-sitter e, para as linguagens que consegue compilar, também executa um indexador SCIP no próprio sandbox. Isso dá um "ir para a definição" e um "encontrar referências" precisos. Quando o sandbox não consegue instalar nem compilar seu código (um registry privado, uma toolchain que ele não tem, uma build que precisa de segredos), a sua própria CI pode executar o indexador e enviar o arquivo SCIP. Esta página mostra como.
@@ -48,7 +48,7 @@ _Credenciais de envio_ lista as credenciais do repositório com as colunas _Nome
 
 ## Qualquer outra CI: a forma em shell {#shell}
 
-O workflow executa um script de shell simples, e qualquer CI pode executar o mesmo arquivo. Ele precisa de `bash`, `curl` e `jq`. Aqui ele aparece como um job do GitLab CI, com o token e o ID do repositório guardados como variáveis de CI/CD mascaradas com os mesmos nomes:
+O workflow executa um script de shell simples, e qualquer CI pode executar o mesmo arquivo. Ele precisa de `bash`, `curl`, `jq` e `docker` em um host x86-64. Aqui ele aparece como um job do GitLab CI, com o token e o ID do repositório guardados como variáveis de CI/CD mascaradas com os mesmos nomes:
 
 {{slot:shellForm}}
 
@@ -64,18 +64,17 @@ Execute-o somente no branch padrão. Ele lê estas variáveis:
 | `MOTIR_SCIP_DEFAULT_BRANCH`     | O branch padrão do repositório. Uma execução em qualquer outro branch imprime `skipped:` e sai com 0. |
 | `MOTIR_SCIP_EVENT`              | Opcional. `pull_request` ou `pull_request_target` imprime `skipped:` e sai com 0.                     |
 | `MOTIR_SCIP_INDEXER`            | O nome do indexador, como `scip-typescript` ou `scip-go`.                                             |
-| `MOTIR_SCIP_INDEX_COMMAND`      | O comando que escreve o arquivo SCIP. O token é removido do ambiente dele.                            |
 | `MOTIR_SCIP_ROOT`               | Opcional. A raiz do projeto a indexar; o padrão é a raiz do repositório.                              |
-| `MOTIR_SCIP_FILE`               | Opcional. O arquivo que o comando escreve, relativo à raiz; o padrão é `index.scip`.                  |
+| `MOTIR_SCIP_INSTALL_COMMAND`    | Opcional. Uma instalação executada no lugar da que o code graph da Motir escolhe para a raiz.         |
 | `MOTIR_SCIP_WAIT_SECONDS`       | Opcional. Quanto tempo esperar o envio ser ingerido; o padrão é 1800.                                 |
 
-Em outra stack, mude só o indexador e o comando dele: `indexer` e `index-command` no workflow (com `node-version` ou `go-version` para a toolchain), ou `MOTIR_SCIP_INDEXER` e `MOTIR_SCIP_INDEX_COMMAND` na forma em shell, além das variáveis de commit, branch e branch padrão que a sua CI fornece.
+Em outra stack, mude só o indexador: `indexer` no workflow, ou `MOTIR_SCIP_INDEXER` na forma em shell, além das variáveis de commit, branch e branch padrão que a sua CI fornece. Você não escreve comando de indexação nem versão de toolchain: o script constrói o índice como o code graph da Motir, na imagem de indexador do próprio code graph, então o workflow leva só `indexer` e `root`. Defina `install-command` (`MOTIR_SCIP_INSTALL_COMMAND`) apenas quando a instalação do code graph para a sua raiz não conseguir instalar o seu projeto.
 
 Ele sai com um destes códigos:
 
 - `0` — ingerido, substituído por um envio mais recente do mesmo commit, ou pulado.
 - `1` — recusado, pelo envio (o status HTTP e o código são impressos) ou pela ingestão (o motivo é impresso).
-- `2` — falta uma configuração ou o comando de indexação falhou, antes de qualquer requisição.
+- `2` — falta uma configuração ou a instalação, o build ou a indexação falhou, antes de qualquer requisição.
 - `3` — ainda em ingestão quando a espera acabou; a ingestão ainda pode terminar.
 - `4` — não foi possível acessar o grafo de código depois das novas tentativas.
 

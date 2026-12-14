@@ -1,5 +1,5 @@
 ---
-source: d11415dc6151
+source: 7d725629a8e5
 ---
 
 Motir 的代码图用 tree-sitter 为每个代码仓库建立索引，对于它能构建的语言，还会在自己的沙箱中运行 SCIP 索引器。这样就能精确地跳转到定义和查找引用。当沙箱无法安装或构建你的代码时（私有镜像源、沙箱没有的工具链、需要密钥的构建），可以改由你自己的 CI 运行索引器并上传 SCIP 文件。本页介绍具体做法。
@@ -48,7 +48,7 @@ _上传凭据_ 会列出仓库的凭据，并显示 _名称_、_前缀_、_创�
 
 ## 其他任何 CI：Shell 形式 {#shell}
 
-工作流运行的是一个普通的 Shell 脚本，任何 CI 都可以运行同一个文件。它需要 `bash`、`curl` 和 `jq`。下面是一个 GitLab CI 作业示例，令牌和仓库 ID 以相同名称保存为受遮盖的 CI/CD 变量：
+工作流运行的是一个普通的 Shell 脚本，任何 CI 都可以运行同一个文件。它需要 在 x86-64 主机上的 `bash`、`curl`、`jq` 和 `docker`。下面是一个 GitLab CI 作业示例，令牌和仓库 ID 以相同名称保存为受遮盖的 CI/CD 变量：
 
 {{slot:shellForm}}
 
@@ -64,18 +64,17 @@ _上传凭据_ 会列出仓库的凭据，并显示 _名称_、_前缀_、_创�
 | `MOTIR_SCIP_DEFAULT_BRANCH`     | 仓库的默认分支。在其他任何分支上运行都会输出 `skipped:` 并以 0 退出。         |
 | `MOTIR_SCIP_EVENT`              | 可选。`pull_request` 或 `pull_request_target` 会输出 `skipped:` 并以 0 退出。 |
 | `MOTIR_SCIP_INDEXER`            | 索引器名称，例如 `scip-typescript` 或 `scip-go`。                             |
-| `MOTIR_SCIP_INDEX_COMMAND`      | 写出 SCIP 文件的命令。其环境中的令牌会被移除。                                |
 | `MOTIR_SCIP_ROOT`               | 可选。要建立索引的项目根目录；默认为仓库根目录。                              |
-| `MOTIR_SCIP_FILE`               | 可选。命令写出的文件，相对于根目录；默认为 `index.scip`。                     |
+| `MOTIR_SCIP_INSTALL_COMMAND`    | 可选。用来取代 Motir 代码图为该根目录选定的安装方式的安装命令。               |
 | `MOTIR_SCIP_WAIT_SECONDS`       | 可选。等待上传被导入的时长；默认为 1800。                                     |
 
-在其他技术栈上，只需更换索引器及其命令：工作流中的 `indexer` 和 `index-command`（工具链用 `node-version` 或 `go-version`），或 Shell 形式中的 `MOTIR_SCIP_INDEXER` 和 `MOTIR_SCIP_INDEX_COMMAND`，再加上你的 CI 提供的提交、分支和默认分支变量。
+在其他技术栈上，只需更换索引器：工作流中的 `indexer`，或 Shell 形式中的 `MOTIR_SCIP_INDEXER`，再加上你的 CI 提供的提交、分支和默认分支变量。你不需要编写索引命令或工具链版本：脚本会像 Motir 的代码图那样，在代码图自己的索引器镜像中构建索引，因此工作流只包含 `indexer` 和 `root`。只有当代码图对你的根目录所用的安装方式无法安装你的项目时，才设置 `install-command`（`MOTIR_SCIP_INSTALL_COMMAND`）。
 
 它以以下代码之一退出：
 
 - `0` — 已导入、被同一提交的更新上传取代，或已跳过。
 - `1` — 被上传（输出其 HTTP 状态和代码）或导入（输出原因）拒绝。
-- `2` — 在发出任何请求之前，缺少某项设置或索引命令失败。
+- `2` — 在发出任何请求之前，缺少某项设置或安装、构建或索引步骤失败。
 - `3` — 等待时间用完时仍在导入；导入可能仍会完成。
 - `4` — 多次重试后仍无法连接代码图。
 
