@@ -1,5 +1,5 @@
 ---
-source: 7d725629a8e5
+source: 8214d8a7fc85
 ---
 
 Le graphe de code de Motir indexe chaque dépôt avec tree-sitter et, pour les langages qu’il sait compiler, il exécute aussi un indexeur SCIP dans son propre bac à sable. Cela donne un « aller à la définition » et une « recherche des références » précis. Quand le bac à sable ne peut ni installer ni compiler votre code (un registre privé, une chaîne d’outils qu’il ne fournit pas, une compilation qui a besoin de secrets), votre propre CI peut exécuter l’indexeur à sa place et envoyer le fichier SCIP. Cette page explique comment.
@@ -66,21 +66,19 @@ Exécutez-le uniquement sur la branche par défaut. Il lit ces variables :
 | `MOTIR_SCIP_INDEXER`            | Le nom de l’indexeur, par exemple `scip-typescript` ou `scip-go`.                                              |
 | `MOTIR_SCIP_ROOT`               | Facultatif. La racine du projet à indexer ; par défaut, la racine du dépôt.                                    |
 | `MOTIR_SCIP_INSTALL_COMMAND`    | Facultatif. Une installation exécutée à la place de celle que le code graph de Motir choisit pour la racine.   |
-| `MOTIR_SCIP_WAIT_SECONDS`       | Facultatif. Combien de temps attendre l’ingestion de l’envoi ; par défaut 1800.                                |
 
 Sur une autre pile, changez seulement l’indexeur : `indexer` dans le workflow, ou `MOTIR_SCIP_INDEXER` dans la forme shell, plus les variables de commit, de branche et de branche par défaut que fournit votre CI. Vous n’écrivez ni commande d’indexation ni version de chaîne d’outils : le script construit l’index comme le code graph de Motir, dans l’image d’indexeur du code graph, de sorte que le workflow ne porte que `indexer` et `root`. Ne définissez `install-command` (`MOTIR_SCIP_INSTALL_COMMAND`) que si l’installation du code graph pour votre racine ne peut pas installer votre projet.
 
 Il se termine avec l’un de ces codes :
 
-- `0` — ingéré, remplacé par un envoi plus récent du même commit, ou ignoré.
-- `1` — refusé, par l’envoi (son statut HTTP et son code sont affichés) ou par l’ingestion (sa raison est affichée).
+- `0` — accepté (l’identifiant de l’envoi et son état sont affichés), ou ignoré.
+- `1` — refusé, par la requête d’envoi (son statut HTTP et son code sont affichés) ou parce que l’hôte d’envoi ne propose pas cet indexeur.
 - `2` — un paramètre manque ou l’installation, la compilation ou l’indexation a échoué, avant toute requête.
-- `3` — encore en cours d’ingestion quand l’attente a expiré ; l’ingestion peut encore aboutir.
 - `4` — le graphe de code n’a pas pu être joint après plusieurs tentatives.
 
 ## Ce que signale l’envoi {#states}
 
-Le script envoie le fichier une fois, puis lit l’état de l’envoi jusqu’à ce qu’il soit fixé, en affichant une ligne par étape : `indexing:`, `uploading:`, `uploaded:`, puis `ingested:` quand les données sont intégrées, `superseded:` quand un envoi plus récent du même commit, du même indexeur et de la même racine l’a remplacé (c’est celui-là qui compte), ou `refused:` avec la raison. `retrying:` signifie que le graphe de code était occupé ou injoignable et que la requête est retentée.
+Le script envoie le fichier une fois et s’arrête là, en affichant une ligne par étape : `indexing:`, `uploading:`, puis `accepted:` avec l’identifiant de l’envoi et l’état dans lequel le graphe de code l’a accepté. `retrying:` signifie que le graphe de code était occupé ou injoignable et que la requête est retentée, et `refused:` donne la raison quand la requête d’envoi est refusée. Un job vert signifie que le graphe de code a accepté l’envoi, pas que ses données sont déjà intégrées : à partir de là, le graphe de code retente lui-même une ingestion échouée par sa propre file de tâches et, quand aucun envoi n’est ingéré, il indexe le commit de lui-même. Un graphe de code occupé n’est jamais un échec de votre CI.
 
 ## Refus et que faire {#refusals}
 
@@ -89,9 +87,6 @@ Le script envoie le fichier une fois, puis lit l’état de l’envoi jusqu’à
 | Un appel pour créer, lister ou révoquer sur un dépôt hébergé répond que _Motir gère en interne l’identifiant d’envoi de ce dépôt_               | Rien. Motir gère cet identifiant ; ajoutez le workflow et laissez-le s’exécuter.                                                                                                         |
 | `error: MOTIR_SCIP_UPLOAD_TOKEN is not set`                                                                                                     | Hébergé : Motir n’a pas encore installé l’identifiant ; relancez après la première indexation du dépôt. Importé : stockez le jeton sous le secret `{{value:tokenSecret}}`.               |
 | `refused: the upload answered HTTP 401`                                                                                                         | Importé : l’identifiant a été révoqué ou mal saisi ; créez-en un nouveau et remplacez le secret. Hébergé : le job a démarré avant que Motir ne remplace l’identifiant ; relancez le job. |
-| `refused: … not_default_branch`                                                                                                                 | Le commit n’est pas sur la branche par défaut. N’envoyez que depuis une exécution sur la branche par défaut.                                                                             |
-| `refused: … commit_not_indexed`                                                                                                                 | Le graphe de code n’a pas indexé ce commit. Vérifiez qu’il est poussé sur la branche par défaut, attendez son indexation et relancez.                                                    |
-| `timeout:` (sortie 3)                                                                                                                           | L’ingestion est toujours en cours et peut aboutir d’elle-même. Augmentez l’attente, ou relancez plus tard si le commit manque encore de données précises.                                |
 | `unreachable:` (sortie 4)                                                                                                                       | Le graphe de code n’a pas pu être joint après plusieurs tentatives. Relancez le job.                                                                                                     |
 | _Identifiants d’envoi_ indique que le dépôt _n’est pas encore enregistré dans le graphe de code de Motir, aucun identifiant n’a donc été créé._ | Le dépôt n’a pas encore été indexé. Attendez sa première indexation, puis créez-en un à nouveau.                                                                                         |
 | _Identifiants d’envoi_ indique que le dépôt _a déjà 5 identifiants actifs, aucun nouveau n’a donc été créé. Révoquez-en un d’abord._            | Révoquez un identifiant que vous n’utilisez plus, puis créez-en un à nouveau.                                                                                                            |

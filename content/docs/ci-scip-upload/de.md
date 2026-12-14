@@ -1,5 +1,5 @@
 ---
-source: 7d725629a8e5
+source: 8214d8a7fc85
 ---
 
 Der Code-Graph von Motir indexiert jedes Repository mit tree-sitter und führt für die Sprachen, die er bauen kann, zusätzlich in seiner eigenen Sandbox einen SCIP-Indexer aus. Das ergibt präzises „Gehe zu Definition“ und „Referenzen finden“. Wenn die Sandbox Ihren Code nicht installieren oder bauen kann (eine private Registry, eine Toolchain, die sie nicht mitbringt, ein Build, der Secrets braucht), kann stattdessen Ihre eigene CI den Indexer ausführen und die SCIP-Datei hochladen. Diese Seite zeigt, wie.
@@ -66,21 +66,19 @@ Führen Sie es nur auf dem Standard-Branch aus. Es liest diese Variablen:
 | `MOTIR_SCIP_INDEXER`            | Der Name des Indexers, etwa `scip-typescript` oder `scip-go`.                                               |
 | `MOTIR_SCIP_ROOT`               | Optional. Das zu indexierende Projektverzeichnis; Standard ist das Repository-Stammverzeichnis.             |
 | `MOTIR_SCIP_INSTALL_COMMAND`    | Optional. Eine Installation, die anstelle der vom Code Graph von Motir gewählten für das Verzeichnis läuft. |
-| `MOTIR_SCIP_WAIT_SECONDS`       | Optional. Wie lange auf die Aufnahme des Uploads gewartet wird; Standard ist 1800.                          |
 
 Auf einem anderen Stack ändern Sie nur den Indexer: `indexer` im Workflow oder `MOTIR_SCIP_INDEXER` in der Shell-Form, dazu die Commit-, Branch- und Standard-Branch-Variablen, die Ihre CI bereitstellt. Sie schreiben weder einen Indexbefehl noch eine Toolchain-Version: Das Skript baut den Index so wie der Code Graph von Motir, im eigenen Indexer-Image des Code Graph, sodass der Workflow nur `indexer` und `root` enthält. Setzen Sie `install-command` (`MOTIR_SCIP_INSTALL_COMMAND`) nur, wenn die Installation des Code Graph für Ihr Verzeichnis Ihr Projekt nicht installieren kann.
 
 Es endet mit einem dieser Codes:
 
-- `0` — aufgenommen, durch einen neueren Upload desselben Commits ersetzt oder übersprungen.
-- `1` — abgelehnt, vom Upload (HTTP-Status und Code werden ausgegeben) oder von der Aufnahme (der Grund wird ausgegeben).
+- `0` — angenommen (die Upload-ID und ihr Zustand werden ausgegeben) oder übersprungen.
+- `1` — abgelehnt, von der Upload-Anfrage (HTTP-Status und Code werden ausgegeben) oder weil der Upload-Host keinen solchen Indexer anbietet.
 - `2` — eine Einstellung fehlt oder die Installation, der Build oder die Indexierung ist fehlgeschlagen, vor jeder Anfrage.
-- `3` — wird noch aufgenommen, als die Wartezeit ablief; die Aufnahme kann noch abschließen.
 - `4` — der Code-Graph war nach Wiederholungen nicht erreichbar.
 
 ## Was der Upload meldet {#states}
 
-Das Skript lädt die Datei einmal hoch und liest dann den Zustand des Uploads, bis er feststeht, und gibt für jeden Schritt eine Zeile aus: `indexing:`, `uploading:`, `uploaded:`, dann `ingested:`, wenn die Fakten aufgenommen sind, `superseded:`, wenn ein neuerer Upload desselben Commits, Indexers und Stammverzeichnisses ihn ersetzt hat (der zählt), oder `refused:` mit dem Grund. `retrying:` bedeutet, dass der Code-Graph ausgelastet oder nicht erreichbar war und die Anfrage erneut versucht wird.
+Das Skript lädt die Datei einmal hoch und hört dort auf und gibt für jeden Schritt eine Zeile aus: `indexing:`, `uploading:`, dann `accepted:` mit der Upload-ID und dem Zustand, in dem der Code-Graph den Upload angenommen hat. `retrying:` bedeutet, dass der Code-Graph ausgelastet oder nicht erreichbar war und die Anfrage erneut versucht wird, und `refused:` nennt den Grund, wenn die Upload-Anfrage abgelehnt wird. Ein grüner Job bedeutet, dass der Code-Graph den Upload angenommen hat, nicht dass seine Fakten schon aufgenommen sind: Ab da wiederholt der Code-Graph eine fehlgeschlagene Aufnahme über seine eigene Job-Warteschlange, und wenn kein Upload aufgenommen wird, indexiert er den Commit selbst. Ein ausgelasteter Code-Graph ist nie ein Fehler Ihrer CI.
 
 ## Ablehnungen und was zu tun ist {#refusals}
 
@@ -89,9 +87,6 @@ Das Skript lädt die Datei einmal hoch und liest dann den Zustand des Uploads, b
 | Ein Aufruf zum Erstellen, Auflisten oder Widerrufen bei einem gehosteten Repository antwortet, dass Motir dessen Upload-Zugangsdaten intern verwaltet   | Nichts. Motir verwaltet diese Zugangsdaten; fügen Sie den Workflow hinzu und lassen Sie ihn laufen.                                                                                                                         |
 | `error: MOTIR_SCIP_UPLOAD_TOKEN is not set`                                                                                                             | Gehostet: Motir hat die Zugangsdaten noch nicht installiert; führen Sie den Job nach der ersten Indexierung des Repositorys erneut aus. Importiert: Speichern Sie das Token als Secret `{{value:tokenSecret}}`.             |
 | `refused: the upload answered HTTP 401`                                                                                                                 | Importiert: Die Zugangsdaten wurden widerrufen oder falsch eingegeben; erstellen Sie neue und ersetzen Sie das Secret. Gehostet: Der Job startete, bevor Motir die Zugangsdaten ersetzt hat; führen Sie den Job erneut aus. |
-| `refused: … not_default_branch`                                                                                                                         | Der Commit liegt nicht auf dem Standard-Branch. Laden Sie nur aus einem Lauf auf dem Standard-Branch hoch.                                                                                                                  |
-| `refused: … commit_not_indexed`                                                                                                                         | Der Code-Graph hat diesen Commit nicht indexiert. Stellen Sie sicher, dass er auf den Standard-Branch gepusht ist, warten Sie auf seine Indexierung und führen Sie den Job erneut aus.                                      |
-| `timeout:` (Exit 3)                                                                                                                                     | Die Aufnahme läuft noch und kann von selbst abschließen. Erhöhen Sie die Wartezeit, oder führen Sie den Job später erneut aus, wenn dem Commit noch präzise Fakten fehlen.                                                  |
 | `unreachable:` (Exit 4)                                                                                                                                 | Der Code-Graph war nach Wiederholungen nicht erreichbar. Führen Sie den Job erneut aus.                                                                                                                                     |
 | _Upload-Zugangsdaten_ meldet, dass das Repository _noch nicht beim Code-Graphen von Motir registriert ist, daher wurden keine Zugangsdaten erstellt._   | Das Repository wurde noch nicht indexiert. Warten Sie auf seine erste Indexierung und erstellen Sie die Zugangsdaten dann erneut.                                                                                           |
 | _Upload-Zugangsdaten_ meldet, dass das Repository _bereits 5 aktive Zugangsdaten hat, daher wurden keine neuen erstellt. Widerrufen Sie zuerst welche._ | Widerrufen Sie Zugangsdaten, die Sie nicht mehr verwenden, und erstellen Sie dann neue.                                                                                                                                     |

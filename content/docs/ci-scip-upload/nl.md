@@ -1,5 +1,5 @@
 ---
-source: 7d725629a8e5
+source: 8214d8a7fc85
 ---
 
 De codegraaf van Motir indexeert elke repository met tree-sitter en voert voor de talen die hij kan bouwen ook een SCIP-indexer uit in zijn eigen sandbox. Dat geeft nauwkeurige ‘ga naar definitie’ en ‘vind verwijzingen’. Als de sandbox je code niet kan installeren of bouwen (een privéregistry, een toolchain die hij niet heeft, een build die secrets nodig heeft), kan je eigen CI de indexer uitvoeren en het SCIP-bestand uploaden. Deze pagina laat zien hoe.
@@ -66,21 +66,19 @@ Voer het alleen uit op de standaardbranch. Het leest deze variabelen:
 | `MOTIR_SCIP_INDEXER`            | De naam van de indexer, zoals `scip-typescript` of `scip-go`.                                                       |
 | `MOTIR_SCIP_ROOT`               | Optioneel. De projectroot die wordt geïndexeerd; standaard de root van de repository.                               |
 | `MOTIR_SCIP_INSTALL_COMMAND`    | Optioneel. Een installatie die wordt uitgevoerd in plaats van die welke de code graph van Motir voor de root kiest. |
-| `MOTIR_SCIP_WAIT_SECONDS`       | Optioneel. Hoe lang er wordt gewacht tot de upload is verwerkt; standaard 1800.                                     |
 
 Op een andere stack verander je alleen de indexer: `indexer` in de workflow, of `MOTIR_SCIP_INDEXER` in de shellvorm, plus de commit-, branch- en standaardbranchvariabelen die je CI levert. Je schrijft geen indexcommando en geen toolchainversie: het script bouwt de index zoals de code graph van Motir dat doet, in de eigen indexer-image van de code graph, zodat de workflow alleen `indexer` en `root` bevat. Stel `install-command` (`MOTIR_SCIP_INSTALL_COMMAND`) alleen in wanneer de installatie van de code graph voor je root je project niet kan installeren.
 
 Het eindigt met een van deze codes:
 
-- `0` — verwerkt, vervangen door een nieuwere upload van dezelfde commit, of overgeslagen.
-- `1` — geweigerd, door de upload (de HTTP-status en code worden geprint) of door de verwerking (de reden wordt geprint).
+- `0` — geaccepteerd (de upload-id en de status ervan worden geprint), of overgeslagen.
+- `1` — geweigerd, door het uploadverzoek (de HTTP-status en code worden geprint) of omdat de uploadhost die indexer niet aanbiedt.
 - `2` — een instelling ontbreekt of de installatie, de build of het indexeren is mislukt, vóór elk verzoek.
-- `3` — nog in verwerking toen de wachttijd op was; de verwerking kan nog afronden.
 - `4` — de codegraaf was na herhaalde pogingen niet bereikbaar.
 
 ## Wat de upload meldt {#states}
 
-Het script uploadt het bestand één keer en leest daarna de status van de upload tot die vaststaat, met een regel per stap: `indexing:`, `uploading:`, `uploaded:`, dan `ingested:` als de gegevens binnen zijn, `superseded:` als een nieuwere upload van dezelfde commit, indexer en root hem heeft vervangen (die telt), of `refused:` met de reden. `retrying:` betekent dat de codegraaf bezet of onbereikbaar was en het verzoek opnieuw wordt geprobeerd.
+Het script uploadt het bestand één keer en stopt daar, met een regel per stap: `indexing:`, `uploading:`, dan `accepted:` met de upload-id en de status waarin de codegraaf de upload heeft geaccepteerd. `retrying:` betekent dat de codegraaf bezet of onbereikbaar was en het verzoek opnieuw wordt geprobeerd, en `refused:` geeft de reden als het uploadverzoek wordt geweigerd. Een groene job betekent dat de codegraaf de upload heeft geaccepteerd, niet dat de gegevens er al in zitten: vanaf daar probeert de codegraaf een mislukte verwerking zelf opnieuw via zijn eigen jobwachtrij, en als geen enkele upload wordt verwerkt, indexeert hij de commit zelf. Een drukke codegraaf is nooit een falen van uw CI.
 
 ## Weigeringen en wat je doet {#refusals}
 
@@ -89,9 +87,6 @@ Het script uploadt het bestand één keer en leest daarna de status van de uploa
 | Een aanroep om gegevens aan te maken, op te sommen of in te trekken bij een gehoste repository antwoordt dat _Motir de uploadgegevens van deze repository intern beheert_ | Niets. Motir beheert die gegevens; voeg de workflow toe en laat hem draaien.                                                                                                                      |
 | `error: MOTIR_SCIP_UPLOAD_TOKEN is not set`                                                                                                                               | Gehost: Motir heeft de gegevens nog niet geïnstalleerd; voer opnieuw uit na de eerste indexering van de repository. Geïmporteerd: sla het token op als het secret `{{value:tokenSecret}}`.        |
 | `refused: the upload answered HTTP 401`                                                                                                                                   | Geïmporteerd: de gegevens zijn ingetrokken of verkeerd ingevoerd; maak nieuwe aan en vervang het secret. Gehost: de job startte voordat Motir de gegevens had vervangen; voer de job opnieuw uit. |
-| `refused: … not_default_branch`                                                                                                                                           | De commit staat niet op de standaardbranch. Upload alleen vanuit een run op de standaardbranch.                                                                                                   |
-| `refused: … commit_not_indexed`                                                                                                                                           | De codegraaf heeft die commit niet geïndexeerd. Zorg dat hij naar de standaardbranch is gepusht, wacht op de indexering en voer opnieuw uit.                                                      |
-| `timeout:` (exit 3)                                                                                                                                                       | De verwerking loopt nog en kan vanzelf afronden. Verhoog de wachttijd, of voer later opnieuw uit als de commit nog geen nauwkeurige gegevens heeft.                                               |
 | `unreachable:` (exit 4)                                                                                                                                                   | De codegraaf was na herhaalde pogingen niet bereikbaar. Voer de job opnieuw uit.                                                                                                                  |
 | _Uploadgegevens_ meldt dat de repository _nog niet geregistreerd is bij de codegraaf van Motir, dus er zijn geen gegevens aangemaakt._                                    | De repository is nog niet geïndexeerd. Wacht op de eerste indexering en maak ze dan opnieuw aan.                                                                                                  |
 | _Uploadgegevens_ meldt dat de repository _al 5 actieve gegevens heeft, dus er zijn geen nieuwe aangemaakt. Trek er eerst een in._                                         | Trek gegevens in die je niet meer gebruikt en maak dan nieuwe aan.                                                                                                                                |

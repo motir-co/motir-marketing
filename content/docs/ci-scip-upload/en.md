@@ -62,21 +62,19 @@ Run it only on the default branch. It reads these variables:
 | `MOTIR_SCIP_INDEXER`            | The indexer’s name, such as `scip-typescript` or `scip-go`.                               |
 | `MOTIR_SCIP_ROOT`               | Optional. The project root to index; the default is the repository root.                  |
 | `MOTIR_SCIP_INSTALL_COMMAND`    | Optional. An install to run in place of the one Motir’s code graph picks for the root.    |
-| `MOTIR_SCIP_WAIT_SECONDS`       | Optional. How long to wait for the upload to be ingested; the default is 1800.            |
 
 On another stack, change only the indexer: `indexer` in the workflow, or `MOTIR_SCIP_INDEXER` in the shell form, plus the commit, branch and default-branch variables your CI provides. You write no index command and no toolchain version: the script builds the index the way Motir’s code graph does, in the code graph’s own indexer image, so the workflow carries only `indexer` and `root`. Set `install-command` (`MOTIR_SCIP_INSTALL_COMMAND`) only when the code graph’s install for your root cannot install your project.
 
 It exits with one of these codes:
 
-- `0` — ingested, superseded by a newer upload of the same commit, or skipped.
-- `1` — refused, by the upload (its HTTP status and code are printed) or by the ingest (its reason is printed).
+- `0` — accepted (the upload id and its state are printed), or skipped.
+- `1` — refused: by the upload request (its HTTP status and code are printed), or because the upload host serves no such indexer.
 - `2` — a setting is missing or the install, build or index step failed, before any request.
-- `3` — still being ingested when the wait ran out; the ingest may still finish.
 - `4` — the code graph could not be reached after retries.
 
 ## What the upload reports {#states}
 
-The script uploads the file once and then reads the upload’s state until it settles, printing a line for each step: `indexing:`, `uploading:`, `uploaded:`, then `ingested:` when the facts are in, `superseded:` when a newer upload of the same commit, indexer and root replaced it (that one counts), or `refused:` with the reason. `retrying:` means the code graph was busy or unreachable and the request is being tried again.
+The script uploads the file once and stops there, printing a line for each step: `indexing:`, `uploading:`, then `accepted:` with the upload id and the state the code graph accepted it in. `retrying:` means the code graph was busy or unreachable and the request is being tried again, and `refused:` carries the reason when the upload request is refused. A green job means the code graph accepted the upload, not that its facts are already in: from there the code graph retries a failed ingest through its own job queue, and when no upload ingests it indexes the commit on its own. A busy code graph is never a failure of your CI.
 
 ## Refusals and what to do {#refusals}
 
@@ -85,9 +83,6 @@ The script uploads the file once and then reads the upload’s state until it se
 | A call to mint, list or revoke on a hosted repository answers _Motir manages this repository’s upload credential internally_ | Nothing. Motir manages that credential; add the workflow and let it run.                                                                                               |
 | `error: MOTIR_SCIP_UPLOAD_TOKEN is not set`                                                                                  | Hosted: Motir has not installed the credential yet; re-run after the repository’s first index. Imported: store the token as the secret `{{value:tokenSecret}}`.        |
 | `refused: the upload answered HTTP 401`                                                                                      | Imported: the credential was revoked or mistyped; mint a new one and replace the secret. Hosted: the job started before Motir replaced the credential; re-run the job. |
-| `refused: … not_default_branch`                                                                                              | The commit is not on the default branch. Upload from a default-branch run only.                                                                                        |
-| `refused: … commit_not_indexed`                                                                                              | The code graph has not indexed that commit. Make sure it is pushed to the default branch, wait for its index, and re-run.                                              |
-| `timeout:` (exit 3)                                                                                                          | The ingest is still running and may finish on its own. Raise the wait, or re-run later if the commit still lacks precise facts.                                        |
 | `unreachable:` (exit 4)                                                                                                      | The code graph could not be reached after retries. Re-run the job.                                                                                                     |
 | _Upload credentials_ says the repository _isn’t registered with Motir’s code graph yet, so no credential was made._          | The repository has not been indexed yet. Wait for its first index, then mint again.                                                                                    |
 | _Upload credentials_ says the repository _already has 5 live credentials, so no new one was made. Revoke one first._         | Revoke a credential you no longer use, then mint again.                                                                                                                |
