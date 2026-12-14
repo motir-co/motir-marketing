@@ -44,7 +44,7 @@ _Upload credentials_ lists the repository’s credentials with their _Name_, _Pr
 
 ## Any other CI: the shell form {#shell}
 
-The workflow runs a plain shell script, and any CI can run the same file. It needs `bash`, `curl` and `jq`. Here it is as a GitLab CI job, with the token and the repository id stored as masked CI/CD variables under the same names:
+The workflow runs a plain shell script, and any CI can run the same file. It needs `bash`, `curl`, `jq` and `docker` on an x86-64 host. Here it is as a GitLab CI job, with the token and the repository id stored as masked CI/CD variables under the same names:
 
 {{slot:shellForm}}
 
@@ -60,18 +60,17 @@ Run it only on the default branch. It reads these variables:
 | `MOTIR_SCIP_DEFAULT_BRANCH`     | The repository’s default branch. A run on any other branch prints `skipped:` and exits 0. |
 | `MOTIR_SCIP_EVENT`              | Optional. `pull_request` or `pull_request_target` prints `skipped:` and exits 0.          |
 | `MOTIR_SCIP_INDEXER`            | The indexer’s name, such as `scip-typescript` or `scip-go`.                               |
-| `MOTIR_SCIP_INDEX_COMMAND`      | The command that writes the SCIP file. The token is removed from its environment.         |
 | `MOTIR_SCIP_ROOT`               | Optional. The project root to index; the default is the repository root.                  |
-| `MOTIR_SCIP_FILE`               | Optional. The file the command writes, relative to the root; the default is `index.scip`. |
+| `MOTIR_SCIP_INSTALL_COMMAND`    | Optional. An install to run in place of the one Motir’s code graph picks for the root.    |
 | `MOTIR_SCIP_WAIT_SECONDS`       | Optional. How long to wait for the upload to be ingested; the default is 1800.            |
 
-On another stack, change only the indexer and its command: `indexer` and `index-command` in the workflow (with `node-version` or `go-version` for its toolchain), or `MOTIR_SCIP_INDEXER` and `MOTIR_SCIP_INDEX_COMMAND` in the shell form, plus the commit, branch and default-branch variables your CI provides.
+On another stack, change only the indexer: `indexer` in the workflow, or `MOTIR_SCIP_INDEXER` in the shell form, plus the commit, branch and default-branch variables your CI provides. You write no index command and no toolchain version: the script builds the index the way Motir’s code graph does, in the code graph’s own indexer image, so the workflow carries only `indexer` and `root`. Set `install-command` (`MOTIR_SCIP_INSTALL_COMMAND`) only when the code graph’s install for your root cannot install your project.
 
 It exits with one of these codes:
 
 - `0` — ingested, superseded by a newer upload of the same commit, or skipped.
 - `1` — refused, by the upload (its HTTP status and code are printed) or by the ingest (its reason is printed).
-- `2` — a setting is missing or the index command failed, before any request.
+- `2` — a setting is missing or the install, build or index step failed, before any request.
 - `3` — still being ingested when the wait ran out; the ingest may still finish.
 - `4` — the code graph could not be reached after retries.
 

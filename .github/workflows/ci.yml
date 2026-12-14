@@ -334,13 +334,6 @@ jobs:
     with:
       indexer: scip-typescript
       root: .
-      node-version: '22'
-      index-command: |
-        set -euo pipefail
-        export HUSKY=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-        corepack enable
-        pnpm install --frozen-lockfile
-        npx --yes @sourcegraph/scip-typescript@0.6.2 index --output index.scip
     secrets: inherit
 
   # ── The RELEASE: motir.co on Cloudflare Workers (MOTIR-10637) ───────────

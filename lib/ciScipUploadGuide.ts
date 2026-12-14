@@ -44,8 +44,7 @@ jobs:
     uses: ${SCIP_UPLOAD_WORKFLOW_REF}
     with:
       indexer: scip-typescript
-      index-command: npm ci && npx --yes @sourcegraph/scip-typescript index
-      node-version: '22'
+      root: .
     secrets: inherit
 `
 
@@ -66,29 +65,35 @@ jobs:
     uses: ${SCIP_UPLOAD_WORKFLOW_REF}
     with:
       indexer: scip-go
-      index-command: go install github.com/scip-code/scip-go/cmd/scip-go@v0.2.9 && scip-go
-      go-version: stable
+      root: .
       repository-id: \${{ vars.${CODEGRAPH_REPOSITORY_ID_VARIABLE} }}
     secrets:
       ${SCIP_UPLOAD_TOKEN_SECRET}: \${{ secrets.${SCIP_UPLOAD_TOKEN_SECRET} }}
 `
 
 /**
- * The shell form in GitLab CI (TypeScript). The token and the repository id are
+ * The shell form in GitLab CI (TypeScript). The script runs the code graph's
+ * indexer image with docker, so the job is a docker image with a dind service
+ * (GitLab's docker executor shares the build directory with the service, which
+ * the script's bind mount needs). The token and the repository id are
  * masked CI/CD variables under the same names, which GitLab exports to the job.
  */
 export const SHELL_FORM = `# .gitlab-ci.yml
 scip-upload:
-  image: node:22
+  image: docker:27
+  services:
+    - docker:27-dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ''
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
-    - apt-get update && apt-get install -y jq
+    - apk add --no-cache bash curl jq
     - curl -fsSL ${SCIP_UPLOAD_SCRIPT_URL} -o scip-upload.sh
     - export MOTIR_SCIP_COMMIT="$CI_COMMIT_SHA"
     - export MOTIR_SCIP_BRANCH="$CI_COMMIT_BRANCH"
     - export MOTIR_SCIP_DEFAULT_BRANCH="$CI_DEFAULT_BRANCH"
     - export MOTIR_SCIP_INDEXER=scip-typescript
-    - export MOTIR_SCIP_INDEX_COMMAND='npm ci && npx --yes @sourcegraph/scip-typescript index'
     - bash scip-upload.sh
 `

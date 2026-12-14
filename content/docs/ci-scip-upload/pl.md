@@ -1,5 +1,5 @@
 ---
-source: d11415dc6151
+source: 7d725629a8e5
 ---
 
 Graf kodu Motir indeksuje każde repozytorium za pomocą tree-sitter, a dla języków, które potrafi zbudować, uruchamia też indekser SCIP we własnej piaskownicy. Daje to precyzyjne „przejdź do definicji” i „znajdź odwołania”. Gdy piaskownica nie może zainstalować ani zbudować kodu (prywatny rejestr, łańcuch narzędzi, którego nie ma, build wymagający sekretów), indekser może zamiast niej uruchomić własne CI i przesłać plik SCIP. Ta strona pokazuje, jak to zrobić.
@@ -48,7 +48,7 @@ _Dane uwierzytelniające przesyłania_ wyświetla dane uwierzytelniające repozy
 
 ## Dowolne inne CI: wersja powłoki {#shell}
 
-Workflow uruchamia zwykły skrypt powłoki, a ten sam plik może uruchomić dowolne CI. Potrzebuje `bash`, `curl` i `jq`. Oto on jako zadanie GitLab CI, z tokenem i ID repozytorium zapisanymi jako maskowane zmienne CI/CD pod tymi samymi nazwami:
+Workflow uruchamia zwykły skrypt powłoki, a ten sam plik może uruchomić dowolne CI. Potrzebuje `bash`, `curl`, `jq` i `docker` na hoście x86-64. Oto on jako zadanie GitLab CI, z tokenem i ID repozytorium zapisanymi jako maskowane zmienne CI/CD pod tymi samymi nazwami:
 
 {{slot:shellForm}}
 
@@ -64,18 +64,17 @@ Uruchamiaj go tylko na gałęzi domyślnej. Odczytuje te zmienne:
 | `MOTIR_SCIP_DEFAULT_BRANCH`     | Gałąź domyślna repozytorium. Uruchomienie na każdej innej gałęzi wypisuje `skipped:` i kończy się kodem 0. |
 | `MOTIR_SCIP_EVENT`              | Opcjonalna. `pull_request` lub `pull_request_target` wypisuje `skipped:` i kończy się kodem 0.             |
 | `MOTIR_SCIP_INDEXER`            | Nazwa indeksera, na przykład `scip-typescript` lub `scip-go`.                                              |
-| `MOTIR_SCIP_INDEX_COMMAND`      | Polecenie, które zapisuje plik SCIP. Token jest usuwany z jego środowiska.                                 |
 | `MOTIR_SCIP_ROOT`               | Opcjonalna. Katalog główny projektu do zindeksowania; domyślnie katalog główny repozytorium.               |
-| `MOTIR_SCIP_FILE`               | Opcjonalna. Plik zapisywany przez polecenie, względem katalogu głównego; domyślnie `index.scip`.           |
+| `MOTIR_SCIP_INSTALL_COMMAND`    | Opcjonalna. Instalacja uruchamiana zamiast tej, którą graf kodu Motir wybiera dla katalogu głównego.       |
 | `MOTIR_SCIP_WAIT_SECONDS`       | Opcjonalna. Jak długo czekać na przyjęcie przesłania; domyślnie 1800.                                      |
 
-Na innym stosie zmień tylko indekser i jego polecenie: `indexer` i `index-command` w workflow (z `node-version` lub `go-version` dla łańcucha narzędzi) albo `MOTIR_SCIP_INDEXER` i `MOTIR_SCIP_INDEX_COMMAND` w wersji powłoki, a do tego zmienne commita, gałęzi i gałęzi domyślnej, które udostępnia CI.
+Na innym stosie zmień tylko indekser: `indexer` w workflow albo `MOTIR_SCIP_INDEXER` w wersji powłoki, a do tego zmienne commita, gałęzi i gałęzi domyślnej, które udostępnia CI. Nie piszesz polecenia indeksowania ani wersji łańcucha narzędzi: skrypt buduje indeks tak jak graf kodu Motir, w obrazie indeksera samego grafu kodu, więc workflow zawiera tylko `indexer` i `root`. Ustaw `install-command` (`MOTIR_SCIP_INSTALL_COMMAND`) tylko wtedy, gdy instalacja grafu kodu dla Twojego katalogu głównego nie potrafi zainstalować projektu.
 
 Kończy się jednym z tych kodów:
 
 - `0` — przyjęte, zastąpione nowszym przesłaniem tego samego commita lub pominięte.
 - `1` — odrzucone przez przesyłanie (wypisywany jest status HTTP i kod) lub przez przyjmowanie (wypisywany jest powód).
-- `2` — brakuje ustawienia lub polecenie indeksowania nie powiodło się, przed jakimkolwiek żądaniem.
+- `2` — brakuje ustawienia lub instalacja, kompilacja lub indeksowanie nie powiodło się, przed jakimkolwiek żądaniem.
 - `3` — nadal przyjmowane, gdy skończył się czas oczekiwania; przyjmowanie może się jeszcze zakończyć.
 - `4` — nie udało się połączyć z grafem kodu mimo ponownych prób.
 
