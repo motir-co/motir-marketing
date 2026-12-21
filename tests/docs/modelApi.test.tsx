@@ -87,15 +87,21 @@ describe('the model API page', () => {
   })
 
   it('mounts the price table island, which reads the prices in the browser', async () => {
-    const { container, unmount } = await renderDocsRoute(FILE, 'en')
-    const copy = await getCopy('en')
-    // No motir-ai origin is configured in this lane, so the island settles
+    // The prices read fails, whether or not this run's environment names a
+    // motir-ai origin (CI does, a local run does not), so the island settles
     // into its plain unavailable note — it is mounted, and the page around it
     // still renders.
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.reject(new Error('offline'))),
+    )
+    const { container, unmount } = await renderDocsRoute(FILE, 'en')
+    const copy = await getCopy('en')
     await waitFor(() =>
       expect(container.textContent).toContain(copy.modelApiDocs.unavailable),
     )
     unmount()
+    vi.unstubAllGlobals()
   })
 
   it('renders in another locale from the same configuration', async () => {
