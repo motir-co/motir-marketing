@@ -10,8 +10,7 @@ import { getLegalDocument, listLegalDocuments } from '@/lib/legal/documents'
  * parser test cannot see, over the real `content/legal/` directory.
  *
  *  1. The two-armed effective-date line, and the literal `TBD` never reaching a
- *     page (the arm in force today is `not yet in effect`, because every
- *     document's front matter still says `TBD`).
+ *     page (each document renders the arm its own front matter puts it in).
  *  2. An unknown slug is a 404 precondition (`getLegalDocument` → `null`, which
  *     is what the page's `notFound()` branches on).
  *  3. No `loading.tsx` sits above the document route, so the 404 status
@@ -37,20 +36,45 @@ describe('the effective-date line', () => {
     expect(notYet).not.toContain('TBD')
   })
 
-  it('the arm in force today is `not yet in effect` — every document is still TBD', () => {
-    for (const doc of listLegalDocuments()) {
-      expect(
-        doc.effectiveDate,
-        `${doc.slug} has an effective date; the page would render the wrong arm`,
-      ).toBeNull()
-      const line = doc.effectiveDate
-        ? format(copy.legal.versionAndEffective, {
-            version: doc.version,
-            date: doc.effectiveDate,
-          })
-        : format(copy.legal.versionNotYetEffective, { version: doc.version })
-      expect(line, `${doc.slug} version line`).not.toContain('TBD')
+  it('renders each document’s own arm — in effect for a set date, not yet for TBD', () => {
+    const lines = Object.fromEntries(
+      listLegalDocuments().map((doc) => [
+        doc.slug,
+        doc.effectiveDate
+          ? format(copy.legal.versionAndEffective, {
+              version: doc.version,
+              date: doc.effectiveDate,
+            })
+          : format(copy.legal.versionNotYetEffective, { version: doc.version }),
+      ]),
+    )
+
+    // The raw front matter decides the arm, read without the loader.
+    for (const [slug, line] of Object.entries(lines)) {
+      const source = readFileSync(`content/legal/${slug}.md`, 'utf8')
+      const date = /^effectiveDate: (.+)$/m.exec(source)?.[1]
+      expect(line, `${slug} version line`).toContain(
+        date === 'TBD' ? 'not yet in effect' : `in effect from ${date}`,
+      )
+      expect(line, `${slug} version line`).not.toContain('TBD')
     }
+
+    expect(
+      Object.keys(lines).filter((slug) =>
+        lines[slug].includes('not yet in effect'),
+      ),
+    ).toEqual([
+      'terms',
+      'privacy',
+      'cookies',
+      'acceptable-use',
+      'dpa',
+      'subprocessors',
+      'model-providers',
+    ])
+    expect(lines['api-terms']).toMatch(
+      /^Version \d+\.\d+\.\d+ · in effect from \d{1,2} \w+ \d{4}$/,
+    )
   })
 })
 
