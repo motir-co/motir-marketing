@@ -10,6 +10,7 @@ import { StackArt } from '../[locale]/how-to-use/_components/StackArt'
 import { DesignShowcase } from '../_components/DesignShowcase'
 import { HeroBrief } from '../_components/landing/HeroBrief'
 import { HeroBackground } from '../_components/landing/HeroBackground'
+import { ModelApiPriceTableIsland as ModelApiPriceTable } from '../_components/modelApi/ModelApiPriceTable'
 import { Calculator } from '../_components/price/Calculator'
 import {
   PlansUnavailable,
@@ -94,3 +95,9 @@ export const IdeasNavigatorIsland = island('IdeasNavigator', IdeasNavigator)
  * eyebrow a node, so both stay server-rendered markup in its slots.
  */
 export const IdeaSheetIsland = island('IdeaSheet', IdeaSheet)
+
+/** The /docs/model-api page's per-model price table (MOTIR-13069). */
+export const ModelApiPriceTableIsland = island(
+  'ModelApiPriceTableIsland',
+  ModelApiPriceTable,
+)

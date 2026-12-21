@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url'
 import { vi } from 'vitest'
 import { type Locale } from '@/i18n/routing'
 import { APP_ORIGIN } from '@/lib/appOrigin'
+import { AI_ORIGIN } from '@/lib/aiOrigin'
 import { getCopy } from '@/lib/copy'
 import { localizedPath } from '@/i18n/localizedPath'
 import { renderHydrated } from '@/tests/helpers/withCopy'
@@ -129,13 +130,59 @@ export interface FetchLedger {
   unserved: string[]
   /** URLs a fixture answered. */
   served: string[]
+  /**
+   * URLs a mounted island read from the browser and the stub answered
+   * (MOTIR-13069). Kept apart from `served`: that list drives the rule that a
+   * page which read a build artifact must refuse to render without one, and a
+   * browser read settles into its unavailable note and leaves the page rendered.
+   */
+  browserReads: string[]
+}
+
+/** A neutral version-1 prices answer: one token model with an hourly window, one unit model. */
+export const NEUTRAL_SELF_SERVE_PRICES = {
+  version: 1,
+  currency: 'USD',
+  models: [
+    {
+      model: 'zq-token-model',
+      provider: 'zq-provider',
+      unit: 'token',
+      usdPerMillionTokens: {
+        input: 1,
+        output: 2,
+        cacheRead: 0.5,
+        cacheWrite: 1.5,
+      },
+      windows: [
+        {
+          days: ['monday'],
+          startMinute: 60,
+          endMinute: 120,
+          usdPerMillionTokens: {
+            input: 0.5,
+            output: 1,
+            cacheRead: 0.25,
+            cacheWrite: 0.75,
+          },
+        },
+      ],
+    },
+    {
+      model: 'zq-unit-model',
+      provider: null,
+      unit: 'image',
+      variant: 'standard',
+      usdPerUnit: 0.04,
+    },
+  ],
 }
 
 /** Stub `fetch` with the three documents; returns the ledgers it fills. */
 export function stubDocsFetch(
   fixtures: DocsFixtures = NEUTRAL_FIXTURES,
 ): FetchLedger {
-  const ledger: FetchLedger = { unserved: [], served: [] }
+  const ledger: FetchLedger = { unserved: [], served: [], browserReads: [] }
   const documents = new Map<string, unknown>([
     [`${APP_ORIGIN}/api/openapi/v1.json`, fixtures.openapi],
     [`${APP_ORIGIN}/api/docs/mcp-tools.json`, fixtures.mcpTools],
@@ -145,6 +192,15 @@ export function stubDocsFetch(
     'fetch',
     vi.fn(async (input: unknown) => {
       const url = String(input)
+      if (
+        AI_ORIGIN !== null &&
+        url === `${AI_ORIGIN}/v1/public/selfserve/prices`
+      ) {
+        ledger.browserReads.push(url)
+        return new Response(JSON.stringify(NEUTRAL_SELF_SERVE_PRICES), {
+          status: 200,
+        })
+      }
       const document = documents.get(url.split('?')[0]!)
       if (document === undefined) {
         ledger.unserved.push(url)

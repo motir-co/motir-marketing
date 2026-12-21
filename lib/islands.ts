@@ -76,6 +76,11 @@ export const ISLANDS = {
     import('@/app/[locale]/ideas/_components/IdeaSheet').then(
       (m) => m.IdeaSheet,
     ),
+  // MOTIR-13069 — the /docs/model-api page's per-model price table.
+  ModelApiPriceTableIsland: () =>
+    import('@/app/_components/modelApi/ModelApiPriceTable').then(
+      (m) => m.ModelApiPriceTableIsland,
+    ),
 } satisfies Record<string, () => Promise<ComponentType<never>>>
 
 export type IslandName = keyof typeof ISLANDS
