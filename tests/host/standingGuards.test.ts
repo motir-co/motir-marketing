@@ -54,6 +54,8 @@ describe('ONE READER PER BUILD-TIME VARIABLE', () => {
   it.each([
     ['PUBLIC_MOTIR_APP_ORIGIN', 'lib/appOrigin.ts'],
     ['PUBLIC_MOTIR_SITE_ORIGIN', 'lib/siteOrigin.ts'],
+    ['PUBLIC_MOTIR_GATEWAY_ORIGIN', 'lib/gatewayOrigins.ts'],
+    ['PUBLIC_MOTIR_MODEL_API_ORIGIN', 'lib/gatewayOrigins.ts'],
   ])('%s is read only by %s', (variable, owner) => {
     const readers = SOURCES.filter(
       (file) =>

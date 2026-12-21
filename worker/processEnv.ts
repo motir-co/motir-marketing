@@ -17,7 +17,14 @@ import { env } from 'cloudflare:workers'
  * `cloudflare:workers`'s `env` is the same bindings object every `fetch`
  * receives, readable at module scope.
  */
-const vars = env as { MOTIR_APP_ORIGIN?: string; MOTIR_SITE_ORIGIN?: string }
+const vars = env as {
+  MOTIR_APP_ORIGIN?: string
+  MOTIR_SITE_ORIGIN?: string
+  MOTIR_GATEWAY_ORIGIN?: string
+  MOTIR_MODEL_API_ORIGIN?: string
+}
 
 process.env.PUBLIC_MOTIR_APP_ORIGIN = vars.MOTIR_APP_ORIGIN
 process.env.PUBLIC_MOTIR_SITE_ORIGIN = vars.MOTIR_SITE_ORIGIN
+process.env.PUBLIC_MOTIR_GATEWAY_ORIGIN = vars.MOTIR_GATEWAY_ORIGIN
+process.env.PUBLIC_MOTIR_MODEL_API_ORIGIN = vars.MOTIR_MODEL_API_ORIGIN

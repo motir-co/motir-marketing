@@ -60,6 +60,9 @@ env:
   # PUBLISHED pages against the manifest the PRODUCTION deployment serves.
   # `lib/appOrigin.ts` throws with the variable's name when it is unset.
   PUBLIC_MOTIR_APP_ORIGIN: 'https://app.motir.co'
+  # `lib/gatewayOrigins.ts` throws when these are unset (MOTIR-13064).
+  PUBLIC_MOTIR_GATEWAY_ORIGIN: 'https://gateway.motir.co'
+  PUBLIC_MOTIR_MODEL_API_ORIGIN: 'https://gateway-selfserve.motir.co'
 
 jobs:
   seam:
