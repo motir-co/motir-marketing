@@ -102,6 +102,12 @@ const SURFACES: SurfaceKeys[] = [
     ],
   },
   {
+    href: '/docs/model-api',
+    label: 'modelApi',
+    description: 'descModelApi',
+    pages: [],
+  },
+  {
     href: '/docs/mcp',
     label: 'mcp',
     description: 'descMcp',

@@ -37,6 +37,8 @@ describe('the sitemap', () => {
         '/docs/api',
         '/docs/api/getting-started',
         '/docs/api/stability',
+        // MOTIR-13070 — the model API developer page.
+        '/docs/model-api',
         '/docs/mcp',
         '/docs/mcp/tools',
         '/docs/cli',
