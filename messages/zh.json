@@ -901,6 +901,10 @@
     "descMcpTools": "服务器提供的每一个工具，附带其权限范围和授权。",
     "descCli": "命令行客户端，以及它能自动化的工作。",
     "descSandbox": "智能体运行工作所在的托管沙箱。",
+    "modelApi": "模型 API",
+    "descModelApi": "通过兼容 OpenAI 或 Anthropic 的 API，从你自己的代码调用 Motir 的模型，按各模型提供方的价格计费，不加价。",
+    "metaTitleModelApi": "模型 API · Motir 文档",
+    "metaDescriptionModelApi": "从你自己的代码调用 Motir 的模型：基础 URL、四个路由、三个可复制的示例、拒绝情形，以及各模型不加价的提供方价格。",
     "descPublicAddress": "项目的 motir.co 地址、你已拥有的域名及其 DNS 记录，以及你的工作区名称。",
     "descSentry": "把 Sentry 错误变成缺陷工作项，并在缺陷完成后于 Sentry 中将其解决。",
     "descCiScipUpload": "让仓库自己的 CI 上传其 SCIP 索引，获得精确的代码导航。",
@@ -965,6 +969,25 @@
       "copyScipImportedWorkflow": "复制导入仓库的工作流",
       "copyScipShellForm": "复制 GitLab CI 作业"
     }
+  },
+  "modelApiDocs": {
+    "columnModel": "模型",
+    "columnInput": "输入",
+    "columnOutput": "输出",
+    "columnCacheRead": "缓存读取",
+    "columnCacheWrite": "缓存写入",
+    "columnHourlyWindow": "小时时段",
+    "columnPerUnit": "每单位",
+    "unitPerMillionTokens": "每 100 万 token",
+    "unitPerUnit": "每单位",
+    "loading": "正在加载当前价格…",
+    "unavailable": "暂时无法显示模型价格，请稍后再试。",
+    "captionExampleCurl": "curl",
+    "captionExampleOpenAiSdk": "OpenAI SDK",
+    "captionExampleAnthropicSdk": "Anthropic SDK",
+    "copyExampleCurl": "复制 curl 示例",
+    "copyExampleOpenAiSdk": "复制 OpenAI SDK 示例",
+    "copyExampleAnthropicSdk": "复制 Anthropic SDK 示例"
   },
   "notFound": {
     "eyebrow": "404",

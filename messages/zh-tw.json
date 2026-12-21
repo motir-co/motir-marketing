@@ -901,6 +901,10 @@
     "descMcpTools": "伺服器提供的每一個工具，附帶其權限範圍和授權。",
     "descCli": "指令列用戶端，以及它能自動化的工作。",
     "descSandbox": "代理程式執行工作所在的託管沙箱。",
+    "modelApi": "模型 API",
+    "descModelApi": "透過相容 OpenAI 或 Anthropic 的 API，從你自己的程式碼呼叫 Motir 的模型，依各模型供應商的價格計費，不加價。",
+    "metaTitleModelApi": "模型 API · Motir 文件",
+    "metaDescriptionModelApi": "從你自己的程式碼呼叫 Motir 的模型：基礎 URL、四個路由、三個可複製的範例、拒絕情形，以及各模型不加價的供應商價格。",
     "descPublicAddress": "專案的 motir.co 網址、你已擁有的網域及其 DNS 記錄，以及你的工作區名稱。",
     "descSentry": "把 Sentry 錯誤事件變成錯誤工作項目，並在錯誤完成時於 Sentry 中解決該事件。",
     "descCiScipUpload": "讓儲存庫自己的 CI 上傳其 SCIP 索引，取得精確的程式碼導覽。",
@@ -965,6 +969,25 @@
       "copyScipImportedWorkflow": "複製匯入儲存庫的工作流程",
       "copyScipShellForm": "複製 GitLab CI 作業"
     }
+  },
+  "modelApiDocs": {
+    "columnModel": "模型",
+    "columnInput": "輸入",
+    "columnOutput": "輸出",
+    "columnCacheRead": "快取讀取",
+    "columnCacheWrite": "快取寫入",
+    "columnHourlyWindow": "小時時段",
+    "columnPerUnit": "每單位",
+    "unitPerMillionTokens": "每 100 萬 token",
+    "unitPerUnit": "每單位",
+    "loading": "正在載入目前價格…",
+    "unavailable": "暫時無法顯示模型價格，請稍後再試。",
+    "captionExampleCurl": "curl",
+    "captionExampleOpenAiSdk": "OpenAI SDK",
+    "captionExampleAnthropicSdk": "Anthropic SDK",
+    "copyExampleCurl": "複製 curl 範例",
+    "copyExampleOpenAiSdk": "複製 OpenAI SDK 範例",
+    "copyExampleAnthropicSdk": "複製 Anthropic SDK 範例"
   },
   "notFound": {
     "eyebrow": "404",

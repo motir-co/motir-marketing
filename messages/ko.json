@@ -904,6 +904,10 @@
     "descMcpTools": "서버가 제공하는 모든 도구와 각 도구의 범위 및 권한.",
     "descCli": "명령줄 클라이언트와 그것이 자동화하는 일.",
     "descSandbox": "에이전트가 작업을 수행하는 호스팅 샌드박스.",
+    "modelApi": "모델 API",
+    "descModelApi": "OpenAI 또는 Anthropic 호환 API로 직접 작성한 코드에서 Motir의 모델을 호출합니다. 가격은 각 모델 제공업체의 가격 그대로이며 추가 요금이 없습니다.",
+    "metaTitleModelApi": "모델 API · Motir 문서",
+    "metaDescriptionModelApi": "직접 작성한 코드에서 Motir의 모델을 호출합니다. 기본 URL, 네 개의 경로, 복사할 수 있는 예제 세 개, 거부 사유, 추가 요금 없는 각 모델의 제공업체 가격을 안내합니다.",
     "descPublicAddress": "프로젝트의 motir.co 주소, DNS 레코드를 갖춘 이미 보유한 도메인, 그리고 워크스페이스 이름.",
     "descSentry": "Sentry 오류를 버그 작업 항목으로 바꾸고, 버그가 완료되면 Sentry에서 해결 처리합니다.",
     "descCiScipUpload": "저장소의 CI가 SCIP 인덱스를 업로드하게 하여 정확한 코드 탐색을 사용하세요.",
@@ -968,6 +972,25 @@
       "copyScipImportedWorkflow": "가져온 저장소 워크플로 복사",
       "copyScipShellForm": "GitLab CI 작업 복사"
     }
+  },
+  "modelApiDocs": {
+    "columnModel": "모델",
+    "columnInput": "입력",
+    "columnOutput": "출력",
+    "columnCacheRead": "캐시 읽기",
+    "columnCacheWrite": "캐시 쓰기",
+    "columnHourlyWindow": "시간대",
+    "columnPerUnit": "단위당",
+    "unitPerMillionTokens": "100만 토큰당",
+    "unitPerUnit": "단위당",
+    "loading": "현재 가격을 불러오는 중…",
+    "unavailable": "지금은 모델 가격을 표시할 수 없습니다. 잠시 후 다시 시도하세요.",
+    "captionExampleCurl": "curl",
+    "captionExampleOpenAiSdk": "OpenAI SDK",
+    "captionExampleAnthropicSdk": "Anthropic SDK",
+    "copyExampleCurl": "curl 예제 복사",
+    "copyExampleOpenAiSdk": "OpenAI SDK 예제 복사",
+    "copyExampleAnthropicSdk": "Anthropic SDK 예제 복사"
   },
   "notFound": {
     "eyebrow": "404",

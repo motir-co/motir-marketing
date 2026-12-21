@@ -925,6 +925,10 @@
     "descMcpTools": "Chaque outil exposé par le serveur, avec son scope et son autorisation.",
     "descCli": "Le client en ligne de commande et ce qu’il automatise.",
     "descSandbox": "La sandbox hébergée dans laquelle un agent exécute le travail.",
+    "modelApi": "API de modèles",
+    "descModelApi": "Appelez les modèles de Motir depuis votre propre code via une API compatible OpenAI ou Anthropic, au prix du fournisseur de chaque modèle et sans majoration.",
+    "metaTitleModelApi": "API de modèles · Documentation Motir",
+    "metaDescriptionModelApi": "Appelez les modèles de Motir depuis votre propre code : l’URL de base, les quatre routes, trois exemples à copier, les refus et le prix du fournisseur de chaque modèle, sans majoration.",
     "descPublicAddress": "L’adresse motir.co de votre projet, un domaine que vous possédez déjà avec ses enregistrements DNS, et le nom de votre espace de travail.",
     "descSentry": "Transformez les erreurs Sentry en éléments de travail de type Bug, et résolvez-les dans Sentry une fois le bug terminé.",
     "descCiScipUpload": "Laissez la CI d’un dépôt envoyer son index SCIP pour une navigation précise dans le code.",
@@ -989,6 +993,25 @@
       "copyScipImportedWorkflow": "Copier le workflow du dépôt importé",
       "copyScipShellForm": "Copier le job GitLab CI"
     }
+  },
+  "modelApiDocs": {
+    "columnModel": "Modèle",
+    "columnInput": "Entrée",
+    "columnOutput": "Sortie",
+    "columnCacheRead": "Lecture du cache",
+    "columnCacheWrite": "Écriture du cache",
+    "columnHourlyWindow": "Plage horaire",
+    "columnPerUnit": "Par unité",
+    "unitPerMillionTokens": "par million de tokens",
+    "unitPerUnit": "par unité",
+    "loading": "Chargement des prix actuels…",
+    "unavailable": "Les prix des modèles ne peuvent pas être affichés pour le moment. Réessayez dans un instant.",
+    "captionExampleCurl": "curl",
+    "captionExampleOpenAiSdk": "OpenAI SDK",
+    "captionExampleAnthropicSdk": "Anthropic SDK",
+    "copyExampleCurl": "Copier l’exemple curl",
+    "copyExampleOpenAiSdk": "Copier l’exemple du SDK OpenAI",
+    "copyExampleAnthropicSdk": "Copier l’exemple du SDK Anthropic"
   },
   "notFound": {
     "eyebrow": "404",

@@ -911,6 +911,10 @@
     "descMcpTools": "Every tool the server exposes, with its scope and grant.",
     "descCli": "The command-line client and what it automates.",
     "descSandbox": "The hosted sandbox an agent runs work in.",
+    "modelApi": "Model API",
+    "descModelApi": "Call Motir’s models from your own code over an OpenAI- or Anthropic-compatible API, at each model’s provider price with no markup.",
+    "metaTitleModelApi": "Model API · Motir docs",
+    "metaDescriptionModelApi": "Call Motir’s models from your own code: the base URL, the four routes, three copyable examples, the refusals, and each model’s provider price with no markup.",
     "descPublicAddress": "Your project’s motir.co address, a domain you already own and its DNS records, and your workspace’s name.",
     "descSentry": "Turn Sentry errors into bug work items, and resolve them in Sentry when the bug is done.",
     "descCiScipUpload": "Let a repository’s own CI upload its SCIP index for precise code navigation.",
@@ -975,6 +979,25 @@
       "copyScipImportedWorkflow": "Copy the imported repository workflow",
       "copyScipShellForm": "Copy the GitLab CI job"
     }
+  },
+  "modelApiDocs": {
+    "columnModel": "Model",
+    "columnInput": "Input",
+    "columnOutput": "Output",
+    "columnCacheRead": "Cache read",
+    "columnCacheWrite": "Cache write",
+    "columnHourlyWindow": "Hourly window",
+    "columnPerUnit": "Per unit",
+    "unitPerMillionTokens": "per 1M tokens",
+    "unitPerUnit": "per unit",
+    "loading": "Loading the current prices…",
+    "unavailable": "Model prices can’t be shown right now. Try again in a moment.",
+    "captionExampleCurl": "curl",
+    "captionExampleOpenAiSdk": "OpenAI SDK",
+    "captionExampleAnthropicSdk": "Anthropic SDK",
+    "copyExampleCurl": "Copy the curl example",
+    "copyExampleOpenAiSdk": "Copy the OpenAI SDK example",
+    "copyExampleAnthropicSdk": "Copy the Anthropic SDK example"
   },
   "notFound": {
     "eyebrow": "404",
