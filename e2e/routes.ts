@@ -74,7 +74,7 @@ export const SITE_ROUTES: readonly SiteRoute[] = [
   },
 
   { pattern: '/legal', url: '/legal' },
-  // `terms` is one of the seven files in `content/legal/`.
+  // `terms` is one of the files in `content/legal/`.
   { pattern: '/legal/[slug]', url: '/legal/terms' },
   // A product's page (2026-10 redesign) — one per product in the header's menu.
   { pattern: '/products/[slug]', url: '/products/project-manager' },

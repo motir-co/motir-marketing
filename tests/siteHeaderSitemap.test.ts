@@ -66,6 +66,7 @@ describe('the sitemap', () => {
         'dpa',
         'subprocessors',
         'model-providers',
+        'api-terms',
       ].map((slug) => siteUrl(`/legal/${slug}`)),
     ])
   })

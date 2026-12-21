@@ -131,6 +131,7 @@ describe('sitemap', () => {
       'https://motir.co/legal/dpa',
       'https://motir.co/legal/subprocessors',
       'https://motir.co/legal/model-providers',
+      'https://motir.co/legal/api-terms',
     ])
   })
 

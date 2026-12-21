@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs'
+import { readdirSync, writeFileSync } from 'node:fs'
 import { readSitemap } from '../support/sitemap'
 import { expect, test, type Page } from '@playwright/test'
 import { SITE_ORIGIN } from '../stub/origin'
@@ -175,7 +175,10 @@ test('legal pages stay English, as Story MOTIR-7740 asks to be accepted', async 
   await expect(page.locator('h1')).toHaveText(t('ja', 'legal.indexTitle'))
   await expect(note(page)).toHaveText(t('ja', 'legal.bindingNote.index'))
   const titles = page.locator('ul li a > span:first-child')
-  await expect(titles).toHaveCount(7)
+  // One row per document in `content/legal/`: the directory is the registry.
+  await expect(titles).toHaveCount(
+    readdirSync('content/legal').filter((file) => file.endsWith('.md')).length,
+  )
   for (const title of await titles.all())
     await expect(title).toHaveAttribute('lang', 'en')
   await expect(titles.first()).toHaveText('Terms of Service')

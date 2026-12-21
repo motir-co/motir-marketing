@@ -229,7 +229,7 @@ export const INTENDED_DIFFERENCES: readonly IntendedDifference[] = [
     covers: (path) =>
       /^(\/[a-z]{2}(-[a-z]{2})?)?\/legal\/api-terms$/.test(path),
     reason:
-      'A legal document written after the move (MOTIR-13070): the Next build at b9ff37a never had it, so the sitemap lists it where the baseline does not.',
+      'A legal document written after the move (MOTIR-13067): the Next build at b9ff37a never had it, so the sitemap lists it where the baseline does not.',
   },
   {
     id: 'en-root',

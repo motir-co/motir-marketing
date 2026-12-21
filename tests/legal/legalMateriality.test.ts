@@ -171,7 +171,14 @@ const REVIEWED_BASELINE: Record<string, string> = {
   // connection. A new recipient is what §14 promises not to enact by silence,
   // so this revision is re-consent-triggering. Read against the diff in the
   // pull request that ships it.
-  privacy: '1.2.0',
+  //
+  // MOTIR-13068 — 1.2.0 → 1.3.0 for the gateway's website and the model API
+  // (the opening scope, §2's new section, §3, §4 and §6). MINOR because it is
+  // MATERIAL: it covers new services, adds new records we keep (the API balance,
+  // purchases, keys and one record per call) and a new recipient path — a
+  // caller's own content, through the gateway, to the provider they name. Read
+  // against the diff in the pull request that ships it.
+  privacy: '1.3.0',
   // MOTIR-4212 — 1.0.0 → 1.1.0 for the *Addresses you connect* section. MINOR
   // because it is MATERIAL: it places a NEW REPRESENTATION on the customer
   // (that they control the domain they point at us, and are authorised to have

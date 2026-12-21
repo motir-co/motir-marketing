@@ -1,14 +1,16 @@
 ---
 title: Privacy Policy
-version: 1.2.0
+version: 1.3.0
 effectiveDate: TBD
 status: approved
-changeSummary: §2 and §4 now cover AI clients, such as Claude, that you connect to Motir with your Motir account — what they can reach, what we record about the connection, where to see and revoke it, and that we never receive your conversation with the client.
+changeSummary: The policy now also covers the gateway's website and the model API — signing in there with your Motir account, API balance purchases, API keys, what we keep about each call, and how the content you send goes through our gateway to the model provider you choose.
 ---
 
 # Privacy Policy
 
-**This policy covers the hosted Motir service at `app.motir.co`, operated by moooon B.V.**
+**This policy covers the hosted Motir service, operated by moooon B.V.:** the application
+at `app.motir.co`, the gateway's website at `gateway.motir.co`, and the model API at
+`gateway-selfserve.motir.co`, which you call from your own code with a key you create.
 
 **It does not cover a self-hosted installation.** Motir's project-management core is open
 source, and anyone can run it on their own infrastructure. If you are using such an
@@ -59,6 +61,26 @@ will answer.
 | **Email delivery metadata**   | Whether a message we sent you was delivered                                                                                                                                |
 | **Connected apps**            | For each app you sign into with your Motir account — such as Claude — its name, the workspace and permissions you approved, and when you connected it and it was last used |
 
+### When you use the gateway's website or the model API
+
+**You sign in to the gateway's website with the same Motir account** you use at
+`app.motir.co`. There is no second account and no second password. The website reads your
+name, your email address and the organizations you belong to from that account, and keeps
+your sign-in in a cookie in your browser (see the [Cookie Policy](/legal/cookies)).
+
+|                       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **API balance**       | Your organization's US-dollar balance, and a log of every entry that changed it: the amount, the balance after it, and when                                                                                                                                                                                                                                                                                                                                                                                   |
+| **Purchases**         | For each purchase of API balance: the amount, our fee, the total, whether it was paid, when, and the payment processor's reference for it                                                                                                                                                                                                                                                                                                                                                                     |
+| **API keys**          | For each key: its name, the organization it belongs to, when it was created and last used, whether it is active, and the limits you chose to set — an expiry date, a dollar quota, a list of allowed models. We show you the key's secret once, when you create it                                                                                                                                                                                                                                            |
+| **A record per call** | In our billing records: your organization, which key was used, the model, the input and output token counts with their cache breakdown (or, for a model not priced by token, the unit and quantity), the provider's price for the call in millionths of a US dollar, the balance entry it produced, and when. In our gateway's own log: the token counts, the model name, the provider channel that served it, the key and organization, how long it took and when, with a note of the rate it was charged at |
+
+**Neither Motir nor its gateway keeps a transcript of your prompt or the model's answer.**
+Both records above are measurements of a call, not its content. **One exception, which we
+would rather state than leave out:** if a call makes our gateway crash, the error report
+written to our service logs can include the content of that one request. It is deleted
+with those logs (§6).
+
 ### From others
 
 Only what you ask us to fetch, or what an app you connect sends us. If you connect a
@@ -79,14 +101,15 @@ profiles.
 
 ## 3. Why, and on what legal basis
 
-| Purpose                                                                           | Basis                                                                                                                                                                                                          |
-| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Providing the service — your account, your workspaces, your content               | **Contract** (Art. 6(1)(b))                                                                                                                                                                                    |
-| Sending service email — invitations, password resets, notifications you asked for | **Contract**                                                                                                                                                                                                   |
-| Billing and metering                                                              | **Contract**, and **legal obligation** for records we must retain                                                                                                                                              |
-| Keeping the service secure and available — logs, rate limiting, abuse prevention  | **Legitimate interests** (Art. 6(1)(f)): running a service that is not abused, balanced against your interest in not being over-monitored, which is why these logs are short-lived and not used to profile you |
-| Aggregate, cookieless product analytics                                           | **Legitimate interests**: understanding which features are used, with no individual identified                                                                                                                 |
-| Running AI features when you invoke one                                           | **Contract** — you asked for the result                                                                                                                                                                        |
+| Purpose                                                                                                            | Basis                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Providing the service — your account, your workspaces, your content                                                | **Contract** (Art. 6(1)(b))                                                                                                                                                                                    |
+| Sending service email — invitations, password resets, notifications you asked for                                  | **Contract**                                                                                                                                                                                                   |
+| Billing and metering                                                                                               | **Contract**, and **legal obligation** for records we must retain                                                                                                                                              |
+| Keeping the service secure and available — logs, rate limiting, abuse prevention                                   | **Legitimate interests** (Art. 6(1)(f)): running a service that is not abused, balanced against your interest in not being over-monitored, which is why these logs are short-lived and not used to profile you |
+| Aggregate, cookieless product analytics                                                                            | **Legitimate interests**: understanding which features are used, with no individual identified                                                                                                                 |
+| Providing the model API — your API balance, your keys, metering and serving your calls, and billing your purchases | **Contract**, and **legal obligation** for the purchase and balance records we must retain                                                                                                                     |
+| Running AI features when you invoke one                                                                            | **Contract** — you asked for the result                                                                                                                                                                        |
 
 **We do not rely on consent for anything today**, which is why there is no consent banner.
 If a future feature needs consent, we will ask for it then, and you will be able to say no
@@ -105,17 +128,19 @@ recipients"_, and a category stays true when a vendor is added, replaced or remo
 which a second copy of the vendor list does not. This page has one enumeration and it is
 not on this page.
 
-| What it does                                                                | Reaches                                                                                                                                                                                                       |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hosting, database and object storage**                                    | Everything you store in Motir                                                                                                                                                                                 |
-| **Background job processing**                                               | Job payloads, which reference your work items and may carry their content                                                                                                                                     |
-| **Transactional email**                                                     | The recipient address, name and message body                                                                                                                                                                  |
-| **Error monitoring**                                                        | Error and performance events, including the IP address and browser user agent of the session that hit the error                                                                                               |
-| **Product analytics**                                                       | Page-level usage events. Cookieless, and no individual is identified                                                                                                                                          |
-| **AI features — only when you use one**                                     | The text you send, and the work-item content you ask the planner to reason over. It goes through our own gateway to an upstream model provider, and to a search provider where a lookup is part of the answer |
-| **Sign-in with Google — only if you choose it**                             | Your Google account identifier, name and email                                                                                                                                                                |
-| **Integrations you connect yourself** — GitHub, GitLab, Jira, Linear, Plane | Only what that connection covers, and only for the workspace that authorised it                                                                                                                               |
-| **AI clients you connect yourself** — such as Claude                        | Only the one workspace you chose when you approved it, and only within the permissions you granted. It acts as you, so it can never do more than you could do yourself                                        |
+| What it does                                                                | Reaches                                                                                                                                                                                                                     |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Hosting, database and object storage**                                    | Everything you store in Motir                                                                                                                                                                                               |
+| **Background job processing**                                               | Job payloads, which reference your work items and may carry their content                                                                                                                                                   |
+| **Transactional email**                                                     | The recipient address, name and message body                                                                                                                                                                                |
+| **Error monitoring**                                                        | Error and performance events, including the IP address and browser user agent of the session that hit the error                                                                                                             |
+| **Product analytics**                                                       | Page-level usage events. Cookieless, and no individual is identified                                                                                                                                                        |
+| **AI features — only when you use one**                                     | The text you send, and the work-item content you ask the planner to reason over. It goes through our own gateway to an upstream model provider, and to a search provider where a lookup is part of the answer               |
+| **The model API — only when you call it**                                   | The content of your own call: what you send and the model's answer. It goes through our own gateway to the upstream model provider that serves the model you asked for                                                      |
+| **Payments — only if you buy something**                                    | Your billing contact details, and what you bought and paid: a subscription, or API balance and our fee. You enter card details on the payment processor's own page, and they never reach us. It is on the subprocessor list |
+| **Sign-in with Google — only if you choose it**                             | Your Google account identifier, name and email                                                                                                                                                                              |
+| **Integrations you connect yourself** — GitHub, GitLab, Jira, Linear, Plane | Only what that connection covers, and only for the workspace that authorised it                                                                                                                                             |
+| **AI clients you connect yourself** — such as Claude                        | Only the one workspace you chose when you approved it, and only within the permissions you granted. It acts as you, so it can never do more than you could do yourself                                                      |
 
 **An AI client you connect is your choice and your service, not ours.** You add it in that
 client, sign in with your Motir account and approve one workspace and a set of permissions.
@@ -126,6 +151,13 @@ example Anthropic, for Claude — serves you under its own terms with you. It is
 as our subprocessor when you connect it, which is why that connection adds nothing to the
 subprocessor page: we send it nothing beyond Motir's answers to the requests it makes for
 you.
+
+**When you call the model API, you choose the recipient.** The content you send goes
+through Motir's own gateway to the upstream provider that serves the model you asked for,
+and that provider's own terms govern what it does with it. The
+[model-provider list](/legal/model-providers) names each provider, how long it keeps a
+prompt and whether it trains on one — **some do**. If you send other people's personal
+data in a call, you decide which provider receives it.
 
 **We do not sell your data. We do not use your content to train machine-learning models,
 ours or anyone else's.**
@@ -145,13 +177,14 @@ statement.
 
 ## 6. How long we keep it
 
-|                                   |                                                                                                                                   |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| **Account and workspace content** | While your account is open. After you delete it, we erase or anonymise within **30 days**, except where something below applies   |
-| **Billing records**               | Kept as long as tax and accounting law requires, which in the Netherlands is generally **seven years**                            |
-| **Security and service logs**     | Short-lived — kept only as long as they are useful for operating and defending the service                                        |
-| **Backups**                       | Rotated on their own schedule and overwritten in the ordinary course. Data present only in a backup is not restored to active use |
-| **Shared contributions**          | See below                                                                                                                         |
+|                                   |                                                                                                                                                                                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Account and workspace content** | While your account is open. After you delete it, we erase or anonymise within **30 days**, except where something below applies                                                                                                            |
+| **Billing records**               | Kept as long as tax and accounting law requires, which in the Netherlands is generally **seven years**. For the model API these are your organization's API balance, the log of its entries and its purchase records                       |
+| **Model API call records**        | Kept while your organization exists. When it is erased, our per-call usage records and your API keys are deleted, and the gateway's own log rows have the organization and the key removed, so they no longer show whose call each one was |
+| **Security and service logs**     | Short-lived — kept only as long as they are useful for operating and defending the service                                                                                                                                                 |
+| **Backups**                       | Rotated on their own schedule and overwritten in the ordinary course. Data present only in a backup is not restored to active use                                                                                                          |
+| **Shared contributions**          | See below                                                                                                                                                                                                                                  |
 
 **Shared contributions are the case worth stating plainly.** Work you did inside a
 workspace or project that other people share — the **work items you reported or were

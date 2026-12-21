@@ -1,15 +1,17 @@
 ---
 title: Cookie Policy
-version: 1.0.0
+version: 1.1.0
 effectiveDate: TBD
 status: approved
+changeSummary: The policy now also covers the gateway's website and the model API — it lists the four cookies the website sets, and states that the model API sets none.
 ---
 
 # Cookie Policy
 
-**This policy covers the hosted Motir service at `app.motir.co`, operated by moooon B.V.
-It does not describe a self-hosted installation**, which sets whichever cookies its own
-operator configures.
+**This policy covers the hosted Motir service, operated by moooon B.V.: the application at
+`app.motir.co`, the gateway's website at `gateway.motir.co`, and the model API at
+`gateway-selfserve.motir.co`. It does not describe a self-hosted installation**, which
+sets whichever cookies its own operator configures.
 
 ## We do not ask for cookie consent, and this is why
 
@@ -36,7 +38,9 @@ change to the product, not a reinterpretation of this page.
 ## Every cookie the service sets
 
 The list is derived from the application source rather than from memory, and was last
-verified on **2026-08-26**.
+verified on **2026-08-26** for the application at `app.motir.co`, and on **2026-12-21**
+for the gateway's website and the model API. The cookies of the gateway's website have
+their own section below; every other cookie listed here belongs to the application.
 
 ### Signing in and staying signed in
 
@@ -87,6 +91,26 @@ your own browser and reaches us only if you continue. It is discarded once it ha
 used to start your first conversation. If you would rather it were not stored at all,
 clear it with your browser's site-data controls, or do not type into that box.
 
+### On the gateway's website
+
+The gateway's website, `gateway.motir.co`, sets four cookies of its own. You sign in there
+with your Motir account, so signing in also passes through `app.motir.co`, whose cookies
+are listed above. **All four are encrypted, `HttpOnly`, `SameSite=Lax`, and `Secure` over
+https**, so no script can read them, nobody but our server can open them, and other sites
+do not receive them.
+
+| Cookie                | What it does                                                                                                                                                                                                 | Lasts      | Class                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ----------------------------- |
+| `mgw_site_session`    | Keeps you signed in. Holds the tokens that identify your Motir sign-in                                                                                                                                       | 30 days    | Strictly necessary            |
+| `mgw_site_auth`       | Set when you press **Continue with Motir**, and removed when you come back. Holds a one-time value that lets us verify the return really came from the sign-in you started, and the page to take you back to | 60 minutes | Strictly necessary (security) |
+| `mgw_site_auth_spent` | Marks a sign-in that has already been used, so the same return cannot be used twice                                                                                                                          | 60 minutes | Strictly necessary (security) |
+| `mgw_site_org`        | Remembers which organization you chose, for the person who chose it                                                                                                                                          | 180 days   | Functional                    |
+
+### On the model API
+
+**The model API sets no cookies.** Your code identifies itself with the API key it sends on
+each call.
+
 ---
 
 ## Cookies we do not set
@@ -101,7 +125,8 @@ You can delete cookies and block them through your browser's settings. **Blockin
 strictly-necessary ones will sign you out and prevent you from signing back in**, because
 they are the mechanism by which being signed in works at all. Blocking the functional
 ones is harmless: the interface will simply forget your workspace, organization and
-language between visits.
+language between visits, and the gateway's website will forget which organization you
+chose.
 
 ## Changes
 

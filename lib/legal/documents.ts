@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { DATA_PRIVACY_PANE } from '../destinations'
+import { siteUrl } from '../siteOrigin'
 import { LEGAL_DIR, legalSlugsIn } from './slugs'
 
 /**
@@ -71,6 +72,7 @@ const PREFERRED_ORDER = [
   'dpa',
   'subprocessors',
   'model-providers',
+  'api-terms',
 ]
 
 /** Split `---\n…\n---\n` off the top of a file. Returns the pairs and the rest. */
@@ -153,6 +155,11 @@ const DESTINATION_TOKEN = /\{\{([A-Z0-9_]+)\}\}/g
  */
 export const DOCUMENT_DESTINATIONS: Readonly<Record<string, string>> = {
   DATA_PRIVACY_PANE,
+  /**
+   * The model API's developer page, on THIS site. A token rather than a bare
+   * path, so the published link is absolute on the configured origin.
+   */
+  MODEL_API_DOCS: siteUrl('/docs/model-api'),
 }
 
 /** Thrown when a document names a destination this module cannot resolve. */
