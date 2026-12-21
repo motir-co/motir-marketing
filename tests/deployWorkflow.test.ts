@@ -241,6 +241,8 @@ describe("the Worker's production variables (MOTIR-10637)", () => {
     expect(config.vars).toEqual({
       MOTIR_APP_ORIGIN: 'https://app.motir.co',
       MOTIR_SITE_ORIGIN: 'https://motir.co',
+      MOTIR_GATEWAY_ORIGIN: 'https://gateway.motir.co',
+      MOTIR_MODEL_API_ORIGIN: 'https://gateway-selfserve.motir.co',
     })
   })
 

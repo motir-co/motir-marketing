@@ -139,6 +139,7 @@ const PAGES: { module: string; path: string; params?: object }[] = [
       ['difficulty', 'DifficultyRoute'],
       ['mcp', 'McpRoute'],
       ['mcp/tools', 'McpToolsRoute'],
+      ['model-api', 'ModelApiRoute'],
       ['public-address', 'PublicAddressRoute'],
       ['sandbox', 'SandboxRoute'],
       ['sentry', 'SentryRoute'],

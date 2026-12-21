@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
+  APP_API_KEYS,
   DOCS,
   EXPLORE,
   FREE_DOOR,
+  GATEWAY_BUY_BALANCE,
+  GATEWAY_GET_KEY,
   IDEA_DRAFT_ENDPOINT,
   IMPORT_DOOR,
   LEGAL_INDEX,
@@ -85,5 +88,21 @@ describe('the three doors are built from the ONE configured origin', () => {
     // `${APP_ORIGIN}/docs`.
     expect(DOCS).toBe('/docs')
     expect(DOCS.startsWith(ORIGIN)).toBe(false)
+  })
+})
+
+describe('the developer page doors are built from the configured origins (MOTIR-13064)', () => {
+  // The unit config sets the non-production values below, so a host typed into
+  // `lib/destinations.ts` fails these.
+  it('get a key opens /keys on the gateway website', () => {
+    expect(GATEWAY_GET_KEY).toBe('https://gateway.test.motir.co/keys')
+  })
+
+  it('buy balance opens /balance on the gateway website', () => {
+    expect(GATEWAY_BUY_BALANCE).toBe('https://gateway.test.motir.co/balance')
+  })
+
+  it('the Motir-settings alternative opens the API keys page on the app origin', () => {
+    expect(APP_API_KEYS).toBe(`${ORIGIN}/settings/organization/api-keys`)
   })
 })

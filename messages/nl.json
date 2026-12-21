@@ -911,6 +911,10 @@
     "descMcpTools": "Elke tool die de server aanbiedt, met scope en toegangsrecht.",
     "descCli": "De command-line-client en wat hij automatiseert.",
     "descSandbox": "De gehoste sandbox waarin een agent werk uitvoert.",
+    "modelApi": "Model-API",
+    "descModelApi": "Roep de modellen van Motir aan vanuit je eigen code via een API die compatibel is met OpenAI of Anthropic, tegen de prijs van de aanbieder van elk model en zonder opslag.",
+    "metaTitleModelApi": "Model-API · Motir-docs",
+    "metaDescriptionModelApi": "Roep de modellen van Motir aan vanuit je eigen code: de basis-URL, de vier routes, drie voorbeelden om te kopiëren, de weigeringen en de prijs van de aanbieder van elk model, zonder opslag.",
     "descPublicAddress": "Het motir.co-adres van je project, een domein dat je al bezit met zijn DNS-records, en de naam van je werkruimte.",
     "descSentry": "Maak van Sentry-fouten bug-werkitems, en handel ze af in Sentry zodra de bug klaar is.",
     "descCiScipUpload": "Laat de eigen CI van een repository de SCIP-index uploaden voor precieze codenavigatie.",
@@ -975,6 +979,25 @@
       "copyScipImportedWorkflow": "Workflow voor geïmporteerde repository kopiëren",
       "copyScipShellForm": "GitLab CI-job kopiëren"
     }
+  },
+  "modelApiDocs": {
+    "columnModel": "Model",
+    "columnInput": "Invoer",
+    "columnOutput": "Uitvoer",
+    "columnCacheRead": "Cache lezen",
+    "columnCacheWrite": "Cache schrijven",
+    "columnHourlyWindow": "Uurvenster",
+    "columnPerUnit": "Per eenheid",
+    "unitPerMillionTokens": "per 1 miljoen tokens",
+    "unitPerUnit": "per eenheid",
+    "loading": "De huidige prijzen worden geladen…",
+    "unavailable": "De modelprijzen kunnen nu niet worden getoond. Probeer het over een moment opnieuw.",
+    "captionExampleCurl": "curl",
+    "captionExampleOpenAiSdk": "OpenAI SDK",
+    "captionExampleAnthropicSdk": "Anthropic SDK",
+    "copyExampleCurl": "Het curl-voorbeeld kopiëren",
+    "copyExampleOpenAiSdk": "Het OpenAI SDK-voorbeeld kopiëren",
+    "copyExampleAnthropicSdk": "Het Anthropic SDK-voorbeeld kopiëren"
   },
   "notFound": {
     "eyebrow": "404",

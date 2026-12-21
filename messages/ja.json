@@ -916,6 +916,10 @@
     "descMcpTools": "サーバーが公開するすべてのツールと、そのスコープと権限。",
     "descCli": "コマンドラインクライアントと、それが自動化すること。",
     "descSandbox": "エージェントが作業を実行するホスト型サンドボックス。",
+    "modelApi": "モデルAPI",
+    "descModelApi": "OpenAI または Anthropic 互換の API で、ご自身のコードから Motir のモデルを呼び出せます。料金は各モデルの提供元の価格のままで、上乗せはありません。",
+    "metaTitleModelApi": "モデルAPI · Motir ドキュメント",
+    "metaDescriptionModelApi": "ご自身のコードから Motir のモデルを呼び出します。ベース URL、4 つのルート、コピーできる 3 つの例、拒否される場合、そして上乗せのない各モデルの提供元価格を説明します。",
     "descPublicAddress": "プロジェクトの motir.co アドレス、DNS レコードを設定した、すでにお持ちのドメイン、そしてワークスペースの名前。",
     "descSentry": "Sentry のエラーをバグの作業項目に変え、バグが完了したら Sentry 側でも解決します。",
     "descCiScipUpload": "リポジトリ自身の CI から SCIP インデックスをアップロードして、正確なコードナビゲーションを使えるようにします。",
@@ -980,6 +984,25 @@
       "copyScipImportedWorkflow": "インポートしたリポジトリのワークフローをコピー",
       "copyScipShellForm": "GitLab CI ジョブをコピー"
     }
+  },
+  "modelApiDocs": {
+    "columnModel": "モデル",
+    "columnInput": "入力",
+    "columnOutput": "出力",
+    "columnCacheRead": "キャッシュ読み取り",
+    "columnCacheWrite": "キャッシュ書き込み",
+    "columnHourlyWindow": "時間帯",
+    "columnPerUnit": "単位あたり",
+    "unitPerMillionTokens": "100 万トークンあたり",
+    "unitPerUnit": "単位あたり",
+    "loading": "現在の料金を読み込んでいます…",
+    "unavailable": "現在、モデルの料金を表示できません。しばらくしてからもう一度お試しください。",
+    "captionExampleCurl": "curl",
+    "captionExampleOpenAiSdk": "OpenAI SDK",
+    "captionExampleAnthropicSdk": "Anthropic SDK",
+    "copyExampleCurl": "curl の例をコピー",
+    "copyExampleOpenAiSdk": "OpenAI SDK の例をコピー",
+    "copyExampleAnthropicSdk": "Anthropic SDK の例をコピー"
   },
   "notFound": {
     "eyebrow": "404",

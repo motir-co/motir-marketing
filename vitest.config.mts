@@ -69,6 +69,8 @@ export default defineConfig({
     exclude: ['node_modules/**', 'tests/design/**', 'tests/seam/**'],
     env: {
       PUBLIC_MOTIR_APP_ORIGIN: 'https://app.test.motir.co',
+      PUBLIC_MOTIR_GATEWAY_ORIGIN: 'https://gateway.test.motir.co',
+      PUBLIC_MOTIR_MODEL_API_ORIGIN: 'https://model-api.test.motir.co',
     },
     /*
      * COVERAGE (MOTIR-4121) — this repository's first floor.

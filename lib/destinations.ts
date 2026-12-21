@@ -1,4 +1,5 @@
 import { APP_ORIGIN } from './appOrigin'
+import { GATEWAY_SITE_ORIGIN } from './gatewayOrigins'
 
 /**
  * Every cross-origin destination this page can send a visitor to, built from
@@ -212,6 +213,16 @@ export const SITE_PATHS = [
  * the third reader of it and the only one on this side of the origin.
  */
 export const DATA_PRIVACY_PANE = `${APP_ORIGIN}/settings/account/data`
+
+/**
+ * The developer page's doors (MOTIR-13064), built from the two configured
+ * origins and never from a typed host. "Get a key" and "buy balance" open the
+ * gateway's website; the Motir-settings alternative opens the app's API keys
+ * page.
+ */
+export const GATEWAY_GET_KEY = `${GATEWAY_SITE_ORIGIN}/keys`
+export const GATEWAY_BUY_BALANCE = `${GATEWAY_SITE_ORIGIN}/balance`
+export const APP_API_KEYS = `${APP_ORIGIN}/settings/organization/api-keys`
 
 /** The one destination that is NOT motir-core, and so not built from the origin. */
 export const SOURCE_REPO = 'https://github.com/motir-co/motir-core'

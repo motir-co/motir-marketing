@@ -140,6 +140,8 @@ export default defineConfig({
         'pnpm build &&',
         `node_modules/.bin/wrangler dev --ip 127.0.0.1 --port ${SITE_PORT}`,
         `--var MOTIR_APP_ORIGIN:${STUB_ORIGIN}`,
+        `--var MOTIR_GATEWAY_ORIGIN:${STUB_ORIGIN}`,
+        `--var MOTIR_MODEL_API_ORIGIN:${STUB_ORIGIN}`,
         `2>&1 | tee ${WORKER_LOG}`,
       ].join(' '),
       url: SITE_ORIGIN,
@@ -147,6 +149,8 @@ export default defineConfig({
       timeout: 300_000,
       env: {
         PUBLIC_MOTIR_APP_ORIGIN: STUB_ORIGIN,
+        PUBLIC_MOTIR_GATEWAY_ORIGIN: STUB_ORIGIN,
+        PUBLIC_MOTIR_MODEL_API_ORIGIN: STUB_ORIGIN,
         // /price and /how-the-calculation-works read motir-ai's plan ladder at
         // build, and the calculator reads the categories and the estimate from
         // the browser: both from the stub, never the live engine.

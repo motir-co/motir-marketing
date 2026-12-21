@@ -916,6 +916,10 @@
     "descMcpTools": "Każde narzędzie udostępniane przez serwer, z zakresem i uprawnieniem.",
     "descCli": "Klient wiersza poleceń i to, co automatyzuje.",
     "descSandbox": "Hostowana piaskownica, w której agent wykonuje pracę.",
+    "modelApi": "API modeli",
+    "descModelApi": "Wywołuj modele Motir z własnego kodu przez API zgodne z OpenAI lub Anthropic, po cenie dostawcy każdego modelu i bez marży.",
+    "metaTitleModelApi": "API modeli · Dokumentacja Motir",
+    "metaDescriptionModelApi": "Wywołuj modele Motir z własnego kodu: bazowy adres URL, cztery trasy, trzy przykłady do skopiowania, odmowy oraz cena dostawcy każdego modelu bez marży.",
     "descPublicAddress": "Adres motir.co Twojego projektu, domena, którą już masz, z jej rekordami DNS, oraz nazwa Twojego obszaru roboczego.",
     "descSentry": "Zamieniaj błędy z Sentry w elementy robocze typu Błąd i rozwiązuj je w Sentry, gdy błąd jest gotowy.",
     "descCiScipUpload": "Pozwól własnemu CI repozytorium przesyłać indeks SCIP, aby nawigacja po kodzie była precyzyjna.",
@@ -980,6 +984,25 @@
       "copyScipImportedWorkflow": "Kopiuj workflow repozytorium zaimportowanego",
       "copyScipShellForm": "Kopiuj zadanie GitLab CI"
     }
+  },
+  "modelApiDocs": {
+    "columnModel": "Model",
+    "columnInput": "Wejście",
+    "columnOutput": "Wyjście",
+    "columnCacheRead": "Odczyt z cache",
+    "columnCacheWrite": "Zapis do cache",
+    "columnHourlyWindow": "Okno godzinowe",
+    "columnPerUnit": "Za jednostkę",
+    "unitPerMillionTokens": "za 1 mln tokenów",
+    "unitPerUnit": "za jednostkę",
+    "loading": "Wczytywanie aktualnych cen…",
+    "unavailable": "Nie można teraz wyświetlić cen modeli. Spróbuj ponownie za chwilę.",
+    "captionExampleCurl": "curl",
+    "captionExampleOpenAiSdk": "OpenAI SDK",
+    "captionExampleAnthropicSdk": "Anthropic SDK",
+    "copyExampleCurl": "Skopiuj przykład curl",
+    "copyExampleOpenAiSdk": "Skopiuj przykład z SDK OpenAI",
+    "copyExampleAnthropicSdk": "Skopiuj przykład z SDK Anthropic"
   },
   "notFound": {
     "eyebrow": "404",

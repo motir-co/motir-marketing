@@ -166,6 +166,8 @@ export const CLIENT_COPY_NAMESPACES = [
   'publicProject',
   // MOTIR-9684 — the price card's cadence toggle and its retry.
   'pricePage',
+  // MOTIR-13066 — the model API price table island's labels.
+  'modelApiDocs',
 ] as const satisfies readonly (keyof Copy)[]
 
 /** The part of a catalogue the browser receives: `CLIENT_COPY_NAMESPACES`. */

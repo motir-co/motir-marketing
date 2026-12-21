@@ -529,10 +529,186 @@ function handlePrice(
   return false
 }
 
+/**
+ * THE MODEL API'S ENGINE (MOTIR-13072) — what /docs/model-api reads and what
+ * its three examples call, all at this one origin (the lane points the gateway
+ * website and the model-call address here too).
+ *
+ *   · `GET /v1/public/selfserve/prices` — the per-model price table's browser
+ *     read, answering CORS and `no-store`. A spec picks the answer through
+ *     `POST /__stub/selfserve-prices?mode=…` (recorded | changed | unavailable |
+ *     rate-limited | empty | unknown-version; `reset=1` puts it back, `hold=1`
+ *     holds the NEXT answer until `POST /__stub/selfserve-prices/release`) and
+ *     reads each hit and its Origin from `GET /__stub/selfserve-prices/log`.
+ *   · `POST /v1/chat/completions` and `POST /v1/messages` — the two routes the
+ *     examples call, refusing a request with no credential. Every OTHER
+ *     model-call path (a doubled `/v1/v1/…` included) answers 404, so a base
+ *     address in the wrong form fails loudly. The paths and credentials seen are
+ *     read from `GET /__stub/model-calls`.
+ *   · stand-in pages at the gateway website's `/keys` and `/balance` and the
+ *     app's `/settings/organization/api-keys`, so a recording shows where a
+ *     door landed.
+ */
+const SELFSERVE_MODES: Record<string, [number, string | null]> = {
+  recorded: [200, 'selfserve-prices.json'],
+  changed: [200, 'selfserve-prices-changed.json'],
+  unavailable: [500, null],
+  'rate-limited': [429, null],
+  empty: [200, null],
+  'unknown-version': [200, 'selfserve-prices.json'],
+}
+
+const selfServe = {
+  mode: 'recorded',
+  hold: false,
+  held: [] as (() => void)[],
+  hits: [] as { origin: string | null }[],
+  calls: [] as { path: string; credential: boolean }[],
+}
+
+const STAND_INS: Record<string, string> = {
+  '/keys': 'The gateway website — API keys',
+  '/balance': 'The gateway website — API balance',
+  '/settings/organization/api-keys': 'Motir settings — API keys',
+}
+
+function handleModelApi(
+  url: URL,
+  req: IncomingMessage,
+  res: ServerResponse,
+): boolean {
+  if (url.pathname === '/__stub/selfserve-prices' && req.method === 'POST') {
+    if (url.searchParams.get('reset') === '1')
+      Object.assign(selfServe, {
+        mode: 'recorded',
+        hold: false,
+        hits: [],
+        calls: [],
+      })
+    const mode = url.searchParams.get('mode')
+    if (mode !== null) selfServe.mode = mode
+    if (url.searchParams.get('hold') === '1') selfServe.hold = true
+    res.writeHead(204)
+    res.end()
+    return true
+  }
+  if (
+    url.pathname === '/__stub/selfserve-prices/release' &&
+    req.method === 'POST'
+  ) {
+    for (const answer of selfServe.held.splice(0)) answer()
+    res.writeHead(204)
+    res.end()
+    return true
+  }
+  if (url.pathname === '/__stub/selfserve-prices/log') {
+    res.writeHead(200, { 'content-type': 'application/json' })
+    res.end(JSON.stringify({ mode: selfServe.mode, hits: selfServe.hits }))
+    return true
+  }
+  if (url.pathname === '/__stub/model-calls') {
+    res.writeHead(200, { 'content-type': 'application/json' })
+    res.end(JSON.stringify(selfServe.calls))
+    return true
+  }
+  if (url.pathname === '/v1/public/selfserve/prices') {
+    priceCors(req, res)
+    if (req.method === 'OPTIONS') {
+      res.setHeader('access-control-allow-methods', 'GET, OPTIONS')
+      res.writeHead(204)
+      res.end()
+      return true
+    }
+    const origin = req.headers.origin
+    selfServe.hits.push({ origin: typeof origin === 'string' ? origin : null })
+    const [status, file] =
+      SELFSERVE_MODES[selfServe.mode] ?? SELFSERVE_MODES['recorded']!
+    const answer = () => {
+      let body = JSON.stringify({ code: 'STUB_UNAVAILABLE' })
+      if (file !== null) {
+        const parsed = JSON.parse(fixture(file))
+        if (selfServe.mode === 'unknown-version') parsed.version = 99
+        body = JSON.stringify(parsed)
+      } else if (selfServe.mode === 'empty') {
+        body = JSON.stringify({ version: 1, currency: 'USD', models: [] })
+      }
+      res.writeHead(status, {
+        'content-type': 'application/json',
+        'cache-control': 'no-store',
+      })
+      res.end(body)
+    }
+    if (selfServe.hold) {
+      selfServe.hold = false
+      selfServe.held.push(answer)
+    } else answer()
+    return true
+  }
+  if (
+    req.method === 'POST' &&
+    (url.pathname === '/v1/chat/completions' || url.pathname === '/v1/messages')
+  ) {
+    const credential = Boolean(
+      req.headers['authorization'] || req.headers['x-api-key'],
+    )
+    selfServe.calls.push({ path: url.pathname, credential })
+    req.resume()
+    if (!credential) {
+      res.writeHead(401, { 'content-type': 'application/json' })
+      res.end(JSON.stringify({ error: { message: 'missing credential' } }))
+      return true
+    }
+    res.writeHead(200, { 'content-type': 'application/json' })
+    res.end(
+      JSON.stringify(
+        url.pathname === '/v1/messages'
+          ? {
+              type: 'message',
+              role: 'assistant',
+              content: [{ type: 'text', text: 'Hello from the stub.' }],
+            }
+          : {
+              object: 'chat.completion',
+              choices: [
+                {
+                  index: 0,
+                  message: {
+                    role: 'assistant',
+                    content: 'Hello from the stub.',
+                  },
+                },
+              ],
+            },
+      ),
+    )
+    return true
+  }
+  if (
+    url.pathname.startsWith('/v1/') &&
+    !url.pathname.startsWith('/v1/public/')
+  ) {
+    selfServe.calls.push({ path: url.pathname, credential: false })
+    res.writeHead(404, { 'content-type': 'application/json' })
+    res.end(JSON.stringify({ code: 'STUB_NO_MODEL_ROUTE', path: url.pathname }))
+    return true
+  }
+  const standIn = STAND_INS[url.pathname]
+  if (standIn !== undefined && req.method === 'GET') {
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
+    res.end(
+      `<!doctype html><title>${standIn}</title><main style="font:16px system-ui;padding:48px">` +
+        `<h1>${standIn}</h1><p>Stand-in for a page this lane does not own.</p></main>`,
+    )
+    return true
+  }
+  return false
+}
+
 function handle(req: IncomingMessage, res: ServerResponse): void {
   const url = new URL(req.url ?? '/', 'http://stub.invalid')
 
   if (handlePrice(url, req, res)) return
+  if (handleModelApi(url, req, res)) return
 
   // ⚠️ THE APP'S STAND-IN (MOTIR-6749). In this lane the stub IS the app's
   // origin, so a reader who follows a read link off motir.co lands HERE. It

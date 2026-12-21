@@ -85,6 +85,13 @@ env:
   # time, from `wrangler.jsonc`'s `vars` (MOTIR-10637).
   PUBLIC_MOTIR_APP_ORIGIN: 'https://app.motir.co'
 
+  # The gateway's website and the model API's host (MOTIR-13064): the developer
+  # page's key and balance doors, and the base URL it prints. Same rule as the
+  # app origin: inlined by the build, the Worker reads its own runtime copies
+  # from `wrangler.jsonc`.
+  PUBLIC_MOTIR_GATEWAY_ORIGIN: 'https://gateway.motir.co'
+  PUBLIC_MOTIR_MODEL_API_ORIGIN: 'https://gateway-selfserve.motir.co'
+
   # motir-ai's public origin (MOTIR-8382), for /price — the release builds
   # with it too. The browser lane points it at the stub instead.
   #

@@ -108,6 +108,7 @@ describe('sitemap', () => {
       'https://motir.co/docs/api',
       'https://motir.co/docs/api/getting-started',
       'https://motir.co/docs/api/stability',
+      'https://motir.co/docs/model-api',
       'https://motir.co/docs/mcp',
       'https://motir.co/docs/mcp/tools',
       'https://motir.co/docs/cli',
