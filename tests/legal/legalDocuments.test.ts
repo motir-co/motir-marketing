@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
   DOCUMENT_DESTINATIONS,
@@ -9,6 +10,7 @@ import {
   listLegalDocuments,
   parseLegalDocument,
 } from '@/lib/legal/documents'
+import { siteUrl } from '@/lib/siteOrigin'
 
 /**
  * The legal-document loader (MOTIR-4009) — a PORT of motir-core's
@@ -258,6 +260,23 @@ describe('expandDestinations', () => {
     // fails here rather than in a preview deployment.
     expect(DOCUMENT_DESTINATIONS.DATA_PRIVACY_PANE).toBe(
       'https://app.test.motir.co/settings/account/data',
+    )
+  })
+  it('the shipped table names the developer page on the configured site origin', () => {
+    expect(DOCUMENT_DESTINATIONS.MODEL_API_DOCS).toBe(
+      siteUrl('/docs/model-api'),
+    )
+    expect(DOCUMENT_DESTINATIONS.MODEL_API_DOCS).toMatch(
+      /^https?:\/\/[^/]+\/docs\/model-api$/,
+    )
+  })
+
+  it('the model API terms link the developer page through the token, typing no host', () => {
+    const source = readFileSync('content/legal/api-terms.md', 'utf8')
+    expect(source).toContain(']({{MODEL_API_DOCS}})')
+    expect(source).not.toMatch(/https?:\/\//)
+    expect(getLegalDocument('api-terms')?.body).toContain(
+      `](${siteUrl('/docs/model-api')})`,
     )
   })
 })
