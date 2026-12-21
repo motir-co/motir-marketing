@@ -388,7 +388,9 @@ test('the model API developer page, as Story MOTIR-12474 asks to be accepted', a
     await expect(page.locator('h1')).toHaveText(title)
     await expect(
       main(page).getByText(
-        new RegExp(`^Version ${versionOf.replace(/\./g, '\\.')} · `),
+        new RegExp(
+          `^Version ${versionOf.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} · `,
+        ),
       ),
     ).toBeVisible()
     await beat(page, 1500)
