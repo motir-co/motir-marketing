@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "models": [
+    {
+      "model": "zq-alpha-chat",
+      "provider": "Zq Provider",
+      "unit": "token",
+      "usdPerMillionTokens": {
+        "input": 3,
+        "output": 15,
+        "cacheRead": 0.3,
+        "cacheWrite": 3.75
+      },
+      "windows": [
+        {
+          "days": ["monday", "tuesday"],
+          "startMinute": 60,
+          "endMinute": 180,
+          "usdPerMillionTokens": {
+            "input": 1.5,
+            "output": 7.5,
+            "cacheRead": 0.15,
+            "cacheWrite": 1.875
+          }
+        }
+      ]
+    },
+    {
+      "model": "zq-beta-chat",
+      "provider": "Zq Provider",
+      "unit": "token",
+      "usdPerMillionTokens": {
+        "input": 0.7,
+        "output": 4,
+        "cacheRead": 0.08,
+        "cacheWrite": 1
+      },
+      "windows": []
+    },
+    {
+      "model": "zq-gamma-image",
+      "provider": "Zq Imaging",
+      "unit": "image",
+      "variant": "standard",
+      "usdPerUnit": 0.04
+    }
+  ]
+}
