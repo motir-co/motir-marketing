@@ -30,9 +30,10 @@ test('a model with only an ID and a price shows both, and no empty or invented f
   await page.goto('/models')
   const bare = model(page, 'zq-bare')
   await expect(bare.getByRole('heading')).toHaveText(/zq-bare$/)
+  // The line of facts, whole: a separator stands between facts and never alone.
   await expect(bare.getByRole('listitem')).toHaveText([
-    new RegExp(`^${fill(say('by'), { provider: say('otherProvider') })}`),
-    new RegExp(`^${rates('en', 'zq-bare')[0]!.replace(/[$/]/g, '\\$&')}`),
+    `${fill(say('by'), { provider: say('otherProvider') })}·`,
+    `${rates('en', 'zq-bare')[0]!}·`,
     rates('en', 'zq-bare')[1]!,
   ])
   await expect(bare).not.toContainText(/unknown|undefined|null|NaN|—/i)
