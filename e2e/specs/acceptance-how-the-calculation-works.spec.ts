@@ -11,6 +11,7 @@ import {
   EXPLAINER_PHRASES,
   SEATS_BEYOND_FIRST_KEY,
 } from '../../tests/explainer/forbiddenPhrases'
+import { openLanguageMenu } from '../support/hydration'
 
 /*
  * ⚠️ THE ACCEPTANCE WALK FOR STORY MOTIR-8383 (MOTIR-9695): "How the
@@ -345,7 +346,7 @@ test('how the calculation works, as Story MOTIR-8383 asks to be accepted', async
   }
   // …and through the site's own language control.
   await open(page, 'en')
-  await page.locator('button[aria-controls="language-menu"]').click()
+  await openLanguageMenu(page)
   await beat(page, 600)
   await page.locator(`#language-menu a[lang="${LOCALE_BCP47.ja}"]`).click()
   await expect(page).toHaveURL(`${SITE_ORIGIN}${address('ja')}`)

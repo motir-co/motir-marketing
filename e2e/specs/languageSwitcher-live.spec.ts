@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { SITE_ORIGIN } from '../stub/origin'
+import { openLanguageMenu } from '../support/hydration'
 
 /*
  * THE PER-REQUEST HALF OF `languageSwitcher.spec.ts` (MOTIR-10649).
@@ -14,10 +15,6 @@ import { SITE_ORIGIN } from '../stub/origin'
  * re-includes it by deleting that one entry.
  */
 
-// By the menu it controls, not by its name: the name is the catalogue's, so
-// it reads « Langue : Français » on a French page now that fr.json exists.
-const globe = (page: Page) =>
-  page.locator('header button[aria-controls="language-menu"]')
 const entry = (page: Page, name: string) =>
   page.locator('#language-menu').getByRole('link', { name, exact: true })
 
@@ -26,7 +23,7 @@ test('choosing Français moves to the same page in French and remembers it', asy
   context,
 }) => {
   await page.goto(`${SITE_ORIGIN}/explore?q=plan`)
-  await globe(page).click()
+  await openLanguageMenu(page)
   await entry(page, 'Français').click()
   await expect(page).toHaveURL(`${SITE_ORIGIN}/fr/explore?q=plan`)
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr')

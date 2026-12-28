@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { hydrated } from '../support/hydration'
 
 /*
  * THE COPY AFFORDANCE, IN A REAL BROWSER (MOTIR-4979).
@@ -43,6 +44,7 @@ test.describe('a reader copies a step’s command', () => {
     page,
   }) => {
     await page.goto(PAGE)
+    await hydrated(page)
 
     // OpenCode: TWO credential mounts. The whole point of picking it.
     await page.getByRole('radio', { name: 'OpenCode' }).click()
@@ -73,6 +75,7 @@ test.describe('a reader copies a step’s command', () => {
     page,
   }) => {
     await page.goto(PAGE)
+    await hydrated(page)
     const copy = page.getByRole('button', { name: 'Copy the run command' })
 
     // ⚠️ ANCHOR ON THE RUN PANE, not on the tag. The image tag appears in FOUR
@@ -106,6 +109,7 @@ test.describe('a reader copies a step’s command', () => {
     page,
   }) => {
     await page.goto(PAGE)
+    await hydrated(page)
     await page
       .getByRole('button', { name: 'Copy the dev container config command' })
       .click()
@@ -125,6 +129,7 @@ test.describe('a reader copies a step’s command', () => {
     page,
   }) => {
     await page.goto(PAGE)
+    await hydrated(page)
     const copy = page.getByRole('button', { name: 'Copy the pull command' })
 
     await copy.click()
@@ -135,6 +140,7 @@ test.describe('a reader copies a step’s command', () => {
 
   test('is operable by KEYBOARD alone', async ({ page }) => {
     await page.goto(PAGE)
+    await hydrated(page)
     const copy = page.getByRole('button', { name: 'Copy the pull command' })
 
     await copy.focus()
@@ -148,6 +154,7 @@ test.describe('a reader copies a step’s command', () => {
     page,
   }) => {
     await page.goto(PAGE)
+    await hydrated(page)
 
     // ⚠️ THE BUTTON MUST NOT HAVE TAKEN THE PANE'S PLACE IN THE TAB ORDER.
     // The pane overflows horizontally — the `docker run` lines are long — and
@@ -170,6 +177,7 @@ test.describe('the clipboard is REFUSED', () => {
 
   test('says so, and does NOT claim success', async ({ page }) => {
     await page.goto(PAGE)
+    await hydrated(page)
     const copy = page.getByRole('button', { name: 'Copy the run command' })
 
     await copy.click()
@@ -190,6 +198,7 @@ test.describe('the clipboard is REFUSED', () => {
 
   test('the failure does NOT time out', async ({ page }) => {
     await page.goto(PAGE)
+    await hydrated(page)
     const copy = page.getByRole('button', { name: 'Copy the run command' })
 
     await copy.click()
@@ -204,6 +213,7 @@ test.describe('the clipboard is REFUSED', () => {
 
   test('clears when focus leaves the pane', async ({ page }) => {
     await page.goto(PAGE)
+    await hydrated(page)
     const copy = page.getByRole('button', { name: 'Copy the run command' })
 
     await copy.click()

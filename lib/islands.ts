@@ -88,6 +88,13 @@ export type IslandName = keyof typeof ISLANDS
 /** The markup an island is rendered into. A custom element, styled away. */
 export const ISLAND_TAG = 'motir-island'
 
+/**
+ * Set on an island once its component is live in the browser: before it, the
+ * island is built markup and a click on it does nothing. The browser lane waits
+ * on it before it acts (`e2e/support/hydration.ts`).
+ */
+export const HYDRATED_ATTR = 'data-hydrated'
+
 /** The element an island's server-rendered children are written into. */
 export const ISLAND_SLOT_TAG = 'motir-slot'
 

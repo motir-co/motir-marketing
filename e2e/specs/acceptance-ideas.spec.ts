@@ -1,6 +1,7 @@
 import { writeFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { SITE_ORIGIN, STUB_ORIGIN } from '../stub/origin'
+import { hydrated } from '../support/hydration'
 
 /*
  * ⚠️ THE ACCEPTANCE WALK FOR STORY MOTIR-7665 (MOTIR-7690) — motir.co/ideas read
@@ -116,6 +117,7 @@ test('a visitor narrows the ideas, shares the view and opens one in place, as MO
 
   chapter('Search the text')
   const search = page.getByRole('textbox', { name: 'Search the ideas' })
+  await hydrated(page)
   await search.pressSequentially('returns', { delay: 90 })
   await search.press('Enter')
   await page.waitForURL(FILTERED)
@@ -142,6 +144,7 @@ test('a visitor narrows the ideas, shares the view and opens one in place, as MO
 
   // ── 4 · AN IDEA OPENS IN PLACE ───────────────────────────────────────────
   chapter('Open the idea in place')
+  await hydrated(page)
   await page.getByRole('link', { name: IDEA_TITLE }).click()
   await page.waitForURL(`${FILTERED}&idea=${IDEA}`)
   const sheet = page.getByRole('dialog', { name: IDEA_TITLE })
@@ -172,10 +175,12 @@ test('a visitor narrows the ideas, shares the view and opens one in place, as MO
   await beat(page)
 
   chapter('Escape closes it too')
+  await hydrated(page)
   await page.getByRole('link', { name: IDEA_TITLE }).click()
   await page.waitForURL(`${FILTERED}&idea=${IDEA}`)
   await expect(page.getByRole('dialog', { name: IDEA_TITLE })).toBeVisible()
   await beat(page)
+  await hydrated(page)
   await page.keyboard.press('Escape')
   await page.waitForURL(FILTERED)
   await expect(page.getByRole('dialog')).toHaveCount(0)
@@ -190,6 +195,7 @@ test('a search with no match shows the no-match state, and clearing returns the 
 }) => {
   await page.goto('/ideas?tag=smb')
   const search = page.getByRole('textbox', { name: 'Search the ideas' })
+  await hydrated(page)
   await search.fill('zzzz unicorn compiler')
   await search.press('Enter')
   await page.waitForURL('/ideas?tag=smb&q=zzzz+unicorn+compiler')
@@ -211,6 +217,7 @@ test('a shared link to an idea opens it on first paint; its close replaces the U
   // Outside the filters, read by its slug.
   await expect(page.getByRole('dialog', { name: IDEA_TITLE })).toBeVisible()
   await expect(page).toHaveTitle(new RegExp(`^${IDEA_TITLE}`))
+  await hydrated(page)
   await page.getByRole('link', { name: 'Close' }).click()
   await page.waitForURL('/ideas?category=legal')
   await expect(page.getByRole('dialog')).toHaveCount(0)
@@ -226,12 +233,14 @@ test('at a phone width, an idea opens full-screen and closes', async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/ideas?category=ecommerce')
+  await hydrated(page)
   await page.getByRole('link', { name: IDEA_TITLE }).click()
   await page.waitForURL(`/ideas?category=ecommerce&idea=${IDEA}`)
   const sheet = page.getByRole('dialog', { name: IDEA_TITLE })
   await expect(sheet).toBeVisible()
   const box = await sheet.boundingBox()
   expect(box?.width).toBe(390)
+  await hydrated(page)
   await sheet.getByRole('link', { name: 'Close' }).click()
   await page.waitForURL('/ideas?category=ecommerce')
   await expect(page.getByRole('dialog')).toHaveCount(0)

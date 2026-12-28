@@ -10,6 +10,7 @@ import {
   typeface,
   watchFontRequests,
 } from '../support/fontFaces'
+import { hydrated, openLanguageMenu } from '../support/hydration'
 
 /*
  * EACH LOCALE FETCHES ONLY ITS OWN SCRIPT'S FACES (MOTIR-7952).
@@ -113,6 +114,7 @@ test('/ja/design offers the three Japanese fonts by name, and each draws heading
   page,
 }) => {
   await page.goto('/ja/design')
+  await hydrated(page)
   const fonts = page
     // The group's name is the catalogue's, so it reads in Japanese here.
     .getByRole('radiogroup', { name: t('ja', 'designShowcase.type.name') })
@@ -150,6 +152,7 @@ test('/zh-tw/design offers the three Traditional fonts by name, and each draws h
   page,
 }) => {
   await page.goto('/zh-tw/design')
+  await hydrated(page)
   const fonts = page
     .getByRole('radiogroup', { name: t('zh-tw', 'designShowcase.type.name') })
     .getByRole('radio')
@@ -173,6 +176,7 @@ test('/zh-tw/design offers the three Traditional fonts by name, and each draws h
 
 test('a Simplified pick on /zh is not carried to /zh-tw', async ({ page }) => {
   await page.goto('/zh/design')
+  await hydrated(page)
   const fonts = page
     .getByRole('radiogroup', { name: t('zh', 'designShowcase.type.name') })
     .getByRole('radio')
@@ -181,7 +185,7 @@ test('a Simplified pick on /zh is not carried to /zh-tw', async ({ page }) => {
   await expect(serif).toHaveAttribute('aria-checked', 'true')
 
   // Through the language menu in the same tab, where a stored pick would carry.
-  await page.locator('button[aria-controls="language-menu"]').click()
+  await openLanguageMenu(page)
   await page.locator('#language-menu a[lang="zh-TW"]').click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW')
   const first = await page

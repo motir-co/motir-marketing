@@ -1,6 +1,7 @@
 import { writeFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { SITE_ORIGIN, STUB_ORIGIN } from '../stub/origin'
+import { hydrated } from '../support/hydration'
 
 /*
  * ⚠️ THE ACCEPTANCE WALK FOR STORY MOTIR-6976 (MOTIR-7084) — "Motir on Claude
@@ -101,6 +102,7 @@ test.describe('the receipt', () => {
     const copyButton = page.getByRole('button', {
       name: 'Copy the Claude Code command',
     })
+    await hydrated(page)
     await copyButton.click()
     await expect(copyButton).toHaveText('Copied')
     const held = await page.evaluate(() => navigator.clipboard.readText())

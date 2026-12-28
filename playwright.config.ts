@@ -78,6 +78,13 @@ export default defineConfig({
 
   use: {
     baseURL: SITE_ORIGIN,
+    // ⚠️ AN ACTION OR A NAVIGATION THAT NEVER COMES COSTS SECONDS, NOT THE TEST
+    // (MOTIR-13698). Playwright's default for both is no limit but the test's
+    // own, and an acceptance walk sets that to minutes: one lost press then held
+    // the lane's only worker for three or four, and two of them spent the job's
+    // twenty. `waitForURL` takes the navigation one.
+    actionTimeout: 15_000,
+    navigationTimeout: 15_000,
     // The two artefacts a receipt is made of. `video: 'on'` rather than
     // `retain-on-failure`: the recording is the DELIVERABLE for an acceptance
     // spec, not a debugging aid, so a GREEN run is precisely the one whose clip

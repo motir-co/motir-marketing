@@ -7,6 +7,7 @@ import {
 } from '@motir/design-system'
 import { SITE_APPEARANCE } from '../../lib/siteDefaults'
 import { t } from '../support/catalogue'
+import { hydrated } from '../support/hydration'
 
 /*
  * ⚠️ THE ACCEPTANCE WALK FOR STORY MOTIR-11600 — BACKGROUNDS IN
@@ -101,6 +102,7 @@ async function settle(page: Page) {
 }
 
 async function pick(page: Page, chip: Locator) {
+  await hydrated(page)
   await chip.scrollIntoViewIfNeeded()
   await chip.click()
   await expect(chip).toHaveAttribute('aria-checked', 'true')

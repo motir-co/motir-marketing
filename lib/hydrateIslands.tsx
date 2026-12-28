@@ -1,8 +1,9 @@
-import type { ComponentType } from 'react'
+import { useEffect, type ComponentType, type ReactNode } from 'react'
 import { hydrateRoot, type Root } from 'react-dom/client'
 import { PageProvider, type PageValue } from '@/lib/copy'
 import {
   decodeIslandProps,
+  HYDRATED_ATTR,
   IslandSlot,
   ISLAND_SLOT_TAG,
   ISLAND_TAG,
@@ -36,6 +37,22 @@ function ownSlot(element: HTMLElement): Element | undefined {
   )
 }
 
+/**
+ * Marks the island once it is live. A parent's effect runs after its
+ * children's, so by then the island's own handlers and effects are in place.
+ * It adds no element and no id, so the markup still matches the build's.
+ */
+function MarkHydrated({
+  element,
+  children,
+}: {
+  element: HTMLElement
+  children: ReactNode
+}) {
+  useEffect(() => element.setAttribute(HYDRATED_ATTR, ''), [element])
+  return children
+}
+
 /** The page context the layout wrote into `#motir-page`. */
 export function readPageContext(doc: Document = document): PageValue {
   const block = doc.getElementById(PAGE_CONTEXT_ID)
@@ -54,11 +71,15 @@ async function hydrate(element: HTMLElement, page: PageValue): Promise<Root> {
   const slot = ownSlot(element)
   return hydrateRoot(
     element,
-    <PageProvider value={page}>
-      <Component {...props}>
-        {slot === undefined ? undefined : <IslandSlot html={slot.innerHTML} />}
-      </Component>
-    </PageProvider>,
+    <MarkHydrated element={element}>
+      <PageProvider value={page}>
+        <Component {...props}>
+          {slot === undefined ? undefined : (
+            <IslandSlot html={slot.innerHTML} />
+          )}
+        </Component>
+      </PageProvider>
+    </MarkHydrated>,
     { identifierPrefix: element.dataset.idPrefix },
   )
 }

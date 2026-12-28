@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { SKILLS_RELEASE_PIN } from '../../lib/skillsRelease'
+import { hydrated } from '../support/hydration'
 
 /*
  * `/docs/skills`, AS A READER REACHES IT (MOTIR-6719).
@@ -142,6 +143,7 @@ test.describe('a reader copies the Claude Code install command', () => {
     await expect(installPane).toHaveCount(1)
     const onScreen = (await installPane.textContent()) ?? ''
 
+    await hydrated(page)
     await page
       .getByRole('button', { name: 'Copy the Claude Code plugin commands' })
       .click()

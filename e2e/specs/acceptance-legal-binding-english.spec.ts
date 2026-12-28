@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { SITE_ORIGIN } from '../stub/origin'
 import { t } from '../support/catalogue'
 import { settleFonts } from '../support/fontFaces'
+import { openLanguageMenu } from '../support/hydration'
 
 /*
  * ⚠️ THE ACCEPTANCE WALK FOR LEGAL PAGES THAT STAY ENGLISH (MOTIR-8090) —
@@ -77,7 +78,7 @@ async function browserLanguage(page: Page, language: string) {
 
 /** Open the globe and choose a language, by its `lang`; waits on the page. */
 async function choose(page: Page, locale: string) {
-  await page.locator('button[aria-controls="language-menu"]').click()
+  await openLanguageMenu(page)
   await beat(page, 600)
   await page.locator(`#language-menu a[lang="${locale}"]`).click()
   await expect(html(page)).toHaveAttribute('lang', locale)

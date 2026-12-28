@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { STUB_ORIGIN } from '../stub/origin'
 import { t } from '../support/catalogue'
 import { settleFonts } from '../support/fontFaces'
+import { hydrated } from '../support/hydration'
 
 /*
  * ⚠️ THE ACCEPTANCE WALK FOR STORY MOTIR-7772 (MOTIR-7779) — the ideas on
@@ -189,6 +190,7 @@ test('the ideas on motir.co in Japanese, Korean, German and Polish, as Story MOT
 
       // ── 2 · THE IDEA, OPEN IN PLACE ────────────────────────────────────
       chapter(`${locale} · an idea opened in place`)
+      await hydrated(page)
       await page
         .locator(`#idea-${OPEN}`)
         .getByRole('link', { name: opened.title })
@@ -225,6 +227,7 @@ test('the ideas on motir.co in Japanese, Korean, German and Polish, as Story MOT
         .getByRole('heading', { name: t(locale, 'ideas.detail.evidence') })
         .scrollIntoViewIfNeeded()
       await beat(page, 2000)
+      await hydrated(page)
       await page.keyboard.press('Escape')
       await page.waitForURL(`/${locale}/ideas`)
       await expect(page.getByRole('dialog')).toHaveCount(0)
@@ -235,6 +238,7 @@ test('the ideas on motir.co in Japanese, Korean, German and Polish, as Story MOT
       const search = page.getByRole('textbox', {
         name: t(locale, 'ideas.find.searchAria'),
       })
+      await hydrated(page)
       await search.pressSequentially(SEARCH[locale], { delay: 90 })
       await search.press('Enter')
       await page.waitForURL(

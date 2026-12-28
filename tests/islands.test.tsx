@@ -1,6 +1,6 @@
 import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { useId, useState, type ReactNode } from 'react'
+import { useEffect, useId, useState, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as islandsModule from '@/app/_islands'
@@ -15,6 +15,7 @@ import {
 import { island } from '@/lib/island'
 import {
   decodeIslandProps,
+  HYDRATED_ATTR,
   ISLAND_NODE_KEY,
   ISLAND_SLOT_TAG,
   ISLAND_TAG,
@@ -149,6 +150,34 @@ describe('an island in the browser', () => {
       `${englishCopy.nav.menu} 3`,
     )
     act(() => roots.forEach((root) => root.unmount()))
+  })
+
+  it('marks an island hydrated only once its own effects have run', async () => {
+    const seen: (boolean | undefined)[] = []
+    const Listener = () => {
+      useEffect(() => {
+        seen.push(
+          document.querySelector(ISLAND_TAG)?.hasAttribute(HYDRATED_ATTR),
+        )
+      }, [])
+      return <b>{useCopy().nav.menu}</b>
+    }
+    vi.spyOn(ISLANDS, 'HeroBackground').mockResolvedValue(
+      Listener as unknown as Awaited<
+        ReturnType<(typeof ISLANDS)['HeroBackground']>
+      >,
+    )
+    document.body.innerHTML = `<${ISLAND_TAG} data-island="HeroBackground"><b>${englishCopy.nav.menu}</b></${ISLAND_TAG}>`
+    const element = document.querySelector(ISLAND_TAG)!
+    expect(element).not.toHaveAttribute(HYDRATED_ATTR)
+    let roots: Awaited<ReturnType<typeof hydrateIslands>> = []
+    await act(async () => {
+      roots = await hydrateIslands(document, PAGE)
+    })
+    // The browser lane acts on this mark, so it must never come first.
+    expect(seen).toEqual([false])
+    expect(element).toHaveAttribute(HYDRATED_ATTR)
+    act(() => roots[0]!.unmount())
   })
 
   it('hydrates an island written with no props as one with none', async () => {
