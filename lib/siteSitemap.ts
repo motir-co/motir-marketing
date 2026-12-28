@@ -7,7 +7,7 @@ import {
 import { LOCALES } from '@/i18n/routing'
 import { legalDocumentSlugs } from '@/lib/legal/documents'
 import { DOCS_INDEX_HREF, DOCS_ROUTES } from '@/lib/docsSurfaces'
-import { HOW_THE_CALCULATION_WORKS } from '@/lib/destinations'
+import { HOW_THE_CALCULATION_WORKS, MODELS } from '@/lib/destinations'
 import type { SitemapEntry } from '@/lib/sitemapXml'
 
 /*
@@ -21,7 +21,8 @@ import type { SitemapEntry } from '@/lib/sitemapXml'
  *
  * ⚠️ IT IS A HAND-ORDERED LIST, NOT THE BUILT PAGE SET, ON PURPOSE. It names
  * `/explore`, which a Worker answers rather than a built file, and it names no
- * `/products/*` page, exactly as the Next sitemap did. The static-pages check
+ * `/products/*` page, exactly as the Next sitemap did (Motir Gateway's page is
+ * at `/models`, and is listed). The static-pages check
  * (`scripts/i18n/check-static-pages.ts`) reads the emitted file back and fails
  * the build if any URL it lists other than `/explore` has no built page, so the
  * list can never name a page the build does not write.
@@ -83,6 +84,9 @@ export function siteSitemapEntries(): SitemapEntry[] {
       priority: 0.8,
     }),
     ...everyLanguage('/price', { changeFrequency: 'weekly', priority: 0.8 }),
+    // MOTIR-13671 — Motir Gateway's page. Its models are read in the browser, so
+    // the list never names one.
+    ...everyLanguage(MODELS, { changeFrequency: 'weekly', priority: 0.8 }),
     ...everyLanguage(HOW_THE_CALCULATION_WORKS, {
       changeFrequency: 'monthly',
       priority: 0.7,

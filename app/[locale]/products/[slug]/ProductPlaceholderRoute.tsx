@@ -36,6 +36,7 @@ const ITEM_KEY: Record<ProductSlug, keyof Copy['nav']['productItems']> = {
   'agent-fleet': 'agentFleet',
   'agent-hosting': 'agentHosting',
   sandbox: 'sandbox',
+  gateway: 'gateway',
 }
 
 function productFor(slug: string, copy: Copy) {

@@ -123,6 +123,15 @@ export const DESIGN = '/design'
 export const PRICE = '/price'
 
 /**
+ * Motir Gateway's page (MOTIR-13671): what the gateway is, what it costs, and
+ * every model with its live price. The gateway's own website links here.
+ */
+export const MODELS = '/models'
+
+/** The model API developer page, which the Motir Gateway page links. */
+export const DOCS_MODEL_API = '/docs/model-api'
+
+/**
  * EVERY same-origin path this site's shared chrome can emit.
  *
  * ⚠️ IT IS A SET SO THAT A GUARD CAN QUANTIFY OVER IT. The defect MOTIR-4372
@@ -140,6 +149,7 @@ export const PRICE = '/price'
 // them too. Re-exported here, where every page and the header look for a door.
 export {
   PRODUCT_DOCS,
+  PRODUCT_PAGES,
   PRODUCT_SLUGS,
   productPath,
   type ProductSlug,

@@ -61,20 +61,62 @@ export function OutLink({
   )
 }
 
+/** Which of Motir's products this page is, over its headline. */
+function ProductLine({ slug }: Readonly<{ slug: ProductSlug }>) {
+  const product = productOf(slug, useCopy())
+  return (
+    <p className={cn(MONO, 'm-0 flex items-center gap-2.5 text-[12px]')}>
+      <i aria-hidden="true" className={cn('size-[10px]', PRODUCT_MARK[slug])} />
+      <span className="text-(--el-text-secondary)">{product.group}</span>
+      <span aria-hidden="true" className="text-(--el-text-secondary)">
+        /
+      </span>
+      <span className="text-(--el-text)">{product.name}</span>
+    </p>
+  )
+}
+
+function HeroWords({
+  headline,
+  lede,
+}: Readonly<{ headline: string; lede: string }>) {
+  return (
+    <>
+      <h1
+        id="product-h"
+        className="m-0 font-(family-name:--font-serif) text-[clamp(44px,6.2vw,96px)] leading-[0.92] font-bold tracking-[-0.045em] text-balance"
+      >
+        {headline}
+      </h1>
+      <p
+        data-hero-lede=""
+        className="m-0 max-w-[50ch] text-[clamp(17px,1.4vw,20px)] text-(--el-text-secondary)"
+      >
+        {lede}
+      </p>
+    </>
+  )
+}
+
 export function ProductHero({
   slug,
   headline,
   lede,
   art,
   extra,
+  actions,
+  focusId,
 }: Readonly<{
   slug: ProductSlug
   headline: string
   lede: string
   art: React.ReactNode
   extra?: React.ReactNode
+  /** In place of the idea box, for a product that starts no Motir project. */
+  actions?: React.ReactNode
+  /** What the wave gathers around when there is no idea box. */
+  focusId?: string
 }>) {
-  const product = productOf(slug, useCopy())
   return (
     <section
       aria-labelledby="product-h"
@@ -83,33 +125,12 @@ export function ProductHero({
         GUTTER,
       )}
     >
-      <HeroBackgroundIsland />
-      <div className="mx-auto grid max-w-[1400px] items-center gap-x-[clamp(32px,5vw,80px)] gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <HeroBackgroundIsland {...(focusId ? { focusId } : {})} />
+      <div className="mx-auto grid max-w-[1400px] items-center gap-x-[clamp(32px,5vw,80px)] gap-y-12 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="grid gap-6">
-          <p className={cn(MONO, 'm-0 flex items-center gap-2.5 text-[12px]')}>
-            <i
-              aria-hidden="true"
-              className={cn('size-[10px]', PRODUCT_MARK[slug])}
-            />
-            <span className="text-(--el-text-secondary)">{product.group}</span>
-            <span aria-hidden="true" className="text-(--el-text-secondary)">
-              /
-            </span>
-            <span className="text-(--el-text)">{product.name}</span>
-          </p>
-          <h1
-            id="product-h"
-            className="m-0 font-(family-name:--font-serif) text-[clamp(44px,6.2vw,96px)] leading-[0.92] font-bold tracking-[-0.045em] text-balance"
-          >
-            {headline}
-          </h1>
-          <p
-            data-hero-lede=""
-            className="m-0 max-w-[50ch] text-[clamp(17px,1.4vw,20px)] text-(--el-text-secondary)"
-          >
-            {lede}
-          </p>
-          <HeroBriefIsland />
+          <ProductLine slug={slug} />
+          <HeroWords headline={headline} lede={lede} />
+          {actions ?? <HeroBriefIsland />}
           {extra}
         </div>
         <div>{art}</div>
@@ -168,9 +189,12 @@ export function ProductSection({
 export function PointGrid({
   items,
   numbered,
+  tint,
 }: Readonly<{
   items: ReadonlyArray<{ title: string; body: string }>
   numbered?: boolean
+  /** On the mint tint, for a row that states terms rather than steps. */
+  tint?: boolean
 }>) {
   return (
     <ol
@@ -183,7 +207,10 @@ export function PointGrid({
         <li
           key={point.title}
           data-surface="card"
-          className="grid content-start gap-2 rounded-(--radius-card) border border-(--el-border) bg-(--el-card) p-(--spacing-card-padding) shadow-(--shadow-card)"
+          className={cn(
+            'grid content-start gap-2 rounded-(--radius-card) border border-(--el-border) p-(--spacing-card-padding) shadow-(--shadow-card)',
+            tint ? 'bg-(--el-tint-mint)' : 'bg-(--el-card)',
+          )}
         >
           {numbered ? (
             <span
@@ -195,7 +222,12 @@ export function PointGrid({
           <b className="text-[18px] leading-[1.2] font-semibold tracking-[-0.01em] text-(--el-text)">
             {point.title}
           </b>
-          <span className="text-[15px] text-(--el-text-secondary)">
+          <span
+            className={cn(
+              'text-[15px]',
+              tint ? 'text-(--el-text)' : 'text-(--el-text-secondary)',
+            )}
+          >
             {point.body}
           </span>
         </li>

@@ -225,6 +225,12 @@ export const INTENDED_DIFFERENCES: readonly IntendedDifference[] = [
       'A docs page written after the move (MOTIR-13070): the Next build at b9ff37a never had it, so the sitemap lists it where the baseline does not.',
   },
   {
+    id: 'models',
+    covers: (path) => /^(\/[a-z]{2}(-[a-z]{2})?)?\/models$/.test(path),
+    reason:
+      'Motir Gateway’s page, written after the move (MOTIR-13671): the Next build at b9ff37a never had it, so the sitemap lists it where the baseline does not.',
+  },
+  {
     id: 'legal-api-terms',
     covers: (path) =>
       /^(\/[a-z]{2}(-[a-z]{2})?)?\/legal\/api-terms$/.test(path),

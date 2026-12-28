@@ -186,6 +186,10 @@
       "sandbox": {
         "name": "Ambiente isolato Motir",
         "blurb": "Un container isolato per gli agenti sulla tua macchina"
+      },
+      "gateway": {
+        "name": "Motir Gateway",
+        "blurb": "Ogni modello, al prezzo del fornitore"
       }
     }
   },
@@ -2856,6 +2860,166 @@
         "unavailable": "Al momento non possiamo fare una stima. Non è stato calcolato nulla: riprova.",
         "failed": "La stima non è arrivata. Non è cambiato nulla: riprova."
       }
+    }
+  },
+  "modelsPage": {
+    "metaTitle": "Motir Gateway: modelli e prezzi",
+    "metaDescription": "Tutti i modelli che puoi chiamare tramite Motir Gateway, con il prezzo in dollari statunitensi. Nessun ricarico sul prezzo del fornitore e nessun piano Motir necessario.",
+    "headline": "Ogni modello, al prezzo del fornitore",
+    "lede": "Motir Gateway è un unico indirizzo per i modelli che usi già. Chiamali dal tuo codice e paga in dollari statunitensi ciò che consumi. Non ti serve un piano Motir né un progetto.",
+    "getKey": "Ottieni una chiave API",
+    "seeModels": "Vedi modelli e prezzi",
+    "developerDocs": "Documentazione per sviluppatori",
+    "exampleCaption": "Una prima chiamata. Funzionano anche i client di OpenAI e Anthropic.",
+    "exampleLabel": "Esempio di chiamata con curl",
+    "how": {
+      "eyebrow": "Come funziona",
+      "headline": "Dall’accesso alla prima chiamata",
+      "items": [
+        {
+          "title": "Accedi con Motir",
+          "body": "Usa il tuo account Motir o creane uno lungo il percorso."
+        },
+        {
+          "title": "Acquista credito API",
+          "body": "Paghi in dollari statunitensi. L’acquisto minimo è di $5."
+        },
+        {
+          "title": "Crea una chiave API",
+          "body": "Se vuoi, assegnale un limite in dollari, una data di fine o un elenco di modelli."
+        },
+        {
+          "title": "Chiama uno qualsiasi dei modelli qui sotto",
+          "body": "Usa il formato di OpenAI o quello di Anthropic, da qualsiasi macchina."
+        }
+      ]
+    },
+    "costs": {
+      "eyebrow": "Quanto costa",
+      "headline": "Il prezzo del fornitore, in dollari",
+      "items": [
+        {
+          "title": "Nessun ricarico",
+          "body": "Per ogni chiamata paghi il prezzo del fornitore. Motir non aggiunge nulla."
+        },
+        {
+          "title": "Commissione d’acquisto",
+          "body": "Gli acquisti hanno una commissione del 5.5 %, con un minimo di $0.80. La vedi prima di pagare."
+        },
+        {
+          "title": "Separato dai crediti Motir",
+          "body": "La pianificazione, gli agenti e le altre funzioni di Motir usano i crediti Motir. Il credito API paga solo le chiamate tramite Motir Gateway. Nessuno dei due può pagare per l’altro."
+        }
+      ]
+    },
+    "models": {
+      "eyebrow": "Modelli e prezzi",
+      "headline": "Quanto fa pagare Motir Gateway",
+      "body": "Il prezzo di ogni modello quando lo chiami con una chiave di Motir Gateway. Il lavoro che Motir fa per te si conta invece in {credits}.",
+      "credits": "crediti Motir"
+    },
+    "list": {
+      "loading": "Caricamento di modelli e prezzi…",
+      "unavailableTitle": "Al momento non è possibile mostrare modelli e prezzi",
+      "unavailableBody": "Non è stato possibile caricare il listino. Riprova tra un attimo.",
+      "tryAgain": "Riprova",
+      "noMatchTitle": "Nessun modello corrisponde",
+      "noMatchBody": "Nulla corrisponde insieme alla ricerca e ai filtri. Azzerali per vedere tutti i modelli.",
+      "clearFilters": "Azzera i filtri",
+      "filters": "Filtri",
+      "filtersCount": "Filtri ({count})",
+      "closeFilters": "Chiudi i filtri",
+      "showModels": "{count, plural, one {Mostra # modello} other {Mostra # modelli}}",
+      "modelCount": "{count, plural, one {# modello} other {# modelli}}",
+      "modelsOfTotal": "{total, plural, one {{count} di # modello} other {{count} di # modelli}}",
+      "modelsWord": "modelli",
+      "removeFilter": "Rimuovi filtro: {filter}",
+      "searchLabel": "Cerca tra i modelli",
+      "searchPlaceholder": "Cerca per nome, ID o fornitore",
+      "searchChip": "Ricerca: {query}",
+      "sortLabel": "Ordina per",
+      "sortNewest": "Più recenti",
+      "sortPrice": "Prezzo di input: dal più basso",
+      "sortContext": "Lunghezza del contesto: dalla più alta",
+      "viewLabel": "Vista",
+      "viewList": "Elenco",
+      "viewTable": "Tabella",
+      "typeLabel": "Tipo di modello",
+      "typeAll": "Tutti",
+      "types": {
+        "text": "Testo",
+        "image": "Immagine",
+        "audio": "Audio",
+        "video": "Video",
+        "embeddings": "Embedding",
+        "moderation": "Moderazione",
+        "realtime": "Tempo reale"
+      },
+      "modalities": {
+        "text": "Testo",
+        "image": "Immagine",
+        "file": "File",
+        "audio": "Audio",
+        "video": "Video"
+      },
+      "otherProvider": "Altro",
+      "inputTypes": "Tipi di input",
+      "outputTypes": "Tipi di output",
+      "providers": "Fornitori",
+      "contextLength": "Lunghezza del contesto",
+      "inputPrice": "Prezzo di input",
+      "outputPrice": "Prezzo di output",
+      "inputPriceLabel": "Prezzo di input per 1 M di token",
+      "outputPriceLabel": "Prezzo di output per 1 M di token",
+      "perMillionUnit": "Dollari statunitensi per 1 M di token",
+      "any": "Qualsiasi",
+      "free": "Gratis",
+      "atLeast": "Almeno {size}",
+      "upTo": "Fino a {price}",
+      "selected": "Selezionato",
+      "notSelected": "Non selezionato",
+      "chipInputType": "Input: {type}",
+      "chipContext": "Contesto di almeno {size}",
+      "chipInputPrice": "Input fino a {price}",
+      "chipOutputPrice": "Output fino a {price}",
+      "chipInputFree": "Input gratis",
+      "chipOutputFree": "Output gratis",
+      "by": "di {provider}",
+      "released": "Pubblicato il {date}",
+      "context": "Contesto di {size}",
+      "inputRate": "{price} / 1 M di token di input",
+      "outputRate": "{price} / 1 M di token di output",
+      "fromPrice": "Da {price}",
+      "units": {
+        "image": "{price} per immagine",
+        "second": "{price} al secondo",
+        "character": "{price} per carattere",
+        "other": "{price} per {unit}"
+      },
+      "changesAtHours": "Il prezzo cambia a orari fissi",
+      "allPrices": "Tutti i prezzi",
+      "allPricesFor": "Tutti i prezzi di {model}",
+      "copyId": "Copia l’ID del modello {id}",
+      "copied": "Copiato",
+      "copyFailed": "Copia non riuscita",
+      "scheduledNote": "Un prezzo a orario sostituisce quello standard nelle sue ore.",
+      "when": "Quando",
+      "standard": "Standard",
+      "anyTime": "A qualsiasi ora",
+      "windowAllDay": "{days}, tutto il giorno",
+      "windowHours": "{days} {start}–{end} UTC",
+      "input": "Input",
+      "output": "Output",
+      "cacheRead": "Lettura cache",
+      "cacheWrite": "Scrittura cache",
+      "variant": "Variante",
+      "price": "Prezzo",
+      "tableRegion": "Modelli e prezzi di {provider}",
+      "tableCaption": "Prezzi in dollari statunitensi per 1 M di token, salvo dove una riga indica un’altra unità",
+      "columnModel": "Modello",
+      "columnTypes": "Tipi di input e output",
+      "columnReleased": "Pubblicato",
+      "columnContext": "Contesto"
     }
   },
   "explainer": {

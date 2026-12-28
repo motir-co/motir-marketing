@@ -3,13 +3,14 @@ import { describe, expect, it } from 'vitest'
 import { DEFAULT_LOCALE, LOCALES } from '@/i18n/routing'
 import {
   ENGLISH_PREFIX_RULES,
-  productDocsRules,
+  productForwardRules,
   redirectRules,
   redirectsFile,
 } from '@/lib/redirects'
 import {
   PLACEHOLDER_PRODUCTS,
   PRODUCT_DOCS,
+  PRODUCT_PAGES,
   PRODUCT_SLUGS,
   WRITTEN_PRODUCTS,
 } from '@/lib/productAddresses'
@@ -21,12 +22,15 @@ import {
  * built output is the end-to-end check (How to test); this holds the rules.
  */
 
-const DOCS_SLUGS = PRODUCT_SLUGS.filter((slug) => PRODUCT_DOCS[slug])
+/** Where a slug with no page of its own under `/products` goes. */
+const pageOf = (slug: (typeof PRODUCT_SLUGS)[number]) =>
+  PRODUCT_DOCS[slug] ?? PRODUCT_PAGES[slug]
+const FORWARDED = PRODUCT_SLUGS.filter((slug) => pageOf(slug))
 
-describe('the product slugs whose page is their documentation', () => {
-  it('forward to the same locale’s docs page, in every locale, with a 308', () => {
-    const rules = productDocsRules()
-    expect(rules).toHaveLength(LOCALES.length * DOCS_SLUGS.length)
+describe('the product slugs whose page has another address', () => {
+  it('forward to the same locale’s page, in every locale, with a 308', () => {
+    const rules = productForwardRules()
+    expect(rules).toHaveLength(LOCALES.length * FORWARDED.length)
     expect(rules).toContainEqual({
       from: '/products/mcp',
       to: '/docs/mcp',
@@ -37,12 +41,18 @@ describe('the product slugs whose page is their documentation', () => {
       to: '/fr/docs/sandbox',
       status: 308,
     })
+    // MOTIR-13671 — Motir Gateway's product page is the model list.
+    expect(rules).toContainEqual({
+      from: '/de/products/gateway',
+      to: '/de/models',
+      status: 308,
+    })
     for (const locale of LOCALES) {
       const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`
-      for (const slug of DOCS_SLUGS) {
+      for (const slug of FORWARDED) {
         expect(rules).toContainEqual({
           from: `${prefix}/products/${slug}`,
-          to: `${prefix}${PRODUCT_DOCS[slug]}`,
+          to: `${prefix}${pageOf(slug)}`,
           status: 308,
         })
       }
@@ -50,13 +60,13 @@ describe('the product slugs whose page is their documentation', () => {
   })
 
   it('are never built as a page, and every other product is', () => {
-    for (const slug of DOCS_SLUGS) {
+    for (const slug of FORWARDED) {
       expect(PLACEHOLDER_PRODUCTS).not.toContain(slug)
       expect(WRITTEN_PRODUCTS).not.toContain(slug)
     }
     expect(PLACEHOLDER_PRODUCTS).toEqual(['project-manager'])
     expect(
-      [...WRITTEN_PRODUCTS, ...PLACEHOLDER_PRODUCTS, ...DOCS_SLUGS].sort(),
+      [...WRITTEN_PRODUCTS, ...PLACEHOLDER_PRODUCTS, ...FORWARDED].sort(),
     ).toEqual([...PRODUCT_SLUGS].sort())
   })
 })

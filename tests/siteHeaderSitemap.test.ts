@@ -28,6 +28,8 @@ describe('the sitemap', () => {
       siteUrl('/how-to-use'),
       // MOTIR-8382 — the price page.
       siteUrl('/price'),
+      // MOTIR-13671 — Motir Gateway and its models.
+      siteUrl('/models'),
       // MOTIR-8383 — how the calculation works.
       siteUrl('/how-the-calculation-works'),
       siteUrl('/design'),

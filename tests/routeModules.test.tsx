@@ -17,6 +17,7 @@ import * as agentFleet from '@/app/[locale]/products/agent-fleet/AgentFleetRoute
 import * as agentHosting from '@/app/[locale]/products/agent-hosting/AgentHostingRoute'
 import * as placeholder from '@/app/[locale]/products/[slug]/ProductPlaceholderRoute'
 import * as legalLayout from '@/app/[locale]/legal/LegalLayout'
+import * as models from '@/app/[locale]/models/ModelsRoute'
 import * as legalIndex from '@/app/[locale]/legal/LegalIndexRoute'
 import * as legalDocument from '@/app/[locale]/legal/[slug]/LegalDocumentRoute'
 
@@ -39,6 +40,7 @@ const slugParams = (locale: string, slug: string) =>
 const ROUTES = [
   ['/', landing],
   ['/price', price],
+  ['/models', models],
   ['/design', design],
   ['/how-it-works', howItWorks],
   ['/how-to-use', howToUse],

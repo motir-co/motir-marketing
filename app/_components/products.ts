@@ -40,6 +40,7 @@ const GROUPS: ReadonlyArray<{
       ['agent-fleet', 'agentFleet'],
       ['agent-hosting', 'agentHosting'],
       ['sandbox', 'sandbox'],
+      ['gateway', 'gateway'],
     ],
   },
 ]
@@ -97,4 +98,6 @@ export const PRODUCT_MARK: Record<ProductSlug, string> = {
   'agent-fleet': 'bg-(--el-product-agent-fleet)',
   'agent-hosting': 'bg-(--el-product-agent-hosting)',
   sandbox: 'bg-(--el-product-sandbox)',
+  // Defined in `app/globals.css` until the design system carries it.
+  gateway: 'bg-(--el-product-gateway)',
 }

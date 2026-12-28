@@ -11,6 +11,7 @@ import { DesignShowcase } from '../_components/DesignShowcase'
 import { HeroBrief } from '../_components/landing/HeroBrief'
 import { HeroBackground } from '../_components/landing/HeroBackground'
 import { ModelApiPriceTableIsland as ModelApiPriceTable } from '../_components/modelApi/ModelApiPriceTable'
+import { ModelList } from '../_components/models/ModelList'
 import { Calculator } from '../_components/price/Calculator'
 import {
   PlansUnavailable,
@@ -101,3 +102,6 @@ export const ModelApiPriceTableIsland = island(
   'ModelApiPriceTableIsland',
   ModelApiPriceTable,
 )
+
+/** `/models`' list of every model, with its search, filters and prices (MOTIR-13671). */
+export const ModelListIsland = island('ModelList', ModelList)

@@ -186,6 +186,10 @@
       "sandbox": {
         "name": "Motir サンドボックス",
         "blurb": "自分のマシン上で、エージェントのための密閉されたコンテナ"
+      },
+      "gateway": {
+        "name": "Motir Gateway",
+        "blurb": "すべてのモデルを、提供元の価格で"
       }
     }
   },
@@ -2844,6 +2848,166 @@
         "unavailable": "現在は見積もりできません。何も計算されていません。もう一度お試しください。",
         "failed": "見積もりを取得できませんでした。何も変更されていません。もう一度お試しください。"
       }
+    }
+  },
+  "modelsPage": {
+    "metaTitle": "Motir Gateway：モデルと料金",
+    "metaDescription": "Motir Gateway から呼び出せるすべてのモデルと、その米ドルでの料金です。提供元の価格への上乗せはなく、Motir のプランも必要ありません。",
+    "headline": "すべてのモデルを、提供元の価格で",
+    "lede": "Motir Gateway は、すでに使っているモデルをまとめて呼び出せる一つのアドレスです。自分のコードから呼び出し、使った分だけ米ドルで支払います。Motir のプランもプロジェクトも必要ありません。",
+    "getKey": "API キーを取得",
+    "seeModels": "モデルと料金を見る",
+    "developerDocs": "開発者向けドキュメント",
+    "exampleCaption": "最初の呼び出しです。OpenAI と Anthropic のクライアントも使えます。",
+    "exampleLabel": "curl による呼び出しの例",
+    "how": {
+      "eyebrow": "使い方",
+      "headline": "サインインから最初の呼び出しまで",
+      "items": [
+        {
+          "title": "Motir でサインイン",
+          "body": "お持ちの Motir アカウントを使うか、その途中で作成します。"
+        },
+        {
+          "title": "API 残高を購入",
+          "body": "米ドルで支払います。最小の購入額は $5 です。"
+        },
+        {
+          "title": "API キーを作成",
+          "body": "必要に応じて、ドルの上限、終了日、使えるモデルのリストを設定できます。"
+        },
+        {
+          "title": "下のモデルを呼び出す",
+          "body": "OpenAI 形式でも Anthropic 形式でも、どのマシンからでも呼び出せます。"
+        }
+      ]
+    },
+    "costs": {
+      "eyebrow": "費用",
+      "headline": "提供元の価格を、ドルで",
+      "items": [
+        {
+          "title": "上乗せなし",
+          "body": "呼び出しごとに提供元の価格を支払います。Motir は何も上乗せしません。"
+        },
+        {
+          "title": "購入手数料",
+          "body": "購入には 5.5% の手数料がかかり、最低額は $0.80 です。支払いの前に表示されます。"
+        },
+        {
+          "title": "Motir クレジットとは別",
+          "body": "計画、エージェント、そのほかの Motir の機能は Motir クレジットを使います。API 残高で支払えるのは Motir Gateway 経由の呼び出しだけです。一方でもう一方の支払いをすることはできません。"
+        }
+      ]
+    },
+    "models": {
+      "eyebrow": "モデルと料金",
+      "headline": "Motir Gateway の料金",
+      "body": "Motir Gateway のキーで呼び出したときの各モデルの料金です。Motir があなたの代わりに行う作業は、{credits}で数えます。",
+      "credits": "Motir クレジット"
+    },
+    "list": {
+      "loading": "モデルと料金を読み込んでいます…",
+      "unavailableTitle": "現在、モデルと料金を表示できません",
+      "unavailableBody": "料金表を読み込めませんでした。しばらくしてからもう一度お試しください。",
+      "tryAgain": "もう一度試す",
+      "noMatchTitle": "一致するモデルがありません",
+      "noMatchBody": "検索と絞り込みの両方に一致するものがありません。解除すると、すべてのモデルが表示されます。",
+      "clearFilters": "絞り込みを解除",
+      "filters": "絞り込み",
+      "filtersCount": "絞り込み（{count}）",
+      "closeFilters": "絞り込みを閉じる",
+      "showModels": "{count, plural, other {# 件のモデルを表示}}",
+      "modelCount": "{count, plural, other {# 件のモデル}}",
+      "modelsOfTotal": "{total, plural, other {# 件中 {count} 件のモデル}}",
+      "modelsWord": "件のモデル",
+      "removeFilter": "絞り込みを外す：{filter}",
+      "searchLabel": "モデルを検索",
+      "searchPlaceholder": "名前、ID、提供元で検索",
+      "searchChip": "検索：{query}",
+      "sortLabel": "並べ替え",
+      "sortNewest": "新しい順",
+      "sortPrice": "入力料金の安い順",
+      "sortContext": "コンテキスト長の長い順",
+      "viewLabel": "表示",
+      "viewList": "リスト",
+      "viewTable": "表",
+      "typeLabel": "モデルの種類",
+      "typeAll": "すべて",
+      "types": {
+        "text": "テキスト",
+        "image": "画像",
+        "audio": "音声",
+        "video": "動画",
+        "embeddings": "埋め込み",
+        "moderation": "モデレーション",
+        "realtime": "リアルタイム"
+      },
+      "modalities": {
+        "text": "テキスト",
+        "image": "画像",
+        "file": "ファイル",
+        "audio": "音声",
+        "video": "動画"
+      },
+      "otherProvider": "その他",
+      "inputTypes": "入力の種類",
+      "outputTypes": "出力の種類",
+      "providers": "提供元",
+      "contextLength": "コンテキスト長",
+      "inputPrice": "入力料金",
+      "outputPrice": "出力料金",
+      "inputPriceLabel": "100 万トークンあたりの入力料金",
+      "outputPriceLabel": "100 万トークンあたりの出力料金",
+      "perMillionUnit": "100 万トークンあたりの米ドル",
+      "any": "指定なし",
+      "free": "無料",
+      "atLeast": "{size} 以上",
+      "upTo": "{price} 以下",
+      "selected": "選択中",
+      "notSelected": "未選択",
+      "chipInputType": "{type}入力",
+      "chipContext": "コンテキスト {size} 以上",
+      "chipInputPrice": "入力 {price} 以下",
+      "chipOutputPrice": "出力 {price} 以下",
+      "chipInputFree": "入力無料",
+      "chipOutputFree": "出力無料",
+      "by": "提供元：{provider}",
+      "released": "{date} 公開",
+      "context": "コンテキスト {size}",
+      "inputRate": "{price} / 入力 100 万トークン",
+      "outputRate": "{price} / 出力 100 万トークン",
+      "fromPrice": "{price}から",
+      "units": {
+        "image": "画像 1 枚あたり {price}",
+        "second": "1 秒あたり {price}",
+        "character": "1 文字あたり {price}",
+        "other": "{unit} あたり {price}"
+      },
+      "changesAtHours": "料金は決まった時間に変わります",
+      "allPrices": "すべての料金",
+      "allPricesFor": "{model} のすべての料金",
+      "copyId": "モデル ID {id} をコピー",
+      "copied": "コピーしました",
+      "copyFailed": "コピーできませんでした",
+      "scheduledNote": "時間帯の料金は、その時間のあいだ標準の料金に代わって適用されます。",
+      "when": "時間",
+      "standard": "標準",
+      "anyTime": "いつでも",
+      "windowAllDay": "{days}、終日",
+      "windowHours": "{days} {start}～{end} UTC",
+      "input": "入力",
+      "output": "出力",
+      "cacheRead": "キャッシュ読み取り",
+      "cacheWrite": "キャッシュ書き込み",
+      "variant": "バリエーション",
+      "price": "料金",
+      "tableRegion": "{provider} のモデルと料金",
+      "tableCaption": "行に別の単位がない限り、料金は 100 万トークンあたりの米ドルです",
+      "columnModel": "モデル",
+      "columnTypes": "入力と出力の種類",
+      "columnReleased": "公開日",
+      "columnContext": "コンテキスト"
     }
   },
   "explainer": {

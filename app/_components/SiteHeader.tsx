@@ -24,6 +24,7 @@ import {
   SIGN_IN,
   SITE_ROOT,
   PRODUCT_DOCS,
+  PRODUCT_PAGES,
   productPath,
   type ProductSlug,
 } from '@/lib/destinations'
@@ -121,7 +122,11 @@ const navItemsFor = (copy: Copy) =>
 
 /** A product's address: its page, or — for the tooling — its documentation. */
 const productHref = (host: PublicHost, slug: ProductSlug, locale: Locale) =>
-  siteLinkFor(host, PRODUCT_DOCS[slug] ?? productPath(slug), locale)
+  siteLinkFor(
+    host,
+    PRODUCT_DOCS[slug] ?? PRODUCT_PAGES[slug] ?? productPath(slug),
+    locale,
+  )
 const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' } as const
 
 function ProductsMenu({ host }: { host: PublicHost }) {

@@ -186,6 +186,10 @@
       "sandbox": {
         "name": "Motir Sandbox",
         "blurb": "Een afgesloten container voor agents op je eigen machine"
+      },
+      "gateway": {
+        "name": "Motir Gateway",
+        "blurb": "Elk model, voor de prijs van de aanbieder"
       }
     }
   },
@@ -2853,6 +2857,166 @@
         "unavailable": "We kunnen nu niets schatten. Er is niets berekend — probeer het opnieuw.",
         "failed": "De schatting kwam niet terug. Er is niets gewijzigd — probeer het opnieuw."
       }
+    }
+  },
+  "modelsPage": {
+    "metaTitle": "Motir Gateway: modellen en prijzen",
+    "metaDescription": "Elk model dat je via Motir Gateway kunt aanroepen, met de prijs in Amerikaanse dollars. Geen opslag op de prijs van de aanbieder, en geen Motir-abonnement nodig.",
+    "headline": "Elk model, voor de prijs van de aanbieder",
+    "lede": "Motir Gateway is één adres voor de modellen die je al gebruikt. Roep ze aan vanuit je eigen code en betaal in Amerikaanse dollars wat je verbruikt. Je hebt geen Motir-abonnement of project nodig.",
+    "getKey": "API-sleutel ophalen",
+    "seeModels": "Modellen en prijzen bekijken",
+    "developerDocs": "Documentatie voor ontwikkelaars",
+    "exampleCaption": "Een eerste aanroep. Clients van OpenAI en Anthropic werken ook.",
+    "exampleLabel": "Voorbeeldaanroep met curl",
+    "how": {
+      "eyebrow": "Hoe het werkt",
+      "headline": "Van inloggen tot een eerste aanroep",
+      "items": [
+        {
+          "title": "Log in met Motir",
+          "body": "Gebruik je Motir-account of maak er onderweg een aan."
+        },
+        {
+          "title": "Koop API-saldo",
+          "body": "Betaal in Amerikaanse dollars. De kleinste aankoop is $5."
+        },
+        {
+          "title": "Maak een API-sleutel",
+          "body": "Geef hem desgewenst een limiet in dollars, een einddatum of een lijst met modellen."
+        },
+        {
+          "title": "Roep een van de modellen hieronder aan",
+          "body": "Gebruik het formaat van OpenAI of dat van Anthropic, vanaf elke machine."
+        }
+      ]
+    },
+    "costs": {
+      "eyebrow": "Wat het kost",
+      "headline": "De prijs van de aanbieder, in dollars",
+      "items": [
+        {
+          "title": "Geen opslag",
+          "body": "Je betaalt voor elke aanroep de prijs van de aanbieder. Motir telt daar niets bij op."
+        },
+        {
+          "title": "Aankoopkosten",
+          "body": "Op aankopen zit 5.5% kosten, met een minimum van $0.80. Je ziet ze voordat je betaalt."
+        },
+        {
+          "title": "Los van Motir-credits",
+          "body": "Planning, agents en de andere functies van Motir gebruiken Motir-credits. API-saldo betaalt alleen aanroepen via Motir Gateway. Het een kan niet voor het ander betalen."
+        }
+      ]
+    },
+    "models": {
+      "eyebrow": "Modellen en prijzen",
+      "headline": "Wat Motir Gateway rekent",
+      "body": "De prijs van elk model als je het aanroept met een sleutel van Motir Gateway. Werk dat Motir voor je doet, wordt in {credits} geteld.",
+      "credits": "Motir-credits"
+    },
+    "list": {
+      "loading": "Modellen en prijzen worden geladen…",
+      "unavailableTitle": "Modellen en prijzen kunnen nu niet worden getoond",
+      "unavailableBody": "De prijslijst kon niet worden geladen. Probeer het over een moment opnieuw.",
+      "tryAgain": "Opnieuw proberen",
+      "noMatchTitle": "Geen model gevonden",
+      "noMatchBody": "Niets past tegelijk bij je zoekopdracht en je filters. Wis ze om alle modellen te zien.",
+      "clearFilters": "Filters wissen",
+      "filters": "Filters",
+      "filtersCount": "Filters ({count})",
+      "closeFilters": "Filters sluiten",
+      "showModels": "{count, plural, one {# model tonen} other {# modellen tonen}}",
+      "modelCount": "{count, plural, one {# model} other {# modellen}}",
+      "modelsOfTotal": "{total, plural, one {{count} van # model} other {{count} van # modellen}}",
+      "modelsWord": "modellen",
+      "removeFilter": "Filter verwijderen: {filter}",
+      "searchLabel": "Modellen zoeken",
+      "searchPlaceholder": "Zoek op naam, ID of aanbieder",
+      "searchChip": "Zoekopdracht: {query}",
+      "sortLabel": "Sorteren op",
+      "sortNewest": "Nieuwste",
+      "sortPrice": "Invoerprijs: laag naar hoog",
+      "sortContext": "Contextlengte: hoog naar laag",
+      "viewLabel": "Weergave",
+      "viewList": "Lijst",
+      "viewTable": "Tabel",
+      "typeLabel": "Modeltype",
+      "typeAll": "Alle",
+      "types": {
+        "text": "Tekst",
+        "image": "Afbeelding",
+        "audio": "Audio",
+        "video": "Video",
+        "embeddings": "Embeddings",
+        "moderation": "Moderatie",
+        "realtime": "Realtime"
+      },
+      "modalities": {
+        "text": "Tekst",
+        "image": "Afbeelding",
+        "file": "Bestand",
+        "audio": "Audio",
+        "video": "Video"
+      },
+      "otherProvider": "Overig",
+      "inputTypes": "Invoertypen",
+      "outputTypes": "Uitvoertypen",
+      "providers": "Aanbieders",
+      "contextLength": "Contextlengte",
+      "inputPrice": "Invoerprijs",
+      "outputPrice": "Uitvoerprijs",
+      "inputPriceLabel": "Invoerprijs per 1 miljoen tokens",
+      "outputPriceLabel": "Uitvoerprijs per 1 miljoen tokens",
+      "perMillionUnit": "Amerikaanse dollars per 1 miljoen tokens",
+      "any": "Alles",
+      "free": "Gratis",
+      "atLeast": "Minstens {size}",
+      "upTo": "Tot {price}",
+      "selected": "Geselecteerd",
+      "notSelected": "Niet geselecteerd",
+      "chipInputType": "Invoer: {type}",
+      "chipContext": "Minstens {size} context",
+      "chipInputPrice": "Invoer tot {price}",
+      "chipOutputPrice": "Uitvoer tot {price}",
+      "chipInputFree": "Gratis invoer",
+      "chipOutputFree": "Gratis uitvoer",
+      "by": "van {provider}",
+      "released": "Uitgebracht op {date}",
+      "context": "{size} context",
+      "inputRate": "{price} / 1 miljoen invoertokens",
+      "outputRate": "{price} / 1 miljoen uitvoertokens",
+      "fromPrice": "Vanaf {price}",
+      "units": {
+        "image": "{price} per afbeelding",
+        "second": "{price} per seconde",
+        "character": "{price} per teken",
+        "other": "{price} per {unit}"
+      },
+      "changesAtHours": "Prijs verandert op vaste uren",
+      "allPrices": "Alle prijzen",
+      "allPricesFor": "Alle prijzen van {model}",
+      "copyId": "Model-ID {id} kopiëren",
+      "copied": "Gekopieerd",
+      "copyFailed": "Kopiëren mislukt",
+      "scheduledNote": "Een geplande prijs vervangt de standaardprijs tijdens zijn uren.",
+      "when": "Wanneer",
+      "standard": "Standaard",
+      "anyTime": "Altijd",
+      "windowAllDay": "{days}, de hele dag",
+      "windowHours": "{days} {start}–{end} UTC",
+      "input": "Invoer",
+      "output": "Uitvoer",
+      "cacheRead": "Cache lezen",
+      "cacheWrite": "Cache schrijven",
+      "variant": "Variant",
+      "price": "Prijs",
+      "tableRegion": "Modellen en prijzen van {provider}",
+      "tableCaption": "Prijzen in Amerikaanse dollars per 1 miljoen tokens, tenzij een rij een andere eenheid noemt",
+      "columnModel": "Model",
+      "columnTypes": "Invoer- en uitvoertypen",
+      "columnReleased": "Uitgebracht",
+      "columnContext": "Context"
     }
   },
   "explainer": {

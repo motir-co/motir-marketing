@@ -186,6 +186,10 @@
       "sandbox": {
         "name": "Motir 沙箱",
         "blurb": "在你自己的机器上为智能体提供一个密封容器"
+      },
+      "gateway": {
+        "name": "Motir Gateway",
+        "blurb": "每个模型，都按供应商原价"
       }
     }
   },
@@ -2788,6 +2792,166 @@
         "unavailable": "目前无法估算。没有产生任何结果 —— 请重试。",
         "failed": "没有收到估算结果。没有任何改动 —— 请重试。"
       }
+    }
+  },
+  "modelsPage": {
+    "metaTitle": "Motir Gateway：模型与价格",
+    "metaDescription": "可以通过 Motir Gateway 调用的全部模型及其美元价格。不在供应商价格上加价，也不需要 Motir 套餐。",
+    "headline": "每个模型，都按供应商原价",
+    "lede": "Motir Gateway 用一个地址，汇集你已经在用的模型。从自己的代码里调用，用多少付多少，以美元结算。不需要 Motir 套餐，也不需要项目。",
+    "getKey": "获取 API 密钥",
+    "seeModels": "查看模型与价格",
+    "developerDocs": "开发者文档",
+    "exampleCaption": "第一次调用。OpenAI 和 Anthropic 的客户端同样可用。",
+    "exampleLabel": "使用 curl 的调用示例",
+    "how": {
+      "eyebrow": "使用步骤",
+      "headline": "从登录到第一次调用",
+      "items": [
+        {
+          "title": "使用 Motir 登录",
+          "body": "使用已有的 Motir 账户，或在过程中创建一个。"
+        },
+        {
+          "title": "购买 API 余额",
+          "body": "以美元支付，最小购买额为 $5。"
+        },
+        {
+          "title": "创建 API 密钥",
+          "body": "可以按需设置美元限额、结束日期或可用模型列表。"
+        },
+        {
+          "title": "调用下方任意模型",
+          "body": "使用 OpenAI 或 Anthropic 的格式，在任何机器上都可以。"
+        }
+      ]
+    },
+    "costs": {
+      "eyebrow": "费用",
+      "headline": "供应商的价格，以美元计",
+      "items": [
+        {
+          "title": "不加价",
+          "body": "每次调用都按供应商的价格付费，Motir 不加收任何费用。"
+        },
+        {
+          "title": "购买手续费",
+          "body": "购买时收取 5.5% 的手续费，最低 $0.80，付款前会显示。"
+        },
+        {
+          "title": "与 Motir 积分分开",
+          "body": "规划、智能体以及 Motir 的其他功能使用 Motir 积分。API 余额只用于通过 Motir Gateway 的调用。两者不能互相抵付。"
+        }
+      ]
+    },
+    "models": {
+      "eyebrow": "模型与价格",
+      "headline": "Motir Gateway 的收费",
+      "body": "使用 Motir Gateway 密钥调用时，每个模型的价格。由 Motir 代为完成的工作则以 {credits}计算。",
+      "credits": "Motir 积分"
+    },
+    "list": {
+      "loading": "正在加载模型与价格…",
+      "unavailableTitle": "暂时无法显示模型与价格",
+      "unavailableBody": "价格列表未能加载，请稍后再试。",
+      "tryAgain": "重试",
+      "noMatchTitle": "没有匹配的模型",
+      "noMatchBody": "没有同时符合搜索和筛选条件的模型。清除后可查看全部模型。",
+      "clearFilters": "清除筛选",
+      "filters": "筛选",
+      "filtersCount": "筛选（{count}）",
+      "closeFilters": "关闭筛选",
+      "showModels": "{count, plural, other {显示 # 个模型}}",
+      "modelCount": "{count, plural, other {# 个模型}}",
+      "modelsOfTotal": "{total, plural, other {# 个模型中的 {count} 个}}",
+      "modelsWord": "个模型",
+      "removeFilter": "移除筛选：{filter}",
+      "searchLabel": "搜索模型",
+      "searchPlaceholder": "按名称、ID 或供应商搜索",
+      "searchChip": "搜索：{query}",
+      "sortLabel": "排序方式",
+      "sortNewest": "最新发布",
+      "sortPrice": "输入价格从低到高",
+      "sortContext": "上下文长度从高到低",
+      "viewLabel": "视图",
+      "viewList": "列表",
+      "viewTable": "表格",
+      "typeLabel": "模型类型",
+      "typeAll": "全部",
+      "types": {
+        "text": "文本",
+        "image": "图像",
+        "audio": "音频",
+        "video": "视频",
+        "embeddings": "嵌入",
+        "moderation": "内容审核",
+        "realtime": "实时"
+      },
+      "modalities": {
+        "text": "文本",
+        "image": "图像",
+        "file": "文件",
+        "audio": "音频",
+        "video": "视频"
+      },
+      "otherProvider": "其他",
+      "inputTypes": "输入类型",
+      "outputTypes": "输出类型",
+      "providers": "供应商",
+      "contextLength": "上下文长度",
+      "inputPrice": "输入价格",
+      "outputPrice": "输出价格",
+      "inputPriceLabel": "每 100 万 token 的输入价格",
+      "outputPriceLabel": "每 100 万 token 的输出价格",
+      "perMillionUnit": "美元 / 每 100 万 token",
+      "any": "不限",
+      "free": "免费",
+      "atLeast": "至少 {size}",
+      "upTo": "最高 {price}",
+      "selected": "已选择",
+      "notSelected": "未选择",
+      "chipInputType": "{type}输入",
+      "chipContext": "上下文至少 {size}",
+      "chipInputPrice": "输入最高 {price}",
+      "chipOutputPrice": "输出最高 {price}",
+      "chipInputFree": "输入免费",
+      "chipOutputFree": "输出免费",
+      "by": "供应商：{provider}",
+      "released": "{date} 发布",
+      "context": "{size} 上下文",
+      "inputRate": "{price} / 100 万输入 token",
+      "outputRate": "{price} / 100 万输出 token",
+      "fromPrice": "{price} 起",
+      "units": {
+        "image": "每张图像 {price}",
+        "second": "每秒 {price}",
+        "character": "每个字符 {price}",
+        "other": "每 {unit} {price}"
+      },
+      "changesAtHours": "价格在固定时段变化",
+      "allPrices": "全部价格",
+      "allPricesFor": "{model} 的全部价格",
+      "copyId": "复制模型 ID {id}",
+      "copied": "已复制",
+      "copyFailed": "复制失败",
+      "scheduledNote": "在对应时段内，时段价格会取代标准价格。",
+      "when": "时间",
+      "standard": "标准",
+      "anyTime": "任何时间",
+      "windowAllDay": "{days} 全天",
+      "windowHours": "{days} {start}–{end} UTC",
+      "input": "输入",
+      "output": "输出",
+      "cacheRead": "缓存读取",
+      "cacheWrite": "缓存写入",
+      "variant": "规格",
+      "price": "价格",
+      "tableRegion": "{provider} 的模型与价格",
+      "tableCaption": "除非行内注明其他单位，价格均为每 100 万 token 的美元价",
+      "columnModel": "模型",
+      "columnTypes": "输入与输出类型",
+      "columnReleased": "发布日期",
+      "columnContext": "上下文"
     }
   },
   "explainer": {
