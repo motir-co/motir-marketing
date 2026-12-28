@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "models": [
+    {
+      "model": "zq-quill-large",
+      "provider": "anthropic",
+      "unit": "token",
+      "usdPerMillionTokens": {
+        "input": 3,
+        "output": 15,
+        "cacheRead": 0.3,
+        "cacheWrite": 3.75
+      },
+      "windows": [],
+      "displayName": "Zq Quill Large",
+      "capability": "chat",
+      "inputModalities": ["text", "image", "file"],
+      "outputModalities": ["text"],
+      "contextWindow": 1000000,
+      "releasedOn": "2026-12-01"
+    },
+    {
+      "model": "zq-quill-small",
+      "provider": "anthropic",
+      "unit": "token",
+      "usdPerMillionTokens": {
+        "input": 0.8,
+        "output": 4,
+        "cacheRead": 0.08,
+        "cacheWrite": 1
+      },
+      "windows": [],
+      "displayName": "Zq Quill Small",
+      "capability": "chat",
+      "inputModalities": ["text", "image"],
+      "outputModalities": ["text"],
+      "contextWindow": 200000,
+      "releasedOn": "2026-12-15"
+    },
+    {
+      "model": "zq-atlas",
+      "provider": "openai",
+      "unit": "token",
+      "usdPerMillionTokens": {
+        "input": 1.25,
+        "output": 10,
+        "cacheRead": 0.125,
+        "cacheWrite": 1.25
+      },
+      "windows": [
+        {
+          "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+          "startMinute": 60,
+          "endMinute": 510,
+          "usdPerMillionTokens": {
+            "input": 2.5,
+            "output": 20,
+            "cacheRead": 0.25,
+            "cacheWrite": 2.5
+          }
+        }
+      ],
+      "displayName": "Zq Atlas",
+      "capability": "chat",
+      "inputModalities": ["text"],
+      "outputModalities": ["text"],
+      "contextWindow": 400000,
+      "releasedOn": "2026-11-20"
+    },
+    {
+      "model": "zq-canvas",
+      "provider": "openai",
+      "unit": "image",
+      "variant": "standard",
+      "usdPerUnit": 0.04,
+      "displayName": "Zq Canvas",
+      "capability": "image-generation",
+      "inputModalities": ["text"],
+      "outputModalities": ["image"],
+      "contextWindow": null,
+      "releasedOn": "2026-10-08"
+    },
+    {
+      "model": "zq-canvas",
+      "provider": "openai",
+      "unit": "image",
+      "variant": "hd",
+      "usdPerUnit": 0.08,
+      "displayName": "Zq Canvas",
+      "capability": "image-generation",
+      "inputModalities": ["text"],
+      "outputModalities": ["image"],
+      "contextWindow": null,
+      "releasedOn": "2026-10-08"
+    },
+    {
+      "model": "zq-index",
+      "provider": "Zq Lab",
+      "unit": "token",
+      "usdPerMillionTokens": {
+        "input": 0.02,
+        "output": 0,
+        "cacheRead": 0.02,
+        "cacheWrite": 0.02
+      },
+      "windows": [],
+      "displayName": "Zq Index",
+      "capability": "embedding",
+      "inputModalities": ["text"],
+      "outputModalities": null,
+      "contextWindow": 8000,
+      "releasedOn": null
+    },
+    {
+      "model": "zq-bare",
+      "unit": "token",
+      "usdPerMillionTokens": {
+        "input": 1,
+        "output": 2,
+        "cacheRead": 0.1,
+        "cacheWrite": 1
+      },
+      "windows": [],
+      "provider": null,
+      "displayName": null,
+      "capability": null,
+      "inputModalities": null,
+      "outputModalities": null,
+      "contextWindow": null,
+      "releasedOn": null
+    }
+  ]
+}

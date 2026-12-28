@@ -536,8 +536,8 @@ function handlePrice(
  *
  *   · `GET /v1/public/selfserve/prices` — the per-model price table's browser
  *     read, answering CORS and `no-store`. A spec picks the answer through
- *     `POST /__stub/selfserve-prices?mode=…` (recorded | changed | unavailable |
- *     rate-limited | empty | unknown-version; `reset=1` puts it back, `hold=1`
+ *     `POST /__stub/selfserve-prices?mode=…` (recorded | changed | models |
+ *     unavailable | rate-limited | empty | unknown-version; `reset=1` puts it back, `hold=1`
  *     holds the NEXT answer until `POST /__stub/selfserve-prices/release`) and
  *     reads each hit and its Origin from `GET /__stub/selfserve-prices/log`.
  *   · `POST /v1/chat/completions` and `POST /v1/messages` — the two routes the
@@ -552,6 +552,7 @@ function handlePrice(
 const SELFSERVE_MODES: Record<string, [number, string | null]> = {
   recorded: [200, 'selfserve-prices.json'],
   changed: [200, 'selfserve-prices-changed.json'],
+  models: [200, 'selfserve-prices-models.json'],
   unavailable: [500, null],
   'rate-limited': [429, null],
   empty: [200, null],
