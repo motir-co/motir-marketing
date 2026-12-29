@@ -437,9 +437,7 @@ describe('an image model that also charges for the images sent in', () => {
         `${input}${price}`,
       )
       await user.click(screen.getByRole('button', { name: viewTable }))
-      expect(textOf('zq-edit')).toMatch(
-        new RegExp(`${price.replace('$', '\\$')}$`),
-      )
+      expect(textOf('zq-edit')!.endsWith(price)).toBe(true)
     },
   )
 })
