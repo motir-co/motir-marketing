@@ -7,6 +7,7 @@ import {
   TRACKER_SEAT_FEE_USD_PER_MONTH,
   TRACKER_SEAT_FEE_USD_PER_YEAR,
 } from '../../lib/seatFee'
+import { hydrated } from '../support/hydration'
 
 /*
  * ⚠️ THE /price WALK FOR STORY MOTIR-8382 (MOTIR-9688), signed out, as a
@@ -88,6 +89,7 @@ async function estimate(
   run: [string, string],
   picks: string[],
 ) {
+  await hydrated(page)
   const sets = calc(page)
     .locator('fieldset')
     .filter({ has: page.getByLabel(t('en', 'pricePage.calculator.lowLabel')) })
@@ -170,6 +172,7 @@ test('a prospect reads the plans, toggles annual and estimates their usage, as M
   await expect(
     page.getByText(saveBadge('en', 'en', ladder.plans)),
   ).toBeVisible()
+  await hydrated(page)
   await toggle
     .getByRole('button', { name: t('en', 'pricePage.plans.monthly') })
     .focus()

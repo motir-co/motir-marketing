@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test'
 import { LOCALE_BCP47, type Locale } from '../../i18n/routing'
 import { catalogue, leaves } from './catalogue'
+import { openLanguageMenu } from './hydration'
 
 /*
  * THE TWELVE-LANGUAGE WALK'S HELPERS (MOTIR-7968), shared since MOTIR-10649 by
@@ -68,7 +69,7 @@ export const lede = (page: Page) => page.locator('[data-hero-lede]')
  *  page are found by its tag. Waits on the page. */
 export async function choose(page: Page, locale: Locale) {
   const tag = LOCALE_BCP47[locale]
-  await page.locator('button[aria-controls="language-menu"]').click()
+  await openLanguageMenu(page)
   await beat(page, 600)
   await page.locator(`#language-menu a[lang="${tag}"]`).click()
   await expect(html(page)).toHaveAttribute('lang', tag)

@@ -10,6 +10,7 @@ import {
 import { SITE_ORIGIN, STUB_ORIGIN } from '../stub/origin'
 import { t } from '../support/catalogue'
 import { clipboardText, main, normalise } from '../support/docsWalk'
+import { hydrated } from '../support/hydration'
 
 /*
  * ⚠️ THE ACCEPTANCE WALK FOR THE MODEL API DEVELOPER PAGE (MOTIR-13072) —
@@ -286,6 +287,7 @@ test('the model API developer page, as Story MOTIR-12474 asks to be accepted', a
   chapter('6 · The price table, held, then loaded')
   await setPrices(request, 'mode=recorded&hold=1')
   await page.goto('/docs/model-api')
+  await hydrated(page)
   await expect(island(page)).toContainText(t('en', 'modelApiDocs.loading'))
   for (const figure of figures(recorded, changed))
     await expect(main(page)).not.toContainText(figure)
@@ -322,6 +324,7 @@ test('the model API developer page, as Story MOTIR-12474 asks to be accepted', a
   chapter('7 · A changed price shows on reload, with no rebuild')
   await setPrices(request, 'mode=changed')
   await page.reload()
+  await hydrated(page)
   const changedBeta = changed.models[1]!.usdPerMillionTokens.input
   const recordedBeta = recorded.models[1]!.usdPerMillionTokens.input
   expect(await rowOf(page, changed.models[1]!.model)).toContain(
@@ -342,6 +345,7 @@ test('the model API developer page, as Story MOTIR-12474 asks to be accepted', a
   ]) {
     await setPrices(request, `mode=${mode}`)
     await page.reload()
+    await hydrated(page)
     await expect(island(page)).toContainText(
       t('en', 'modelApiDocs.unavailable'),
     )

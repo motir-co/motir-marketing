@@ -8,6 +8,7 @@ import {
   TRACKER_SEAT_FEE_USD_PER_MONTH,
   TRACKER_SEAT_FEE_USD_PER_YEAR,
 } from '../../lib/seatFee'
+import { hydrated } from '../support/hydration'
 
 /*
  * /price in all twelve languages (MOTIR-8382 · MOTIR-9688): each answers 200
@@ -89,6 +90,7 @@ for (const locale of ['ja', 'nl'] as const) {
     page,
   }) => {
     await page.goto(`/${locale}/price`)
+    await hydrated(page)
     const toggle = page.locator('#plans').getByRole('group', {
       name: t(locale, 'pricePage.plans.cadenceLabel'),
     })

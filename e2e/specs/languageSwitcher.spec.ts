@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { SITE_ORIGIN } from '../stub/origin'
 import { HEADER_LADDER, LOCALES } from '../../i18n/routing'
+import { hydrated, openLanguageMenu } from '../support/hydration'
 
 /*
  * THE HEADER'S LANGUAGE SWITCHER (MOTIR-7953), in a real browser, on the site.
@@ -33,7 +34,7 @@ test('choosing Français moves to the same page in French and remembers it', asy
   context,
 }) => {
   await page.goto(`${SITE_ORIGIN}${PAGE}`)
-  await globe(page).click()
+  await openLanguageMenu(page)
   await entry(page, 'Français').click()
   await expect(page).toHaveURL(`${SITE_ORIGIN}/fr${PAGE}`)
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
@@ -50,7 +51,7 @@ test('choosing English from a French browser stays English', async ({
   await page.goto(`${SITE_ORIGIN}/fr${PAGE}`)
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
 
-  await globe(page).click()
+  await openLanguageMenu(page)
   const landed = page.waitForResponse(
     (r) => new URL(r.url()).pathname === PAGE && r.status() === 200,
   )
@@ -70,11 +71,12 @@ test('on a phone the globe stays on the bar and switches the page', async ({
   await expect(globe(page)).toBeVisible()
 
   // The Menu panel carries no language section (MOTIR-7947 revision 2).
+  await hydrated(page)
   await page.getByRole('button', { name: 'Menu' }).click()
   await expect(page.locator('#site-menu')).toBeVisible()
   await expect(page.locator('#site-menu [hreflang]')).toHaveCount(0)
 
-  await globe(page).click()
+  await openLanguageMenu(page)
   const group = page.locator('#language-menu')
   await expect(group.getByRole('link')).toHaveCount(LOCALES.length)
   expect(LOCALES).toHaveLength(12)

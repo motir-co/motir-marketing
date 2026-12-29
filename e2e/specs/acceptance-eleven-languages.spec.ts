@@ -26,6 +26,7 @@ import {
   typeface,
   watchFontRequests,
 } from '../support/fontFaces'
+import { hydrated, openLanguageMenu } from '../support/hydration'
 
 /*
  * ⚠️ THE ACCEPTANCE WALK FOR TWELVE LANGUAGES (MOTIR-7968) — Story MOTIR-7737,
@@ -102,7 +103,7 @@ test('twelve languages on motir.co, as Stories MOTIR-7737 and MOTIR-8937 ask to 
 
   // ── 3 · SWITCH TO FRENCH ────────────────────────────────────────────────
   chapter('Switch to French')
-  await page.locator('button[aria-controls="language-menu"]').click()
+  await openLanguageMenu(page)
   const entries = page.locator('#language-menu a')
   await expect(entries).toHaveCount(12)
   await expect(entries).toHaveText(ENDONYMS)
@@ -201,6 +202,7 @@ test('twelve languages on motir.co, as Stories MOTIR-7737 and MOTIR-8937 ask to 
     .getByRole('radiogroup', { name: t('fr', 'designShowcase.type.name') })
     .getByRole('radio')
   await expect(pairings).toHaveCount(10)
+  await hydrated(page)
   const faces = new Set<string>()
   for (let index = 0; index < 10; index += 1) {
     await pairings.nth(index).click()
