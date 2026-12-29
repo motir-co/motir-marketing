@@ -186,6 +186,10 @@
       "sandbox": {
         "name": "Motir Sandbox",
         "blurb": "A sealed container for agents on your own machine"
+      },
+      "gateway": {
+        "name": "Motir Gateway",
+        "blurb": "Every model, at the provider's price"
       }
     }
   },
@@ -2837,6 +2841,167 @@
         "unavailable": "We can't estimate right now. Nothing was calculated — try again.",
         "failed": "The estimate didn't come back. Nothing changed — try again."
       }
+    }
+  },
+  "modelsPage": {
+    "metaTitle": "Motir Gateway: models and prices",
+    "metaDescription": "Every model you can call through Motir Gateway, with its price in US dollars. No markup on the provider's price, and no Motir plan needed.",
+    "headline": "Every model, at the provider's price",
+    "lede": "Motir Gateway is one address for the models you already use. Call them from your own code, and pay in US dollars for what you use. You don't need a Motir plan or a project.",
+    "getKey": "Get an API key",
+    "seeModels": "See models and prices",
+    "developerDocs": "Developer docs",
+    "exampleCaption": "A first call. OpenAI and Anthropic clients work too.",
+    "exampleLabel": "Example call with curl",
+    "how": {
+      "eyebrow": "How it works",
+      "headline": "From signing in to a first call",
+      "items": [
+        {
+          "title": "Sign in with Motir",
+          "body": "Use your Motir account, or create one on the way in."
+        },
+        {
+          "title": "Buy API balance",
+          "body": "Pay in US dollars. The smallest purchase is $5."
+        },
+        {
+          "title": "Make an API key",
+          "body": "Give it a dollar limit, an end date or a list of models if you like."
+        },
+        {
+          "title": "Call any model below",
+          "body": "Use the OpenAI or the Anthropic format, from any machine."
+        }
+      ]
+    },
+    "costs": {
+      "eyebrow": "What it costs",
+      "headline": "The provider's price, in dollars",
+      "items": [
+        {
+          "title": "No markup",
+          "body": "You pay the provider's price for every call. Motir adds nothing to it."
+        },
+        {
+          "title": "Purchase fee",
+          "body": "Purchases carry a 5.5% fee, with a $0.80 minimum. You see it before you pay."
+        },
+        {
+          "title": "Separate from Motir credits",
+          "body": "Planning, agents and Motir's other features use Motir credits. API balance pays only for calls through Motir Gateway. Neither can pay for the other."
+        }
+      ]
+    },
+    "models": {
+      "eyebrow": "Models and prices",
+      "headline": "What Motir Gateway charges",
+      "body": "The price of each model when you call it with a Motir Gateway key. Work Motir does for you is counted in {credits} instead.",
+      "credits": "Motir credits"
+    },
+    "list": {
+      "loading": "Loading models and prices…",
+      "unavailableTitle": "Models and prices can't be shown right now",
+      "unavailableBody": "The price list could not be loaded. Try again in a moment.",
+      "tryAgain": "Try again",
+      "noMatchTitle": "No model matches",
+      "noMatchBody": "Nothing matches your search and filters together. Clear them to see every model.",
+      "clearFilters": "Clear filters",
+      "filters": "Filters",
+      "filtersCount": "Filters ({count})",
+      "closeFilters": "Close filters",
+      "showModels": "{count, plural, one {Show # model} other {Show # models}}",
+      "modelCount": "{count, plural, one {# model} other {# models}}",
+      "modelsOfTotal": "{total, plural, one {{count} of # model} other {{count} of # models}}",
+      "modelsWord": "models",
+      "removeFilter": "Remove filter: {filter}",
+      "searchLabel": "Search models",
+      "searchPlaceholder": "Search by name, ID or provider",
+      "searchChip": "Search: {query}",
+      "sortLabel": "Sort by",
+      "sortNewest": "Newest",
+      "sortPrice": "Input price: low to high",
+      "sortContext": "Context length: high to low",
+      "viewLabel": "View",
+      "viewList": "List",
+      "viewTable": "Table",
+      "typeLabel": "Model type",
+      "typeAll": "All",
+      "types": {
+        "text": "Text",
+        "image": "Image",
+        "audio": "Audio",
+        "video": "Video",
+        "embeddings": "Embeddings",
+        "moderation": "Moderation",
+        "realtime": "Realtime"
+      },
+      "modalities": {
+        "text": "Text",
+        "image": "Image",
+        "file": "File",
+        "audio": "Audio",
+        "video": "Video"
+      },
+      "otherProvider": "Other",
+      "inputTypes": "Input types",
+      "outputTypes": "Output types",
+      "providers": "Providers",
+      "contextLength": "Context length",
+      "inputPrice": "Input price",
+      "outputPrice": "Output price",
+      "inputPriceLabel": "Input price per 1M tokens",
+      "outputPriceLabel": "Output price per 1M tokens",
+      "perMillionUnit": "US dollars per 1M tokens",
+      "any": "Any",
+      "free": "Free",
+      "atLeast": "At least {size}",
+      "upTo": "Up to {price}",
+      "selected": "Selected",
+      "notSelected": "Not selected",
+      "chipInputType": "{type} input",
+      "chipContext": "At least {size} context",
+      "chipInputPrice": "Input up to {price}",
+      "chipOutputPrice": "Output up to {price}",
+      "chipInputFree": "Free input",
+      "chipOutputFree": "Free output",
+      "by": "by {provider}",
+      "released": "Released {date}",
+      "context": "{size} context",
+      "inputRate": "{price} / 1M input tokens",
+      "outputRate": "{price} / 1M output tokens",
+      "fromPrice": "From {price}",
+      "perInputImage": "{price} per input image",
+      "units": {
+        "image": "{price} per image",
+        "second": "{price} per second",
+        "character": "{price} per character",
+        "other": "{price} per {unit}"
+      },
+      "changesAtHours": "Price changes at set hours",
+      "allPrices": "All prices",
+      "allPricesFor": "All prices for {model}",
+      "copyId": "Copy model ID {id}",
+      "copied": "Copied",
+      "copyFailed": "Copy failed",
+      "scheduledNote": "A scheduled price replaces the standard one during its hours.",
+      "when": "When",
+      "standard": "Standard",
+      "anyTime": "Any time",
+      "windowAllDay": "{days}, all day",
+      "windowHours": "{days} {start}–{end} UTC",
+      "input": "Input",
+      "output": "Output",
+      "cacheRead": "Cache read",
+      "cacheWrite": "Cache write",
+      "variant": "Variant",
+      "price": "Price",
+      "tableRegion": "{provider} models and prices",
+      "tableCaption": "Prices in US dollars per 1M tokens, unless a row names another unit",
+      "columnModel": "Model",
+      "columnTypes": "Input and output types",
+      "columnReleased": "Released",
+      "columnContext": "Context"
     }
   },
   "explainer": {

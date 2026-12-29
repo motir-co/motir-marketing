@@ -27,6 +27,15 @@ const tokenEntry = {
     },
   ],
 }
+/** What an answer from before MOTIR-13670 leaves out. */
+const noFacts = {
+  displayName: null,
+  capability: null,
+  inputModalities: [],
+  outputModalities: [],
+  contextWindow: null,
+  releasedOn: null,
+}
 const unitEntry = {
   model: 'zq-unit-model',
   unit: 'image',
@@ -49,6 +58,7 @@ describe('parseModelPrices', () => {
           kind: 'token',
           model: 'zq-token-model',
           provider: 'zq-provider',
+          ...noFacts,
           usdPerMillionTokens: tokens,
           windows: tokenEntry.windows,
         },
@@ -64,12 +74,60 @@ describe('parseModelPrices', () => {
           kind: 'unit',
           model: 'zq-unit-model',
           provider: null,
+          ...noFacts,
           unit: 'image',
           variant: 'standard',
           usdPerUnit: 0.04,
         },
       ],
     })
+  })
+
+  it('reads what the list says about a model, whatever names it uses', () => {
+    const facts = {
+      displayName: 'ZQ Model',
+      capability: 'zq-capability',
+      inputModalities: ['text', 'zq-kind'],
+      outputModalities: ['text'],
+      contextWindow: 128000,
+      releasedOn: '2026-12-21',
+    }
+    const result = parseModelPrices(
+      answer([
+        { ...tokenEntry, ...facts },
+        { ...unitEntry, ...facts },
+      ]),
+    )
+    expect(result.kind === 'ok' && result.value).toEqual([
+      expect.objectContaining(facts),
+      expect.objectContaining(facts),
+    ])
+  })
+
+  it.each([
+    ['nulls', null],
+    ['another shape', { zq: 1 }],
+    ['an empty text', ''],
+    ['a number below one', 0],
+    ['a date that is none', '2026-13-45'],
+    ['a list of other things', [1, null, '']],
+  ])('keeps the price of a model whose facts are %s', (_label, value) => {
+    const result = parseModelPrices(
+      answer([
+        {
+          ...tokenEntry,
+          displayName: typeof value === 'string' ? '' : value,
+          capability: typeof value === 'string' ? '' : value,
+          inputModalities: value,
+          outputModalities: value,
+          contextWindow: value,
+          releasedOn: value,
+        },
+      ]),
+    )
+    expect(result.kind === 'ok' && result.value).toEqual([
+      expect.objectContaining({ ...noFacts, usdPerMillionTokens: tokens }),
+    ])
   })
 
   it('keeps the answer order', () => {

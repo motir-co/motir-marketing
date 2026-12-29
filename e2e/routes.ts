@@ -45,6 +45,7 @@ export const SITE_ROUTES: readonly SiteRoute[] = [
   { pattern: '/how-it-works', url: '/how-it-works' },
   { pattern: '/how-to-use', url: '/how-to-use' },
   { pattern: '/price', url: '/price' },
+  { pattern: '/models', url: '/models' },
   {
     pattern: '/how-the-calculation-works',
     url: '/how-the-calculation-works',

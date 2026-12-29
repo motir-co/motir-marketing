@@ -39,6 +39,19 @@
 :root {
   --site-header-h: 4.5rem;
 }
+
+/* Motir Gateway's mark colour (MOTIR-13671): the one `--el-product-<slug>` the
+   design system does not carry yet. Declared wherever a palette can be set, as
+   the package declares its own, so the mix resolves against that palette. */
+:root,
+[data-theme],
+[data-palette] {
+  --el-product-gateway: color-mix(
+    in srgb,
+    var(--color-accent-teal) 55%,
+    var(--color-accent)
+  );
+}
 html {
   scroll-padding-top: var(--site-header-h);
 }

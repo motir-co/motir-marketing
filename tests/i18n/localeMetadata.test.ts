@@ -129,6 +129,7 @@ const PAGES: { module: string; path: string; params?: object }[] = [
     module: '@/app/[locale]/how-it-works/HowItWorksRoute',
     path: '/how-it-works',
   },
+  { module: '@/app/[locale]/models/ModelsRoute', path: '/models' },
   { module: '@/app/[locale]/docs/(guides)/DocsIndexRoute', path: '/docs' },
   ...(
     [

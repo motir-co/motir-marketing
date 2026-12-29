@@ -201,6 +201,13 @@ export default defineConfig({
         'lib/priceLadder.ts',
         'lib/aiOrigin.ts',
         'lib/seatFee.ts',
+        // MOTIR-13671 — `/models`: the list's modules, its route and the price
+        // list reader it shares with the developer page, added WITH their tests
+        // (`tests/models/`).
+        'app/_components/models/*.ts',
+        'app/_components/models/*.tsx',
+        'app/_components/modelApi/priceTableApi.ts',
+        'app/?locale?/models/ModelsRoute.tsx',
         // MOTIR-8383 — "How the calculation works": its figure and category
         // readers and the page, route included, added WITH their tests
         // (`tests/explainer/`). The route is measured, unlike `/p/**`'s, because
@@ -245,6 +252,17 @@ export default defineConfig({
        */
       thresholds: {
         'lib/publicProject.ts': { lines: 90, functions: 90, branches: 90 },
+        // MOTIR-13671 — measured first under `tests/models/`, then pinned.
+        'app/_components/models/*.ts': {
+          lines: 90,
+          functions: 90,
+          branches: 90,
+        },
+        'app/_components/models/*.tsx': {
+          lines: 90,
+          functions: 90,
+          branches: 90,
+        },
         // MOTIR-8032 — measured first under `tests/docs/docsDocuments.test.ts`,
         // then pinned at the floor.
         'lib/docsDocuments.ts': { lines: 90, functions: 90, branches: 85 },

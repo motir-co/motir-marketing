@@ -100,6 +100,8 @@ describe('sitemap', () => {
       'https://motir.co/how-to-use',
       // MOTIR-8382 — the price page.
       'https://motir.co/price',
+      // MOTIR-13671 — Motir Gateway and its models.
+      'https://motir.co/models',
       // MOTIR-8383 — "How the calculation works", under the price page.
       'https://motir.co/how-the-calculation-works',
       'https://motir.co/design',
@@ -148,6 +150,7 @@ describe('sitemap', () => {
         '/how-it-works',
         '/how-to-use',
         '/price',
+        '/models',
         '/how-the-calculation-works',
         '/design',
         '/explore',

@@ -27,6 +27,7 @@ export const PRODUCT_SLUGS = [
   'agent-fleet',
   'agent-hosting',
   'sandbox',
+  'gateway',
 ] as const
 export type ProductSlug = (typeof PRODUCT_SLUGS)[number]
 export const productPath = (slug: ProductSlug) => `/products/${slug}`
@@ -45,6 +46,16 @@ export const PRODUCT_DOCS: Partial<Record<ProductSlug, string>> = {
   sandbox: '/docs/sandbox',
 }
 
+/**
+ * The products whose page stands at an address of its own rather than under
+ * `/products/` (MOTIR-13671): Motir Gateway's is `/models`, where its models
+ * and prices are. The Products menu links the page itself, in the same tab, and
+ * the `/products/<slug>` address is a 308 to it, as for `PRODUCT_DOCS`.
+ */
+export const PRODUCT_PAGES: Partial<Record<ProductSlug, string>> = {
+  gateway: '/models',
+}
+
 /** The products whose page is written in full, each at its own route. */
 export const WRITTEN_PRODUCTS: readonly ProductSlug[] = [
   'ai-planner',
@@ -56,9 +67,12 @@ export const WRITTEN_PRODUCTS: readonly ProductSlug[] = [
 
 /**
  * The slugs `/products/[slug]` builds: every product that is neither written
- * at its own route nor forwarded to its docs — the placeholders.
+ * at its own route nor forwarded to another address — the placeholders.
  */
 export const PLACEHOLDER_PRODUCTS: readonly ProductSlug[] =
   PRODUCT_SLUGS.filter(
-    (slug) => !WRITTEN_PRODUCTS.includes(slug) && !PRODUCT_DOCS[slug],
+    (slug) =>
+      !WRITTEN_PRODUCTS.includes(slug) &&
+      !PRODUCT_DOCS[slug] &&
+      !PRODUCT_PAGES[slug],
   )

@@ -186,6 +186,10 @@
       "sandbox": {
         "name": "Motir Sandbox",
         "blurb": "Ein abgeschotteter Container für Agenten auf Ihrem eigenen Rechner"
+      },
+      "gateway": {
+        "name": "Motir Gateway",
+        "blurb": "Jedes Modell zum Preis des Anbieters"
       }
     }
   },
@@ -2860,6 +2864,167 @@
         "unavailable": "Derzeit ist keine Schätzung möglich. Es wurde nichts berechnet – versuchen Sie es erneut.",
         "failed": "Die Schätzung ist nicht angekommen. Es wurde nichts geändert – versuchen Sie es erneut."
       }
+    }
+  },
+  "modelsPage": {
+    "metaTitle": "Motir Gateway: Modelle und Preise",
+    "metaDescription": "Alle Modelle, die Sie über Motir Gateway aufrufen können, mit ihrem Preis in US-Dollar. Kein Aufschlag auf den Preis des Anbieters und kein Motir-Tarif nötig.",
+    "headline": "Jedes Modell zum Preis des Anbieters",
+    "lede": "Motir Gateway ist eine Adresse für die Modelle, die Sie bereits nutzen. Rufen Sie sie aus Ihrem eigenen Code auf und zahlen Sie in US-Dollar, was Sie verbrauchen. Sie brauchen weder einen Motir-Tarif noch ein Projekt.",
+    "getKey": "API-Schlüssel holen",
+    "seeModels": "Modelle und Preise ansehen",
+    "developerDocs": "Entwicklerdokumentation",
+    "exampleCaption": "Ein erster Aufruf. OpenAI- und Anthropic-Clients funktionieren ebenfalls.",
+    "exampleLabel": "Beispielaufruf mit curl",
+    "how": {
+      "eyebrow": "So funktioniert es",
+      "headline": "Von der Anmeldung zum ersten Aufruf",
+      "items": [
+        {
+          "title": "Mit Motir anmelden",
+          "body": "Nutzen Sie Ihr Motir-Konto oder legen Sie dabei eines an."
+        },
+        {
+          "title": "API-Guthaben kaufen",
+          "body": "Zahlen Sie in US-Dollar. Der kleinste Kauf beträgt $5."
+        },
+        {
+          "title": "API-Schlüssel erstellen",
+          "body": "Geben Sie ihm auf Wunsch ein Dollarlimit, ein Enddatum oder eine Liste von Modellen."
+        },
+        {
+          "title": "Ein beliebiges Modell unten aufrufen",
+          "body": "Nutzen Sie das Format von OpenAI oder Anthropic, von jedem Rechner aus."
+        }
+      ]
+    },
+    "costs": {
+      "eyebrow": "Was es kostet",
+      "headline": "Der Preis des Anbieters, in Dollar",
+      "items": [
+        {
+          "title": "Kein Aufschlag",
+          "body": "Sie zahlen für jeden Aufruf den Preis des Anbieters. Motir schlägt nichts auf."
+        },
+        {
+          "title": "Kaufgebühr",
+          "body": "Käufe kosten eine Gebühr von 5.5 %, mindestens $0.80. Sie sehen sie, bevor Sie zahlen."
+        },
+        {
+          "title": "Getrennt von Motir-Credits",
+          "body": "Planung, Agenten und die übrigen Funktionen von Motir nutzen Motir-Credits. API-Guthaben bezahlt nur Aufrufe über Motir Gateway. Keines kann für das andere zahlen."
+        }
+      ]
+    },
+    "models": {
+      "eyebrow": "Modelle und Preise",
+      "headline": "Was Motir Gateway berechnet",
+      "body": "Der Preis jedes Modells, wenn Sie es mit einem Schlüssel von Motir Gateway aufrufen. Arbeit, die Motir für Sie erledigt, wird stattdessen in {credits} gezählt.",
+      "credits": "Motir-Credits"
+    },
+    "list": {
+      "loading": "Modelle und Preise werden geladen…",
+      "unavailableTitle": "Modelle und Preise können gerade nicht angezeigt werden",
+      "unavailableBody": "Die Preisliste konnte nicht geladen werden. Versuchen Sie es gleich noch einmal.",
+      "tryAgain": "Erneut versuchen",
+      "noMatchTitle": "Kein Modell passt",
+      "noMatchBody": "Nichts passt zugleich zu Ihrer Suche und Ihren Filtern. Setzen Sie sie zurück, um alle Modelle zu sehen.",
+      "clearFilters": "Filter zurücksetzen",
+      "filters": "Filter",
+      "filtersCount": "Filter ({count})",
+      "closeFilters": "Filter schließen",
+      "showModels": "{count, plural, one {# Modell anzeigen} other {# Modelle anzeigen}}",
+      "modelCount": "{count, plural, one {# Modell} other {# Modelle}}",
+      "modelsOfTotal": "{total, plural, one {{count} von # Modell} other {{count} von # Modellen}}",
+      "modelsWord": "Modelle",
+      "removeFilter": "Filter entfernen: {filter}",
+      "searchLabel": "Modelle suchen",
+      "searchPlaceholder": "Nach Name, ID oder Anbieter suchen",
+      "searchChip": "Suche: {query}",
+      "sortLabel": "Sortieren nach",
+      "sortNewest": "Neueste",
+      "sortPrice": "Eingabepreis: aufsteigend",
+      "sortContext": "Kontextlänge: absteigend",
+      "viewLabel": "Ansicht",
+      "viewList": "Liste",
+      "viewTable": "Tabelle",
+      "typeLabel": "Modelltyp",
+      "typeAll": "Alle",
+      "types": {
+        "text": "Text",
+        "image": "Bild",
+        "audio": "Audio",
+        "video": "Video",
+        "embeddings": "Embeddings",
+        "moderation": "Moderation",
+        "realtime": "Echtzeit"
+      },
+      "modalities": {
+        "text": "Text",
+        "image": "Bild",
+        "file": "Datei",
+        "audio": "Audio",
+        "video": "Video"
+      },
+      "otherProvider": "Andere",
+      "inputTypes": "Eingabetypen",
+      "outputTypes": "Ausgabetypen",
+      "providers": "Anbieter",
+      "contextLength": "Kontextlänge",
+      "inputPrice": "Eingabepreis",
+      "outputPrice": "Ausgabepreis",
+      "inputPriceLabel": "Eingabepreis pro 1 Mio. Tokens",
+      "outputPriceLabel": "Ausgabepreis pro 1 Mio. Tokens",
+      "perMillionUnit": "US-Dollar pro 1 Mio. Tokens",
+      "any": "Beliebig",
+      "free": "Kostenlos",
+      "atLeast": "Mindestens {size}",
+      "upTo": "Bis {price}",
+      "selected": "Ausgewählt",
+      "notSelected": "Nicht ausgewählt",
+      "chipInputType": "Eingabe: {type}",
+      "chipContext": "Mindestens {size} Kontext",
+      "chipInputPrice": "Eingabe bis {price}",
+      "chipOutputPrice": "Ausgabe bis {price}",
+      "chipInputFree": "Eingabe kostenlos",
+      "chipOutputFree": "Ausgabe kostenlos",
+      "by": "von {provider}",
+      "released": "Veröffentlicht am {date}",
+      "context": "{size} Kontext",
+      "inputRate": "{price} / 1 Mio. Eingabe-Tokens",
+      "outputRate": "{price} / 1 Mio. Ausgabe-Tokens",
+      "fromPrice": "Ab {price}",
+      "perInputImage": "{price} pro Eingabebild",
+      "units": {
+        "image": "{price} pro Bild",
+        "second": "{price} pro Sekunde",
+        "character": "{price} pro Zeichen",
+        "other": "{price} pro {unit}"
+      },
+      "changesAtHours": "Preis ändert sich zu festen Uhrzeiten",
+      "allPrices": "Alle Preise",
+      "allPricesFor": "Alle Preise für {model}",
+      "copyId": "Modell-ID {id} kopieren",
+      "copied": "Kopiert",
+      "copyFailed": "Kopieren fehlgeschlagen",
+      "scheduledNote": "Ein zeitgebundener Preis ersetzt den Standardpreis während seiner Stunden.",
+      "when": "Wann",
+      "standard": "Standard",
+      "anyTime": "Jederzeit",
+      "windowAllDay": "{days}, ganztägig",
+      "windowHours": "{days} {start}–{end} UTC",
+      "input": "Eingabe",
+      "output": "Ausgabe",
+      "cacheRead": "Cache lesen",
+      "cacheWrite": "Cache schreiben",
+      "variant": "Variante",
+      "price": "Preis",
+      "tableRegion": "Modelle und Preise von {provider}",
+      "tableCaption": "Preise in US-Dollar pro 1 Mio. Tokens, sofern eine Zeile keine andere Einheit nennt",
+      "columnModel": "Modell",
+      "columnTypes": "Eingabe- und Ausgabetypen",
+      "columnReleased": "Veröffentlicht",
+      "columnContext": "Kontext"
     }
   },
   "explainer": {

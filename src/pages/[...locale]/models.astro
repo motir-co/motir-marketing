@@ -1,0 +1,19 @@
+---
+/*
+ * Motir Gateway's page (MOTIR-13671), with every model and its price. Built once per
+ * locale; the models and prices are read in the browser on each load, never here.
+ */
+import ModelsRoute, {
+  generateMetadata,
+} from '@/app/[locale]/models/ModelsRoute'
+import SitePage from '@/src/layouts/SitePage.astro'
+import { localeStaticPaths, pageLocale } from '@/lib/staticPaths'
+
+export const getStaticPaths = localeStaticPaths
+---
+
+<SitePage
+  locale={pageLocale(Astro.params)}
+  page={ModelsRoute}
+  metadata={[generateMetadata]}
+/>

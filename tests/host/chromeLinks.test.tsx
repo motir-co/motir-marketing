@@ -15,6 +15,7 @@ import {
   SITE_PATHS,
   SITE_ROOT,
   PRODUCT_DOCS,
+  PRODUCT_PAGES,
   PRODUCT_SLUGS,
   productPath,
 } from '@/lib/destinations'
@@ -214,7 +215,11 @@ describe.each([
     }
     for (const slug of PRODUCT_SLUGS) {
       expect(hrefs).toContain(
-        siteLinkFor(host, PRODUCT_DOCS[slug] ?? productPath(slug), 'fr'),
+        siteLinkFor(
+          host,
+          PRODUCT_DOCS[slug] ?? PRODUCT_PAGES[slug] ?? productPath(slug),
+          'fr',
+        ),
       )
     }
   })

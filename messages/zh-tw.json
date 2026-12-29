@@ -186,6 +186,10 @@
       "sandbox": {
         "name": "Motir 沙箱",
         "blurb": "在你自己的機器上為代理程式提供一個密封容器"
+      },
+      "gateway": {
+        "name": "Motir Gateway",
+        "blurb": "每個模型，都按供應商原價"
       }
     }
   },
@@ -2788,6 +2792,167 @@
         "unavailable": "目前無法估算。沒有產生任何結果 —— 請重試。",
         "failed": "沒有收到估算結果。沒有任何改動 —— 請重試。"
       }
+    }
+  },
+  "modelsPage": {
+    "metaTitle": "Motir Gateway：模型與價格",
+    "metaDescription": "可以透過 Motir Gateway 呼叫的全部模型及其美元價格。不在供應商價格上加價，也不需要 Motir 方案。",
+    "headline": "每個模型，都按供應商原價",
+    "lede": "Motir Gateway 用一個位址，匯集你已經在用的模型。從自己的程式碼呼叫，用多少付多少，以美元結算。不需要 Motir 方案，也不需要專案。",
+    "getKey": "取得 API 金鑰",
+    "seeModels": "查看模型與價格",
+    "developerDocs": "開發者文件",
+    "exampleCaption": "第一次呼叫。OpenAI 和 Anthropic 的用戶端同樣可用。",
+    "exampleLabel": "使用 curl 的呼叫範例",
+    "how": {
+      "eyebrow": "使用步驟",
+      "headline": "從登入到第一次呼叫",
+      "items": [
+        {
+          "title": "使用 Motir 登入",
+          "body": "使用已有的 Motir 帳戶，或在過程中建立一個。"
+        },
+        {
+          "title": "購買 API 餘額",
+          "body": "以美元支付，最小購買額為 $5。"
+        },
+        {
+          "title": "建立 API 金鑰",
+          "body": "可以按需要設定美元上限、結束日期或可用模型清單。"
+        },
+        {
+          "title": "呼叫下方任一模型",
+          "body": "使用 OpenAI 或 Anthropic 的格式，在任何機器上都可以。"
+        }
+      ]
+    },
+    "costs": {
+      "eyebrow": "費用",
+      "headline": "供應商的價格，以美元計",
+      "items": [
+        {
+          "title": "不加價",
+          "body": "每次呼叫都按供應商的價格付費，Motir 不加收任何費用。"
+        },
+        {
+          "title": "購買手續費",
+          "body": "購買時收取 5.5% 的手續費，最低 $0.80，付款前會顯示。"
+        },
+        {
+          "title": "與 Motir 點數分開",
+          "body": "規劃、代理程式以及 Motir 的其他功能使用 Motir 點數。API 餘額只用於透過 Motir Gateway 的呼叫。兩者不能互相抵付。"
+        }
+      ]
+    },
+    "models": {
+      "eyebrow": "模型與價格",
+      "headline": "Motir Gateway 的收費",
+      "body": "使用 Motir Gateway 金鑰呼叫時，每個模型的價格。由 Motir 代為完成的工作則以 {credits}計算。",
+      "credits": "Motir 點數"
+    },
+    "list": {
+      "loading": "正在載入模型與價格…",
+      "unavailableTitle": "暫時無法顯示模型與價格",
+      "unavailableBody": "價格清單未能載入，請稍後再試。",
+      "tryAgain": "重試",
+      "noMatchTitle": "沒有符合的模型",
+      "noMatchBody": "沒有同時符合搜尋和篩選條件的模型。清除後可查看全部模型。",
+      "clearFilters": "清除篩選",
+      "filters": "篩選",
+      "filtersCount": "篩選（{count}）",
+      "closeFilters": "關閉篩選",
+      "showModels": "{count, plural, other {顯示 # 個模型}}",
+      "modelCount": "{count, plural, other {# 個模型}}",
+      "modelsOfTotal": "{total, plural, other {# 個模型中的 {count} 個}}",
+      "modelsWord": "個模型",
+      "removeFilter": "移除篩選：{filter}",
+      "searchLabel": "搜尋模型",
+      "searchPlaceholder": "按名稱、ID 或供應商搜尋",
+      "searchChip": "搜尋：{query}",
+      "sortLabel": "排序方式",
+      "sortNewest": "最新發布",
+      "sortPrice": "輸入價格從低到高",
+      "sortContext": "上下文長度從高到低",
+      "viewLabel": "檢視",
+      "viewList": "清單",
+      "viewTable": "表格",
+      "typeLabel": "模型類型",
+      "typeAll": "全部",
+      "types": {
+        "text": "文字",
+        "image": "圖像",
+        "audio": "音訊",
+        "video": "影片",
+        "embeddings": "嵌入",
+        "moderation": "內容審核",
+        "realtime": "即時"
+      },
+      "modalities": {
+        "text": "文字",
+        "image": "圖像",
+        "file": "檔案",
+        "audio": "音訊",
+        "video": "影片"
+      },
+      "otherProvider": "其他",
+      "inputTypes": "輸入類型",
+      "outputTypes": "輸出類型",
+      "providers": "供應商",
+      "contextLength": "上下文長度",
+      "inputPrice": "輸入價格",
+      "outputPrice": "輸出價格",
+      "inputPriceLabel": "每 100 萬 token 的輸入價格",
+      "outputPriceLabel": "每 100 萬 token 的輸出價格",
+      "perMillionUnit": "美元 / 每 100 萬 token",
+      "any": "不限",
+      "free": "免費",
+      "atLeast": "至少 {size}",
+      "upTo": "最高 {price}",
+      "selected": "已選擇",
+      "notSelected": "未選擇",
+      "chipInputType": "{type}輸入",
+      "chipContext": "上下文至少 {size}",
+      "chipInputPrice": "輸入最高 {price}",
+      "chipOutputPrice": "輸出最高 {price}",
+      "chipInputFree": "輸入免費",
+      "chipOutputFree": "輸出免費",
+      "by": "供應商：{provider}",
+      "released": "{date} 發布",
+      "context": "{size} 上下文",
+      "inputRate": "{price} / 100 萬輸入 token",
+      "outputRate": "{price} / 100 萬輸出 token",
+      "fromPrice": "{price} 起",
+      "perInputImage": "每張輸入圖像 {price}",
+      "units": {
+        "image": "每張圖像 {price}",
+        "second": "每秒 {price}",
+        "character": "每個字元 {price}",
+        "other": "每 {unit} {price}"
+      },
+      "changesAtHours": "價格在固定時段變化",
+      "allPrices": "全部價格",
+      "allPricesFor": "{model} 的全部價格",
+      "copyId": "複製模型 ID {id}",
+      "copied": "已複製",
+      "copyFailed": "複製失敗",
+      "scheduledNote": "在對應時段內，時段價格會取代標準價格。",
+      "when": "時間",
+      "standard": "標準",
+      "anyTime": "任何時間",
+      "windowAllDay": "{days} 全天",
+      "windowHours": "{days} {start}–{end} UTC",
+      "input": "輸入",
+      "output": "輸出",
+      "cacheRead": "快取讀取",
+      "cacheWrite": "快取寫入",
+      "variant": "規格",
+      "price": "價格",
+      "tableRegion": "{provider} 的模型與價格",
+      "tableCaption": "除非列內註明其他單位，價格均為每 100 萬 token 的美元價",
+      "columnModel": "模型",
+      "columnTypes": "輸入與輸出類型",
+      "columnReleased": "發布日期",
+      "columnContext": "上下文"
     }
   },
   "explainer": {

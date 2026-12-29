@@ -81,6 +81,9 @@ export const ISLANDS = {
     import('@/app/_components/modelApi/ModelApiPriceTable').then(
       (m) => m.ModelApiPriceTableIsland,
     ),
+  // MOTIR-13671 — /models' list of every model, with its filters.
+  ModelList: () =>
+    import('@/app/_components/models/ModelList').then((m) => m.ModelList),
 } satisfies Record<string, () => Promise<ComponentType<never>>>
 
 export type IslandName = keyof typeof ISLANDS

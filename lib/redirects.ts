@@ -1,6 +1,6 @@
 import { localizedPath } from '../i18n/localizedPath'
 import { LOCALES } from '../i18n/routing'
-import { PRODUCT_DOCS, PRODUCT_SLUGS } from './productAddresses'
+import { PRODUCT_DOCS, PRODUCT_PAGES, PRODUCT_SLUGS } from './productAddresses'
 
 /*
  * EVERY REDIRECT THE BUILT SITE ANSWERS, WITH NO WORKER (MOTIR-10643 ·
@@ -21,6 +21,8 @@ import { PRODUCT_DOCS, PRODUCT_SLUGS } from './productAddresses'
  *    `permanentRedirect` the Next product route answered (MOTIR-7971). A
  *    static page cannot answer 308, so these are rules, and no page is built
  *    at those addresses.
+ *  • the same, to the product's own page, for each product whose page is not
+ *    under `/products/` (`PRODUCT_PAGES`, MOTIR-13671).
  *
  * All are 308: permanent, and the method is kept.
  */
@@ -38,17 +40,17 @@ export const ENGLISH_PREFIX_RULES: readonly RedirectRule[] = [
   { from: '/en/*', to: '/:splat', status: 308 },
 ]
 
-/** Each docs-forwarding product slug, in every locale. */
-export function productDocsRules(): RedirectRule[] {
+/** Each product slug whose page is at another address, in every locale. */
+export function productForwardRules(): RedirectRule[] {
   return LOCALES.flatMap((locale) =>
     PRODUCT_SLUGS.flatMap((slug) => {
-      const docs = PRODUCT_DOCS[slug]
-      return docs === undefined
+      const page = PRODUCT_DOCS[slug] ?? PRODUCT_PAGES[slug]
+      return page === undefined
         ? []
         : [
             {
               from: localizedPath(locale, `/products/${slug}`),
-              to: localizedPath(locale, docs),
+              to: localizedPath(locale, page),
               status: 308 as const,
             },
           ]
@@ -58,7 +60,7 @@ export function productDocsRules(): RedirectRule[] {
 
 /** Every rule, in the order the file lists them. */
 export function redirectRules(): RedirectRule[] {
-  return [...ENGLISH_PREFIX_RULES, ...productDocsRules()]
+  return [...ENGLISH_PREFIX_RULES, ...productForwardRules()]
 }
 
 /** The `_redirects` file itself. */

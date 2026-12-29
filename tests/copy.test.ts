@@ -81,6 +81,7 @@ describe('the copy catalogue', () => {
       'Motir Agent Fleet',
       'Motir Agent Hosting',
       'Motir Sandbox',
+      'Motir Gateway',
     ])
   })
 

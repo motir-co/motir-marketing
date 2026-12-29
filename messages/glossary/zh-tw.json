@@ -248,6 +248,12 @@
       "doNotTranslate": true,
       "source": "Product name, kept in English (Yue, 2026-10-09; the zh glossary in motir-marketing does the same)"
     },
+    "Motir Gateway": {
+      "translation": "Motir Gateway",
+      "doNotTranslate": true,
+      "source": "motir-marketing MOTIR-13671",
+      "note": "Product name, kept in English like the gateway's own website, which has one language."
+    },
     "Motir CLI": {
       "translation": "Motir CLI",
       "doNotTranslate": true,

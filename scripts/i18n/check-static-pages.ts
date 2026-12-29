@@ -67,6 +67,7 @@ export const STATIC_PAGES: readonly StaticPage[] = [
   // never typed out here.
   { route: '/' },
   { route: '/price' },
+  { route: '/models' },
   { route: '/how-it-works' },
   { route: '/how-to-use' },
   { route: '/how-the-calculation-works' },

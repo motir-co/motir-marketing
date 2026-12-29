@@ -1,8 +1,8 @@
 import { AI_ORIGIN } from '@/lib/aiOrigin'
 
 /*
- * THE ONE PLACE THE MODEL API DOCS PAGE READS THE PUBLIC PRICES FROM THE BROWSER
- * (MOTIR-13069): motir-ai's `GET /v1/public/selfserve/prices`, sent with no
+ * THE ONE PLACE THE SITE READS THE PUBLIC PRICES FROM THE BROWSER (MOTIR-13069;
+ * `/models` reads it too, MOTIR-13671): motir-ai's `GET /v1/public/selfserve/prices`, sent with no
  * credential and never cached, so a price changed upstream shows on the next
  * page load with no rebuild.
  *
@@ -10,6 +10,11 @@ import { AI_ORIGIN } from '@/lib/aiOrigin'
  * union the island switches on: anything the page does not understand — a
  * version it does not know, a currency other than USD, an empty list, one
  * malformed entry — is `unavailable`, never a partial or guessed table.
+ *
+ * ⚠️ A FACT IS NOT A PRICE. The six facts beside a price (`ModelFacts`) may each
+ * be unknown: null, an empty list, or absent from an answer older than they
+ * are. One this module cannot read is therefore unknown too, and the model is
+ * still listed at its price.
  */
 
 export const SELF_SERVE_PRICES_PATH = '/v1/public/selfserve/prices'
@@ -32,7 +37,20 @@ export interface PriceWindow {
   usdPerMillionTokens: UsdPerMillionTokens
 }
 
-export interface TokenPrice {
+/** What the list says about a model beside its price; each may be unknown. */
+export interface ModelFacts {
+  displayName: string | null
+  /** The kind of model, as the answer sends it (`chat`, `image-generation`, …). */
+  capability: string | null
+  inputModalities: string[]
+  outputModalities: string[]
+  /** In tokens. */
+  contextWindow: number | null
+  /** `YYYY-MM-DD`. */
+  releasedOn: string | null
+}
+
+export interface TokenPrice extends ModelFacts {
   kind: 'token'
   model: string
   provider: string | null
@@ -40,7 +58,7 @@ export interface TokenPrice {
   windows: PriceWindow[]
 }
 
-export interface UnitPrice {
+export interface UnitPrice extends ModelFacts {
   kind: 'unit'
   model: string
   provider: string | null
@@ -96,43 +114,78 @@ function parseWindow(v: unknown): PriceWindow | null {
   return { days, startMinute, endMinute, usdPerMillionTokens: prices }
 }
 
-function parseEntry(v: unknown): ModelPrice | null {
-  if (!isRecord(v) || typeof v.model !== 'string' || v.model === '') return null
-  const provider = typeof v.provider === 'string' ? v.provider : null
-  // The unit set lives in motir-ai: only `token` is told apart from the rest.
-  if (v.unit === 'token') {
-    const prices = parseTokenPrices(v.usdPerMillionTokens)
-    if (prices === null || !Array.isArray(v.windows)) return null
-    const windows: PriceWindow[] = []
-    for (const raw of v.windows) {
-      const window = parseWindow(raw)
-      if (window === null) return null
-      windows.push(window)
-    }
-    return {
-      kind: 'token',
-      model: v.model,
-      provider,
-      usdPerMillionTokens: prices,
-      windows,
-    }
+const textOrNull = (v: unknown): string | null =>
+  typeof v === 'string' && v !== '' ? v : null
+
+const texts = (v: unknown): string[] =>
+  Array.isArray(v) ? v.filter((s): s is string => textOrNull(s) !== null) : []
+
+/** A calendar date the answer sends, or null when it is not one. */
+const dateOrNull = (v: unknown): string | null =>
+  typeof v === 'string' &&
+  /^\d{4}-\d{2}-\d{2}$/.test(v) &&
+  !Number.isNaN(Date.parse(v))
+    ? v
+    : null
+
+function parseFacts(v: Record<string, unknown>): ModelFacts {
+  const { contextWindow } = v
+  return {
+    displayName: textOrNull(v.displayName),
+    capability: textOrNull(v.capability),
+    inputModalities: texts(v.inputModalities),
+    outputModalities: texts(v.outputModalities),
+    contextWindow:
+      typeof contextWindow === 'number' &&
+      Number.isFinite(contextWindow) &&
+      contextWindow > 0
+        ? contextWindow
+        : null,
+    releasedOn: dateOrNull(v.releasedOn),
   }
+}
+
+type EntryBase = Pick<TokenPrice, 'model' | 'provider'> & ModelFacts
+
+function parseTokenEntry(
+  base: EntryBase,
+  v: Record<string, unknown>,
+): TokenPrice | null {
+  const prices = parseTokenPrices(v.usdPerMillionTokens)
+  if (prices === null || !Array.isArray(v.windows)) return null
+  const windows: PriceWindow[] = []
+  for (const raw of v.windows) {
+    const window = parseWindow(raw)
+    if (window === null) return null
+    windows.push(window)
+  }
+  return { kind: 'token', ...base, usdPerMillionTokens: prices, windows }
+}
+
+function parseUnitEntry(
+  base: EntryBase,
+  { unit, variant, usdPerUnit }: Record<string, unknown>,
+): UnitPrice | null {
   if (
-    typeof v.unit !== 'string' ||
-    v.unit === '' ||
-    typeof v.variant !== 'string' ||
-    !isPrice(v.usdPerUnit)
+    typeof unit !== 'string' ||
+    unit === '' ||
+    typeof variant !== 'string' ||
+    !isPrice(usdPerUnit)
   ) {
     return null
   }
-  return {
-    kind: 'unit',
+  return { kind: 'unit', ...base, unit, variant, usdPerUnit }
+}
+
+function parseEntry(v: unknown): ModelPrice | null {
+  if (!isRecord(v) || typeof v.model !== 'string' || v.model === '') return null
+  const base = {
     model: v.model,
-    provider,
-    unit: v.unit,
-    variant: v.variant,
-    usdPerUnit: v.usdPerUnit,
+    provider: typeof v.provider === 'string' ? v.provider : null,
+    ...parseFacts(v),
   }
+  // The unit set lives in motir-ai: only `token` is told apart from the rest.
+  return v.unit === 'token' ? parseTokenEntry(base, v) : parseUnitEntry(base, v)
 }
 
 /** Fold a prices answer body; pure, so a test drives it over a fixture. */
