@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test'
 import {
   expectGroups,
-  fill,
   island,
   LISTED,
   model,
@@ -32,7 +31,6 @@ test('a model with only an ID and a price shows both, and no empty or invented f
   await expect(bare.getByRole('heading')).toHaveText(/zq-bare$/)
   // The line of facts, whole: a separator stands between facts and never alone.
   await expect(bare.getByRole('listitem')).toHaveText([
-    `${fill(say('by'), { provider: say('otherProvider') })}·`,
     `${rates('en', 'zq-bare')[0]!}·`,
     rates('en', 'zq-bare')[1]!,
   ])
