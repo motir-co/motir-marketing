@@ -22,6 +22,14 @@ export interface UnitRate {
   usd: number
 }
 
+/**
+ * The price of an image sent IN to an image model. The list gives it as one more
+ * `image` row, under a variant name it reserves for that: it is never one of the
+ * prices of the images the model makes.
+ */
+export const isInputImage = ({ unit, variant }: UnitRate): boolean =>
+  unit === 'image' && variant === 'input'
+
 export interface Model {
   id: string
   /** As the list sends it; null goes in the last group. */

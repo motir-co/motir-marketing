@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react'
 import { cn } from '@motir/design-system'
 import { format, formatRich } from '@/lib/copy'
 import { AllPrices, hasMorePrices } from './AllPrices'
-import type { Model, UnitRate } from './catalogue'
+import { isInputImage, type Model, type UnitRate } from './catalogue'
 import {
   CopyId,
   FOCUS,
@@ -26,8 +26,13 @@ const strong = (text: string) => (
   <b className="font-semibold text-(--el-text-strong)">{text}</b>
 )
 
-/** "$0.02 per image", or "From $0.02 per image" when its variants differ. */
-function unitPrice(units: readonly UnitRate[], say: Speaker): ReactNode {
+/**
+ * "$0.02 per image", or "From $0.02 per image" when its variants differ. The
+ * price of an image sent in is left to All prices.
+ */
+function unitPrice(all: readonly UnitRate[], say: Speaker): ReactNode {
+  const made = all.filter((rate) => !isInputImage(rate))
+  const units = made.length > 0 ? made : all
   const lowest = units.reduce((a, b) => (b.usd < a.usd ? b : a))
   if (lowest.unit === 'free') return strong(say.words.free)
   const price = formatRich(say.perUnit(lowest), {
@@ -40,9 +45,9 @@ function unitPrice(units: readonly UnitRate[], say: Speaker): ReactNode {
 
 function factsOf(model: Model, say: Speaker): ReactNode[] {
   const { words, money } = say
-  const facts: ReactNode[] = [
-    format(words.by, { provider: say.provider(model.provider) }),
-  ]
+  const facts: ReactNode[] = []
+  if (model.provider !== null)
+    facts.push(format(words.by, { provider: say.provider(model.provider) }))
   if (model.released)
     facts.push(
       formatRich(words.released, {

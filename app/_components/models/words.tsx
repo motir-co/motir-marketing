@@ -4,7 +4,12 @@ import { createContext, useContext, useMemo, type ReactNode } from 'react'
 import type { Locale } from '@/i18n/routing'
 import { format, formatIcu, type Copy } from '@/lib/copy'
 import type { PriceWindow } from '../modelApi/priceTableApi'
-import { providerName, type Model, type UnitRate } from './catalogue'
+import {
+  isInputImage,
+  providerName,
+  type Model,
+  type UnitRate,
+} from './catalogue'
 
 /*
  * HOW THE MODEL LIST SAYS THINGS (MOTIR-13671), in the page's language.
@@ -85,10 +90,13 @@ function speakerFor(words: ListWords, locale: Locale) {
   })
   const count = (template: string, values: Record<string, number>) =>
     formatIcu(locale, template, values)
-  const perUnit = ({ unit }: UnitRate) =>
-    Object.hasOwn(words.units, unit)
+  const perUnit = (rate: UnitRate) => {
+    if (isInputImage(rate)) return words.perInputImage
+    const { unit } = rate
+    return Object.hasOwn(words.units, unit)
       ? words.units[unit as keyof ListWords['units']]
       : format(words.units.other, { unit })
+  }
   return {
     words,
     money,
@@ -108,6 +116,8 @@ function speakerFor(words: ListWords, locale: Locale) {
       rate.unit === 'free'
         ? words.free
         : format(perUnit(rate), { price: money(rate.usd) }),
+    variant: (rate: UnitRate) =>
+      isInputImage(rate) ? words.input : rate.variant,
     window: (window: PriceWindow) => {
       const { startMinute, endMinute } = window
       return startMinute === null || endMinute === null

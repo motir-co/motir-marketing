@@ -3005,6 +3005,7 @@
       "inputRate": "{price} / 1 milhão de tokens de entrada",
       "outputRate": "{price} / 1 milhão de tokens de saída",
       "fromPrice": "A partir de {price}",
+      "perInputImage": "{price} por imagem de entrada",
       "units": {
         "image": "{price} por imagem",
         "second": "{price} por segundo",

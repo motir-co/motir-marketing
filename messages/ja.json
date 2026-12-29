@@ -2978,6 +2978,7 @@
       "inputRate": "{price} / 入力 100 万トークン",
       "outputRate": "{price} / 出力 100 万トークン",
       "fromPrice": "{price}から",
+      "perInputImage": "入力画像 1 枚あたり {price}",
       "units": {
         "image": "画像 1 枚あたり {price}",
         "second": "1 秒あたり {price}",

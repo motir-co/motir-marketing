@@ -92,7 +92,7 @@ function TokenPrices({ model }: Readonly<{ model: Model }>) {
 }
 
 function UnitPrices({ units }: Readonly<{ units: readonly UnitRate[] }>) {
-  const { words, unitPrice } = useSpeaker()
+  const { words, unitPrice, variant } = useSpeaker()
   return (
     <table className="w-full border-collapse">
       <thead>
@@ -109,7 +109,7 @@ function UnitPrices({ units }: Readonly<{ units: readonly UnitRate[] }>) {
         {units.map((rate, i) => (
           <tr key={i} className="border-t border-(--el-border)">
             <th scope="row" className={cn(TD, 'font-medium')}>
-              {rate.variant}
+              {variant(rate)}
             </th>
             <td className={TD}>{unitPrice(rate)}</td>
           </tr>

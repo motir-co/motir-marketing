@@ -2922,6 +2922,7 @@
       "inputRate": "{price} / 100 万输入 token",
       "outputRate": "{price} / 100 万输出 token",
       "fromPrice": "{price} 起",
+      "perInputImage": "每张输入图像 {price}",
       "units": {
         "image": "每张图像 {price}",
         "second": "每秒 {price}",

@@ -2922,6 +2922,7 @@
       "inputRate": "{price} / 100 萬輸入 token",
       "outputRate": "{price} / 100 萬輸出 token",
       "fromPrice": "{price} 起",
+      "perInputImage": "每張輸入圖像 {price}",
       "units": {
         "image": "每張圖像 {price}",
         "second": "每秒 {price}",

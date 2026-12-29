@@ -2987,6 +2987,7 @@
       "inputRate": "{price} / 1 miljoen invoertokens",
       "outputRate": "{price} / 1 miljoen uitvoertokens",
       "fromPrice": "Vanaf {price}",
+      "perInputImage": "{price} per invoerafbeelding",
       "units": {
         "image": "{price} per afbeelding",
         "second": "{price} per seconde",

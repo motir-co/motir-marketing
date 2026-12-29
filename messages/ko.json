@@ -2938,6 +2938,7 @@
       "inputRate": "{price} / 입력 토큰 100만 개",
       "outputRate": "{price} / 출력 토큰 100만 개",
       "fromPrice": "{price}부터",
+      "perInputImage": "입력 이미지당 {price}",
       "units": {
         "image": "이미지당 {price}",
         "second": "초당 {price}",

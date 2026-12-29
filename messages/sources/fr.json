@@ -2079,6 +2079,7 @@
   "modelsPage.list.inputRate": "{price} / 1M input tokens",
   "modelsPage.list.outputRate": "{price} / 1M output tokens",
   "modelsPage.list.fromPrice": "From {price}",
+  "modelsPage.list.perInputImage": "{price} per input image",
   "modelsPage.list.units.image": "{price} per image",
   "modelsPage.list.units.second": "{price} per second",
   "modelsPage.list.units.character": "{price} per character",

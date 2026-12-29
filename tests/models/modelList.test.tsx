@@ -128,7 +128,7 @@ describe('a model’s card', () => {
   it('leaves out what the list does not give, and never writes a dash', async () => {
     await open()
     expect(textOf('zq-bare')).toBe(
-      `Ozq-bareby ${words.otherProvider}·$1 / 1M input tokens·$2 / 1M output tokens${words.allPrices}`,
+      `Ozq-bare$1 / 1M input tokens·$2 / 1M output tokens${words.allPrices}`,
     )
   })
 
@@ -385,6 +385,63 @@ describe('sort and view', () => {
     await user.click(button(/^OpenAI/))
     expect(shown()).toEqual(['zq-guard', 'zq-song', 'zq-bare'])
   })
+})
+
+describe('an image model that also charges for the images sent in', () => {
+  const rate = (variant: string, usdPerUnit: number) => ({
+    ...ENTRIES.find((entry) => entry.model === 'zq-paint')!,
+    model: 'zq-edit',
+    displayName: 'ZQ Edit',
+    variant,
+    usdPerUnit,
+  })
+  const list = (...rates: ReturnType<typeof rate>[]) =>
+    read.mockImplementation(() => json(answer(rates)))
+  const SAME = [rate('1k', 0.03), rate('2k', 0.03), rate('input', 0.002)]
+
+  it('has the price of an image it makes on its card', async () => {
+    list(...SAME)
+    await open()
+    expect(textOf('zq-edit')).toContain('·$0.03 per image')
+    expect(textOf('zq-edit')).not.toContain('0.002')
+  })
+
+  it('says "From" the lowest image it makes when those differ', async () => {
+    list(rate('input', 0.002), rate('2k', 0.06), rate('1k', 0.03))
+    await open()
+    expect(textOf('zq-edit')).toContain('From $0.03 per image')
+  })
+
+  it('names an input image as one when that is its only price', async () => {
+    list(rate('input', 0.002))
+    await open()
+    expect(textOf('zq-edit')).toContain('$0.002 per input image')
+  })
+
+  it.each([
+    ['en', '$0.002 per input image'],
+    ['de', '0,002\u00a0$ pro Eingabebild'],
+  ] as const)(
+    'says which price is for an image sent in, in %s',
+    async (locale, price) => {
+      list(...SAME)
+      const messages = await getCopy(locale)
+      const { input, allPrices, viewTable } = messages.modelsPage.list
+      const { user } = await open({ locale, messages })
+      await user.click(
+        card('zq-edit').getByRole('button', {
+          name: new RegExp(`^${allPrices}`),
+        }),
+      )
+      expect(card('zq-edit').getAllByRole('row').at(-1)!.textContent).toBe(
+        `${input}${price}`,
+      )
+      await user.click(screen.getByRole('button', { name: viewTable }))
+      expect(textOf('zq-edit')).toMatch(
+        new RegExp(`${price.replace('$', '\\$')}$`),
+      )
+    },
+  )
 })
 
 describe('in another language', () => {

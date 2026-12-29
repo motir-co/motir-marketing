@@ -3,7 +3,7 @@
 import { cn } from '@motir/design-system'
 import { format } from '@/lib/copy'
 import { tokenPrices } from './AllPrices'
-import type { Model, ProviderGroup } from './catalogue'
+import { isInputImage, type Model, type ProviderGroup } from './catalogue'
 import { CopyId, FOCUS, InputsAndOutputs, MONO, SECONDARY } from './parts'
 import { useSpeaker } from './words'
 
@@ -87,7 +87,7 @@ function Prices({ model }: Readonly<{ model: Model }>) {
       {model.units.map((rate, i) => (
         <span key={i} className="block">
           {unitPrice(rate)}
-          {rate.variant ? ` · ${rate.variant}` : null}
+          {rate.variant && !isInputImage(rate) ? ` · ${rate.variant}` : null}
         </span>
       ))}
     </td>
